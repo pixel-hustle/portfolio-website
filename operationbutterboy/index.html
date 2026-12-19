@@ -4,159 +4,466 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Still on Deck</title>
+<title>Play Ball!</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rye&family=Yesteryear&family=Special+Elite&display=swap" rel="stylesheet">
+<!--
+  OPERATION BUTTERBOY: the Christmas reveal page.
+  Standalone: not linked from the portfolio, and marked noindex.
+
+  THE VIDEO
+  Put the film in this folder as  reveal.mp4  (an H.264 MP4 plays on every phone).
+  Keep it under 100 MB, GitHub's limit for one file. For a still image before it
+  plays, put  reveal-poster.jpg  beside it and add poster="reveal-poster.jpg" to
+  the <video> tag below.
+  To use YouTube instead, put the video's id in data-youtube on #film,
+  for example data-youtube="abc123XYZ", and the file is ignored.
+  Until a video is in place, the screen shows a "Film goes here" placeholder.
+  A tall phone video works too: the screen takes the video's own shape.
+
+  THE TICKETS
+  Each <li class="ticket"> below is one trip. Edit the text in place.
+-->
 <style>
   :root {
     --paper: #efe2c4;
     --paper-dk: #e2d0a8;
     --ink: #2b2118;
     --red: #a3322b;
+    --red-dk: #7e2520;
     --navy: #233650;
-    --wood: #c58b52;
-    --wood-dk: #9a6534;
+    --green: #22382b;
+    --green-lt: #2f4c3a;
+    --bulb: #ffd98a;
     --bg: #3a2a1e;
+    --ratio: 1.7778;   /* video shape (width / height), updated from the video itself */
+    --chrome: 400px;   /* height of everything on the first screen that isn't video */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  * { box-sizing: border-box; margin: 0; }
-  html, body { height: 100%; }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  html { scroll-behavior: smooth; background: var(--bg); }
   body {
-    background: radial-gradient(ellipse at center, #4a3626 0%, var(--bg) 70%, #22180f 100%);
-    display: grid;
-    place-items: center;
-    padding: 16px;
-    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 30%, #4a3626 0%, var(--bg) 60%, #22180f 100%) fixed;
+    color: var(--ink);
+    font: 17px/1.5 "Special Elite", "Courier New", monospace;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
   }
-  .poster {
-    width: min(calc(100vw - 32px), 560px, calc((100vh - 32px) * 0.75));
-    aspect-ratio: 600 / 800;
+  /* old paper grain on the background */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .35;
+    background-image: var(--grain);
+  }
+  .hero, .trips { position: relative; }
+
+  /* ---------- FIRST SCREEN: title, video, "watch this, then scroll" ---------- */
+  .hero {
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: clamp(8px, 1.8vh, 18px);
+    padding: clamp(12px, 2.5vh, 28px) 14px clamp(10px, 2vh, 22px);
+    text-align: center;
+  }
+  .kicker {
+    color: var(--paper-dk); letter-spacing: .28em; text-transform: uppercase;
+    font-size: clamp(11px, 2.6vw, 15px); opacity: .9;
+  }
+  h1 {
+    font: 400 clamp(40px, 9vw, 76px)/1 Rye, Georgia, serif;
+    color: var(--red);
+    -webkit-text-stroke: 1.5px var(--ink);
+    text-shadow: 3px 3px 0 var(--paper), 5px 5px 0 var(--ink);
+    letter-spacing: .02em;
+  }
+
+  /* the ballpark scoreboard around the video, with marquee bulbs */
+  .board {
+    width: min(100%, 1000px, calc((100vh - var(--chrome)) * var(--ratio)));
+    width: min(100%, 1000px, calc((100svh - var(--chrome)) * var(--ratio)));
     position: relative;
-    background: var(--paper);
-    box-shadow: 0 2px 0 #00000033, 0 30px 60px -20px #000000aa, inset 0 0 120px #b08a5066;
-    border-radius: 3px;
-    animation: arrive 1.1s cubic-bezier(.2,.8,.2,1) both;
+    padding: clamp(14px, 2.4vw, 22px);
+    background: linear-gradient(180deg, var(--green-lt), var(--green));
+    border: 4px solid var(--ink);
+    border-radius: 6px;
+    box-shadow: 0 0 0 4px #c58b52, 0 0 0 8px var(--ink), 0 26px 50px -18px #000;
   }
-  .poster svg { display: block; width: 100%; height: 100%; }
-  .ball { transform-origin: 300px 430px; animation: bob 5s ease-in-out 1.2s infinite; }
-  @keyframes arrive { from { opacity: 0; transform: translateY(18px) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
-  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-5px) rotate(4deg); } }
-  @media (prefers-reduced-motion: reduce) { .poster, .ball { animation: none; } }
+  .bulbs { position: absolute; inset: 4px; pointer-events: none; }
+  .bulbs i {
+    position: absolute; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%;
+    background: var(--bulb); box-shadow: 0 0 6px 2px #ffcf6a99;
+    animation: chase 1.2s steps(1) infinite;
+  }
+  .bulbs i:nth-child(4n), .bulbs i:nth-child(4n+1) { animation-delay: .6s; }
+  @keyframes chase { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  .screen {
+    position: relative; aspect-ratio: var(--ratio);
+    background: #0d0b09; border: 3px solid var(--ink); overflow: hidden;
+  }
+  .screen video, .screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+  .play {
+    position: absolute; inset: 0; display: grid; place-items: center; gap: 8px; align-content: center;
+    background: radial-gradient(circle, #0000 30%, #0008); border: 0; cursor: pointer; color: var(--paper);
+    font: 400 clamp(14px, 3vw, 22px) Rye, serif; letter-spacing: .06em;
+  }
+  .play span:first-child {
+    width: clamp(64px, 14vw, 104px); aspect-ratio: 1; border-radius: 50%;
+    display: grid; place-items: center; background: var(--red); border: 4px solid var(--paper);
+    box-shadow: 0 0 0 4px var(--ink), 0 10px 24px #000a; font-size: clamp(26px, 6vw, 44px); padding-left: .18em;
+    transition: transform .2s;
+  }
+  .play:hover span:first-child, .play:focus-visible span:first-child { transform: scale(1.08); }
+  .play:focus-visible { outline: 3px solid var(--bulb); outline-offset: -6px; }
+  .playing .play { display: none; }
+
+  /* placeholder until the real film is added: an old film-countdown leader */
+  .leader { position: absolute; inset: 0; display: none; place-items: center; background: #d8c9a6; color: var(--ink); }
+  .no-film .leader { display: grid; }
+  .no-film .play, .no-film video { display: none; }
+  .leader svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .leader .sweep { transform-box: view-box; transform-origin: 80px 45px; animation: sweep 1s linear infinite; }
+  @keyframes sweep { to { transform: rotate(360deg); } }
+  .leader p {
+    position: relative; align-self: end; margin-bottom: 5%;
+    font: 400 clamp(13px, 2.6vw, 20px)/1.2 Rye, serif; background: var(--paper); border: 3px solid var(--ink); padding: .35em .9em;
+  }
+  .leader small { display: block; font: 12px "Special Elite", monospace; opacity: .75; }
+
+  /* "Watch this, then scroll!" ribbon and arrow */
+  .cue { display: grid; justify-items: center; gap: 2px; text-decoration: none; color: var(--paper); }
+  .ribbon { width: min(86vw, 420px); height: auto; display: block; }
+  .ribbon text { font-family: Yesteryear, cursive; }
+  .arrow { width: clamp(34px, 7vw, 46px); height: auto; animation: bounce 1.4s ease-in-out infinite; filter: drop-shadow(0 4px 0 #0006); }
+  @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(9px); } }
+  .cue:focus-visible { outline: 3px solid var(--bulb); outline-offset: 4px; border-radius: 6px; }
+
+  /* short screens (phones on their side, small laptops): tighten the first screen */
+  @media (max-height: 760px) { :root { --chrome: 385px; } h1 { font-size: clamp(36px, 7vw, 60px); } }
+  @media (max-width: 600px) { :root { --chrome: 300px; } }
+  @media (max-height: 560px) {
+    :root { --chrome: 210px; }
+    .hero { gap: 6px; padding-block: 8px; }
+    .kicker { display: none; }
+    h1 { font-size: 32px; text-shadow: 2px 2px 0 var(--paper), 3px 3px 0 var(--ink); }
+    .ribbon { width: 280px; }
+    .arrow { width: 26px; }
+    .board { padding: 10px; }
+  }
+
+  /* ---------- THE TICKETS ---------- */
+  .trips { padding: clamp(40px, 8vh, 80px) 16px clamp(48px, 8vh, 90px); max-width: 1180px; margin: 0 auto; }
+  .head { text-align: center; color: var(--paper); margin-bottom: clamp(26px, 5vh, 46px); }
+  .head h2 {
+    font: 400 clamp(34px, 7vw, 58px)/1.05 Rye, Georgia, serif; color: var(--paper);
+    text-shadow: 3px 3px 0 var(--red-dk), 5px 5px 0 var(--ink); margin: 6px 0 10px;
+  }
+  .head p:last-child { max-width: 34em; margin: 0 auto; color: var(--paper-dk); }
+
+  .tickets { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(22px, 4vw, 38px); }
+  @media (min-width: 900px) { .tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .ticket { filter: drop-shadow(0 3px 0 #0005) drop-shadow(0 18px 22px #0007); transition: transform .25s; }
+  .ticket:nth-child(odd) { transform: rotate(-.8deg); }
+  .ticket:nth-child(even) { transform: rotate(.9deg); }
+  .ticket:hover { transform: rotate(0) translateY(-4px) scale(1.015); }
+  .stub-wrap {
+    --tint: var(--paper);
+    display: grid; grid-template-columns: clamp(52px, 13vw, 84px) 12px minmax(0, 1fr);
+    background: var(--grain), radial-gradient(ellipse at 50% 40%, #fff3 0%, #0000 60%), linear-gradient(#0000, #8a5a2a22), var(--tint);
+    /* clipped corners, like a real ticket */
+    -webkit-mask:
+      radial-gradient(circle 14px at 0 0, #0000 98%, #000) top left / 51% 51% no-repeat,
+      radial-gradient(circle 14px at 100% 0, #0000 98%, #000) top right / 51% 51% no-repeat,
+      radial-gradient(circle 14px at 0 100%, #0000 98%, #000) bottom left / 51% 51% no-repeat,
+      radial-gradient(circle 14px at 100% 100%, #0000 98%, #000) bottom right / 51% 51% no-repeat;
+            mask:
+      radial-gradient(circle 14px at 0 0, #0000 98%, #000) top left / 51% 51% no-repeat,
+      radial-gradient(circle 14px at 100% 0, #0000 98%, #000) top right / 51% 51% no-repeat,
+      radial-gradient(circle 14px at 0 100%, #0000 98%, #000) bottom left / 51% 51% no-repeat,
+      radial-gradient(circle 14px at 100% 100%, #0000 98%, #000) bottom right / 51% 51% no-repeat;
+  }
+  .t2 .stub-wrap { --tint: #ecc9b6; }
+  .t3 .stub-wrap { --tint: #cddcc8; }
+  .t4 .stub-wrap { --tint: #cbd8e4; }
+  .t5 .stub-wrap { --tint: #ecd796; }
+  .t6 .stub-wrap { --tint: #e2cfe0; }
+
+  .stub {
+    background: var(--red); color: var(--paper);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    padding: 16px 4px; text-align: center;
+  }
+  .stub span { writing-mode: vertical-rl; transform: rotate(180deg); font: 400 clamp(15px, 3.4vw, 22px) Rye, serif; letter-spacing: .12em; white-space: nowrap; }
+  .stub b { font: 400 clamp(26px, 6vw, 40px)/1 Rye, serif; font-weight: 400; }
+  .stub small { font-size: 11px; letter-spacing: .1em; }
+  /* the perforated tear line */
+  .perf { background: radial-gradient(circle at 50% 50%, #2b2118cc 2.6px, #0000 3.2px) 0 0 / 12px 14px repeat-y; }
+
+  .main { padding: clamp(16px, 3vw, 24px) clamp(16px, 3.4vw, 28px) clamp(18px, 3vw, 26px) clamp(10px, 2vw, 16px); position: relative; }
+  .main::before { /* thin double-rule frame */
+    content: ""; position: absolute; inset: 8px 10px 8px 2px; border: 1.5px solid #2b211855; outline: 1px solid #2b211833; outline-offset: -5px; pointer-events: none;
+  }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--navy); }
+  .dates { font: 400 clamp(26px, 5.6vw, 38px)/1.05 Rye, Georgia, serif; color: var(--ink); margin: 8px 0 2px; }
+  .days { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+  .leg { font: 400 clamp(22px, 4.6vw, 30px)/1.15 Yesteryear, cursive; color: var(--navy); }
+  .leg strong { font: 400 .95em Rye, Georgia, serif; color: var(--red); letter-spacing: .02em; }
+  .game {
+    font: 400 clamp(17px, 3.7vw, 24px)/1.2 Rye, Georgia, serif; color: var(--ink); text-transform: uppercase; letter-spacing: .03em;
+    margin-top: 2px; padding-right: clamp(46px, 10vw, 66px);
+  }
+  .game i { font: 400 .85em Yesteryear, cursive; text-transform: none; color: var(--red); padding: 0 .15em; }
+  .when { display: block; font: 12px "Special Elite", monospace; letter-spacing: .16em; color: #2b2118aa; margin-top: 2px; }
+  .star { display: flex; align-items: center; gap: 10px; color: var(--red); margin: 10px 0 8px; font-size: 14px; }
+  .star::before, .star::after { content: ""; flex: 1; height: 1.5px; background: #2b211866; }
+  .seal {
+    position: absolute; right: clamp(16px, 3vw, 26px); bottom: clamp(16px, 3vw, 22px);
+    width: clamp(44px, 10vw, 60px); aspect-ratio: 1; border-radius: 50%; border: 2px dashed #a3322b88;
+    display: grid; place-items: center; font-size: clamp(18px, 4vw, 26px); transform: rotate(-12deg); opacity: .8;
+  }
+
+  .end { text-align: center; color: var(--paper); margin-top: clamp(36px, 6vh, 60px); }
+  .end p { font: 400 clamp(28px, 6vw, 44px)/1.1 Yesteryear, cursive; }
+  .end small { display: block; margin-top: 8px; color: var(--paper-dk); letter-spacing: .2em; font-size: 12px; text-transform: uppercase; }
+
+  /* tickets slide in as you scroll (only when scripts run) */
+  .js .ticket { opacity: 0; translate: 0 40px; transition: opacity .6s ease, translate .6s cubic-bezier(.2,.8,.2,1), transform .25s; }
+  .js .ticket.in { opacity: 1; translate: 0 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .bulbs i, .arrow, .leader .sweep { animation: none; }
+    .js .ticket { opacity: 1; translate: none; transition: none; }
+  }
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-<main class="poster" role="img" aria-label="Vintage baseball illustration: Still on Deck. Open this Christmas.">
-<svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>
-    <filter id="grain" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7"/>
-      <feColorMatrix values="0 0 0 0 0.25  0 0 0 0 0.18  0 0 0 0 0.1  0 0 0 0.22 0"/>
-      <feComposite in2="SourceGraphic" operator="in"/>
-    </filter>
-    <filter id="rough">
-      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/>
-    </filter>
-    <radialGradient id="leather" cx="40%" cy="35%" r="70%">
-      <stop offset="0" stop-color="#fbf4e2"/>
-      <stop offset=".7" stop-color="#eadbb8"/>
-      <stop offset="1" stop-color="#c9b083"/>
-    </radialGradient>
-    <linearGradient id="woodg" x1="0" x2="1">
-      <stop offset="0" stop-color="#d9a36b"/>
-      <stop offset=".5" stop-color="var(--wood)"/>
-      <stop offset="1" stop-color="var(--wood-dk)"/>
-    </linearGradient>
-    <clipPath id="ballClip"><circle cx="300" cy="430" r="100"/></clipPath>
-    <path id="arc" d="M83,262 A270,270 0 0 1 517,262"/>
-    <g id="bat">
-      <path d="M-6,200 L-5,70 C-5,15 -19,-50 -19,-105 L-19,-178 Q-19,-202 0,-202 Q19,-202 19,-178 L19,-105 C19,-50 5,15 5,70 L6,200 Z"
-            fill="url(#woodg)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M-8,-150 Q-6,-60 -2,40 M7,-170 Q6,-90 2,10" stroke="var(--wood-dk)" stroke-width="1.4" fill="none" opacity=".7"/>
-      <path d="M-5.5,150 L5.5,150 M-5.5,160 L5.5,160 M-5.5,170 L5.5,170 M-5.5,180 L5.5,180 M-5.5,190 L5.5,190" stroke="var(--ink)" stroke-width="2.5" opacity=".75"/>
-      <ellipse cx="0" cy="204" rx="13" ry="6.5" fill="var(--wood-dk)" stroke="var(--ink)" stroke-width="3"/>
-    </g>
-  </defs>
 
-  <g filter="url(#rough)">
-    <!-- border -->
-    <rect x="22" y="22" width="556" height="756" fill="none" stroke="var(--ink)" stroke-width="4"/>
-    <rect x="34" y="34" width="532" height="732" fill="none" stroke="var(--red)" stroke-width="1.5"/>
-    <g fill="var(--red)" font-family="serif" font-size="20" text-anchor="middle">
-      <text x="28" y="35">★</text><text x="572" y="35">★</text>
-      <text x="28" y="785">★</text><text x="572" y="785">★</text>
-    </g>
+<header class="hero">
+  <p class="kicker">★ Special Christmas Bulletin ★</p>
+  <h1>Play Ball!</h1>
 
-    <!-- top line -->
-    <text x="300" y="92" text-anchor="middle" font-family="'Special Elite', monospace" font-size="15" letter-spacing="5" fill="var(--navy)">★ SEASON OF 2026 ★</text>
-    <path d="M150,108 H450" stroke="var(--ink)" stroke-width="1.5"/>
+  <div class="board">
+    <div class="bulbs" aria-hidden="true"></div>
+    <div class="screen" id="film" data-youtube="">
+      <video id="vid" src="reveal.mp4" controls playsinline preload="metadata"></video>
+      <button class="play" id="play" type="button" aria-label="Play the film"><span aria-hidden="true">▶</span><span>Play the film</span></button>
+      <div class="leader">
+        <svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="160" height="90" fill="#d8c9a6"/>
+          <path d="M80 0 V90 M0 45 H160" stroke="#2b2118" stroke-width=".8" opacity=".6"/>
+          <circle cx="80" cy="45" r="30" fill="none" stroke="#2b2118" stroke-width="1.4"/>
+          <circle cx="80" cy="45" r="24" fill="none" stroke="#2b2118" stroke-width=".8"/>
+          <path class="sweep" d="M80 45 L80 21 A24 24 0 0 1 104 45 Z" fill="#2b2118" opacity=".22"/>
+          <text x="80" y="54" text-anchor="middle" font-family="Rye, serif" font-size="26" fill="#2b2118">3</text>
+        </svg>
+        <p>Film goes here<small>add reveal.mp4 to this folder</small></p>
+      </div>
+    </div>
+  </div>
 
-    <!-- headline -->
-    <text font-family="Rye, serif" font-size="54" fill="var(--red)" stroke="var(--ink)" stroke-width="1.2" letter-spacing="1">
-      <textPath href="#arc" startOffset="50%" text-anchor="middle">STILL ON DECK</textPath>
-    </text>
-
-    <!-- sunburst -->
-    <g stroke="var(--paper-dk)" stroke-width="10" opacity=".9" id="rays"></g>
-
-    <!-- bats + ball -->
-    <use href="#bat" transform="translate(300 430) rotate(-40)"/>
-    <use href="#bat" transform="translate(300 430) rotate(40)"/>
-    <g class="ball">
-      <circle cx="300" cy="430" r="100" fill="url(#leather)" stroke="var(--ink)" stroke-width="4"/>
-      <g clip-path="url(#ballClip)" fill="none" stroke="var(--ink)" stroke-width="1.6" opacity=".9">
-        <path id="seamL" d="M232,355 C266,395 266,465 232,505"/>
-        <path id="seamR" d="M368,355 C334,395 334,465 368,505"/>
+  <a class="cue" href="#trips" aria-label="Watch this, then scroll down to the tickets">
+    <svg class="ribbon" viewBox="0 0 440 84" aria-hidden="true">
+      <g stroke="#2b2118" stroke-width="3" stroke-linejoin="round">
+        <path d="M70 20 L8 20 L30 47 L8 74 L96 74 Z" fill="#7e2520"/>
+        <path d="M370 20 L432 20 L410 47 L432 74 L344 74 Z" fill="#7e2520"/>
+        <path d="M70 20 L96 30 L96 74 L70 64 Z" fill="#5c1a16"/>
+        <path d="M370 20 L344 30 L344 74 L370 64 Z" fill="#5c1a16"/>
+        <path d="M70 10 Q220 -6 370 10 L370 64 Q220 48 70 64 Z" fill="#a3322b"/>
       </g>
-      <g id="stitches" clip-path="url(#ballClip)" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round"></g>
-    </g>
+      <text x="220" y="49" text-anchor="middle" font-size="36" fill="#efe2c4">Watch this, then scroll!</text>
+    </svg>
+    <svg class="arrow" viewBox="0 0 48 56" aria-hidden="true">
+      <path d="M15 3 H33 V27 H45 L24 53 L3 27 H15 Z" fill="#efe2c4" stroke="#2b2118" stroke-width="3.5" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</header>
 
-    <!-- ribbon -->
-    <g stroke="var(--ink)" stroke-width="3" stroke-linejoin="round">
-      <path d="M118,606 L52,606 L76,636 L52,666 L148,666 Z" fill="#7e2520"/>
-      <path d="M482,606 L548,606 L524,636 L548,666 L452,666 Z" fill="#7e2520"/>
-      <path d="M118,606 L148,618 L148,666 L118,654 Z" fill="#5c1a16"/>
-      <path d="M482,606 L452,618 L452,666 L482,654 Z" fill="#5c1a16"/>
-      <path d="M118,594 Q300,574 482,594 L482,654 Q300,634 118,654 Z" fill="var(--red)"/>
-    </g>
-    <text x="300" y="636" text-anchor="middle" font-family="Yesteryear, cursive" font-size="44" fill="var(--paper)">Open this Christmas</text>
+<main class="trips" id="trips">
+  <div class="head">
+    <p class="kicker">★ Season of 2027 ★</p>
+    <h2>Pick Your Trip</h2>
+    <p>Two cities. Two ballgames. One big road trip. Read every ticket, then pick the one you want!</p>
+  </div>
 
-    <!-- footer -->
-    <path d="M190,700 H410" stroke="var(--ink)" stroke-width="1.5"/>
-    <text x="300" y="728" text-anchor="middle" font-family="'Special Elite', monospace" font-size="14" letter-spacing="4" fill="var(--navy)">ADMIT ONE · DEC. 25</text>
-  </g>
+  <ol class="tickets">
+    <li class="ticket t1">
+      <div class="stub-wrap">
+        <div class="stub"><span>Admit</span><b>1</b><small>No. 1</small></div>
+        <div class="perf" aria-hidden="true"></div>
+        <div class="main">
+          <div class="top"><span>Ticket No. 1</span><span>★ Road Trip ★</span></div>
+          <p class="dates">April 23–24</p>
+          <p class="days">Friday &amp; Saturday</p>
+          <p class="leg">Fly to <strong>Milwaukee</strong> for the</p>
+          <p class="game">Brewers <i>vs.</i> Rockies<span class="when">Friday game</span></p>
+          <p class="star" aria-hidden="true">★</p>
+          <p class="leg">drive to <strong>Chicago</strong> for the</p>
+          <p class="game">Cubs <i>vs.</i> Pirates<span class="when">Saturday game</span></p>
+          <div class="seal" aria-hidden="true">⚾</div>
+        </div>
+      </div>
+    </li>
 
-  <rect width="600" height="800" fill="#000" filter="url(#grain)" style="mix-blend-mode:multiply" pointer-events="none"/>
-</svg>
+    <li class="ticket t2">
+      <div class="stub-wrap">
+        <div class="stub"><span>Admit</span><b>1</b><small>No. 2</small></div>
+        <div class="perf" aria-hidden="true"></div>
+        <div class="main">
+          <div class="top"><span>Ticket No. 2</span><span>★ Road Trip ★</span></div>
+          <p class="dates">May 14–15</p>
+          <p class="days">Friday &amp; Saturday</p>
+          <p class="leg">Fly to <strong>Milwaukee</strong> for the</p>
+          <p class="game">Brewers <i>vs.</i> Mets<span class="when">Friday game</span></p>
+          <p class="star" aria-hidden="true">★</p>
+          <p class="leg">drive to <strong>Chicago</strong> for the</p>
+          <p class="game">White Sox <i>vs.</i> Marlins<span class="when">Saturday game</span></p>
+          <div class="seal" aria-hidden="true">⚾</div>
+        </div>
+      </div>
+    </li>
+
+    <li class="ticket t3">
+      <div class="stub-wrap">
+        <div class="stub"><span>Admit</span><b>1</b><small>No. 3</small></div>
+        <div class="perf" aria-hidden="true"></div>
+        <div class="main">
+          <div class="top"><span>Ticket No. 3</span><span>★ Road Trip ★</span></div>
+          <p class="dates">May 14–15</p>
+          <p class="days">Friday &amp; Saturday</p>
+          <p class="leg">Fly to <strong>Houston</strong> for the</p>
+          <p class="game">Astros <i>vs.</i> Cubs<span class="when">Friday game</span></p>
+          <p class="star" aria-hidden="true">★</p>
+          <p class="leg">drive to <strong>Arlington</strong> for the</p>
+          <p class="game">Rangers <i>vs.</i> Tigers<span class="when">Saturday game</span></p>
+          <div class="seal" aria-hidden="true">⚾</div>
+        </div>
+      </div>
+    </li>
+
+    <li class="ticket t4">
+      <div class="stub-wrap">
+        <div class="stub"><span>Admit</span><b>1</b><small>No. 4</small></div>
+        <div class="perf" aria-hidden="true"></div>
+        <div class="main">
+          <div class="top"><span>Ticket No. 4</span><span>★ Road Trip ★</span></div>
+          <p class="dates">April 23–24</p>
+          <p class="days">Friday &amp; Saturday</p>
+          <p class="leg">Fly to <strong>Philadelphia</strong> for the</p>
+          <p class="game">Phillies <i>vs.</i> D-backs<span class="when">Friday game</span></p>
+          <p class="star" aria-hidden="true">★</p>
+          <p class="leg">drive to <strong>Baltimore</strong> for the</p>
+          <p class="game">Orioles <i>vs.</i> Marlins<span class="when">Saturday game</span></p>
+          <div class="seal" aria-hidden="true">⚾</div>
+        </div>
+      </div>
+    </li>
+
+    <li class="ticket t5">
+      <div class="stub-wrap">
+        <div class="stub"><span>Admit</span><b>1</b><small>No. 5</small></div>
+        <div class="perf" aria-hidden="true"></div>
+        <div class="main">
+          <div class="top"><span>Ticket No. 5</span><span>★ Road Trip ★</span></div>
+          <p class="dates">April 23–24</p>
+          <p class="days">Friday &amp; Saturday</p>
+          <p class="leg">Fly to <strong>Washington</strong> for the</p>
+          <p class="game">Nationals <i>vs.</i> Dodgers<span class="when">Friday game</span></p>
+          <p class="star" aria-hidden="true">★</p>
+          <p class="leg">drive to <strong>Baltimore</strong> for the</p>
+          <p class="game">Orioles <i>vs.</i> Marlins<span class="when">Saturday game</span></p>
+          <div class="seal" aria-hidden="true">⚾</div>
+        </div>
+      </div>
+    </li>
+
+    <li class="ticket t6">
+      <div class="stub-wrap">
+        <div class="stub"><span>Admit</span><b>1</b><small>No. 6</small></div>
+        <div class="perf" aria-hidden="true"></div>
+        <div class="main">
+          <div class="top"><span>Ticket No. 6</span><span>★ Road Trip ★</span></div>
+          <p class="dates">April 23–24</p>
+          <p class="days">Friday &amp; Saturday</p>
+          <p class="leg">Fly to <strong>Philadelphia</strong> for the</p>
+          <p class="game">Phillies <i>vs.</i> D-backs<span class="when">Friday game</span></p>
+          <p class="star" aria-hidden="true">★</p>
+          <p class="leg">drive to <strong>Washington</strong> for the</p>
+          <p class="game">Nationals <i>vs.</i> Dodgers<span class="when">Saturday game</span></p>
+          <div class="seal" aria-hidden="true">⚾</div>
+        </div>
+      </div>
+    </li>
+  </ol>
+
+  <div class="end">
+    <p>Which one will it be, slugger?</p>
+    <small>★ Merry Christmas ★</small>
+  </div>
 </main>
+
 <script>
-(() => {
-  const NS = "http://www.w3.org/2000/svg";
-  // sunburst rays behind the ball
-  const rays = document.getElementById("rays");
-  for (let i = 0; i < 36; i++) {
-    const a = (i / 36) * Math.PI * 2;
-    const l = document.createElementNS(NS, "line");
-    l.setAttribute("x1", 300 + Math.cos(a) * 118); l.setAttribute("y1", 430 + Math.sin(a) * 118);
-    l.setAttribute("x2", 300 + Math.cos(a) * 168); l.setAttribute("y2", 430 + Math.sin(a) * 168);
-    l.setAttribute("stroke-linecap", "round");
-    rays.appendChild(l);
+{
+  const film = document.getElementById("film");
+  const vid = document.getElementById("vid");
+  const play = document.getElementById("play");
+  const root = document.documentElement;
+
+  // marquee bulbs around the scoreboard, spaced to its size
+  const bulbs = document.querySelector(".bulbs");
+  const drawBulbs = () => {
+    const w = bulbs.clientWidth, h = bulbs.clientHeight, gap = 22;
+    const nx = Math.max(2, Math.round(w / gap)), ny = Math.max(2, Math.round(h / gap));
+    let html = "";
+    for (let i = 0; i <= nx; i++) html += `<i style="left:${(i / nx) * 100}%;top:0"></i><i style="left:${(i / nx) * 100}%;top:100%"></i>`;
+    for (let j = 1; j < ny; j++) html += `<i style="top:${(j / ny) * 100}%;left:0"></i><i style="top:${(j / ny) * 100}%;left:100%"></i>`;
+    bulbs.innerHTML = html;
+  };
+  if ("ResizeObserver" in window) {
+    const bulbObserver = new ResizeObserver(drawBulbs);
+    bulbObserver.observe(bulbs);
+  } else {
+    drawBulbs();
   }
-  // V-shaped stitches along each seam
-  const out = document.getElementById("stitches");
-  ["seamL", "seamR"].forEach((id, side) => {
-    const p = document.getElementById(id), len = p.getTotalLength(), n = 13;
-    for (let i = 0; i <= n; i++) {
-      const s = (i / n) * len, a = p.getPointAtLength(Math.max(0, s - 1)), b = p.getPointAtLength(Math.min(len, s + 1));
-      const pt = p.getPointAtLength(s);
-      let tx = b.x - a.x, ty = b.y - a.y; const m = Math.hypot(tx, ty) || 1; tx /= m; ty /= m;
-      const nx = -ty, ny = tx, w = 9, back = 4;
-      const d = `M${pt.x + nx * w - tx * back},${pt.y + ny * w - ty * back} L${pt.x},${pt.y} L${pt.x - nx * w - tx * back},${pt.y - ny * w - ty * back}`;
-      const v = document.createElementNS(NS, "path"); v.setAttribute("d", d); out.appendChild(v);
-    }
-  });
-})();
+
+  const setRatio = r => { if (r > 0.3 && r < 4) root.style.setProperty("--ratio", r.toFixed(4)); };
+  const noFilm = () => film.classList.add("no-film");
+
+  const yt = (film.dataset.youtube || "").trim();
+  if (yt) {
+    vid.remove(); play.remove();
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(yt) + "?rel=0&playsinline=1";
+    f.title = "The film";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    film.prepend(f);
+  } else {
+    vid.addEventListener("error", noFilm);
+    if (vid.error || vid.networkState === 3) noFilm();
+    vid.addEventListener("loadedmetadata", () => setRatio(vid.videoWidth / vid.videoHeight));
+    if (vid.readyState >= 1) setRatio(vid.videoWidth / vid.videoHeight);
+    vid.addEventListener("play", () => film.classList.add("playing"));
+    play.addEventListener("click", () => {
+      film.classList.add("playing");
+      const p = vid.play();
+      if (p && p.catch) p.catch(() => {});
+    });
+  }
+
+  // tickets slide in as they come into view
+  const tickets = document.querySelectorAll(".ticket");
+  if ("IntersectionObserver" in window) {
+    const ticketObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ticketObserver.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    tickets.forEach(t => ticketObserver.observe(t));
+  } else {
+    tickets.forEach(t => t.classList.add("in"));
+  }
+}
 </script>
 </body>
 </html>
