@@ -225,6 +225,11 @@
 
   .end { text-align: center; color: var(--paper); margin-top: clamp(36px, 6vh, 60px); }
   .end p { font: 400 clamp(28px, 6vw, 44px)/1.1 Yesteryear, cursive; }
+  .end .fine {
+    font: 14px/1.55 "Special Elite", "Courier New", monospace; color: var(--paper-dk);
+    max-width: 30em; margin: 14px auto 0; padding: 10px 14px; border-top: 1px dashed #e2d0a866; border-bottom: 1px dashed #e2d0a866;
+  }
+  .end .fine b { font-weight: 400; color: #e3a35c; text-transform: uppercase; letter-spacing: .12em; }
   .end small { display: block; margin-top: 8px; color: var(--paper-dk); letter-spacing: .2em; font-size: 12px; text-transform: uppercase; }
 
   /* tickets slide in as you scroll (only when scripts run) */
@@ -400,6 +405,7 @@
 
   <div class="end">
     <p>Which one will it be, slugger?</p>
+    <p class="fine"><b>The fine print:</b> if baseball goes on strike, we might have to change the dates or switch up the plan. But whatever happens, we're still going to have a blast!</p>
     <small>★ Merry Christmas ★</small>
   </div>
 </main>
