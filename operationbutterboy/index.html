@@ -198,7 +198,8 @@
   .stub b { font: 400 clamp(26px, 6vw, 40px)/1 Rye, serif; font-weight: 400; }
   .stub small { font-size: 11px; letter-spacing: .1em; }
   /* the perforated tear line */
-  .perf { background: radial-gradient(circle at 50% 50%, #2b2118cc 2.6px, #0000 3.2px) 0 0 / 12px 14px repeat-y; }
+  .perf { position: relative; }
+  .perf svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
   .main { padding: clamp(16px, 3vw, 24px) clamp(16px, 3.4vw, 28px) clamp(18px, 3vw, 26px) clamp(10px, 2vw, 16px); position: relative; }
   .main::before { /* thin double-rule frame */
@@ -232,19 +233,92 @@
   .end .fine b { font-weight: 400; color: #e3a35c; text-transform: uppercase; letter-spacing: .12em; }
   .end small { display: block; margin-top: 8px; color: var(--paper-dk); letter-spacing: .2em; font-size: 12px; text-transform: uppercase; }
 
-  /* tickets slide in as you scroll (only when scripts run) */
-  .js .ticket { opacity: 0; translate: 0 40px; transition: opacity .6s ease, translate .6s cubic-bezier(.2,.8,.2,1), transform .25s; }
-  .js .ticket.in { opacity: 1; translate: 0 0; }
+  /* ---------- SCROLL FUN ---------- */
+  /* tickets get thrown in from alternating sides (only when scripts run) */
+  .js .ticket {
+    opacity: 0; translate: -80px 30px; rotate: -7deg;
+    transition: opacity .5s ease, translate .7s cubic-bezier(.2,1.3,.4,1), rotate .7s cubic-bezier(.2,1.3,.4,1), transform .25s;
+  }
+  .js .ticket:nth-child(even) { translate: 80px 30px; rotate: 7deg; }
+  .js .ticket.in { opacity: 1; translate: 0 0; rotate: 0deg; }
+  /* the baseball seal pops in with a spin once the ticket lands */
+  .js .ticket .seal { scale: 0; }
+  .js .ticket.in .seal { animation: sealPop .7s .45s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes sealPop { from { scale: 0; rotate: -300deg; } to { scale: 1; rotate: 0deg; } }
+
+  /* a fly ball arcs over "Pick Your Trip" as you scroll past it */
+  .head { position: relative; }
+  .arc { position: absolute; inset: -40px -6% 0; width: 112%; height: calc(100% + 40px); pointer-events: none; overflow: visible; }
+  .arc path { fill: none; stroke: #efe2c4; stroke-opacity: .35; stroke-width: 2; stroke-dasharray: 0 1; stroke-linecap: round; }
+  .flyball { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px; pointer-events: none; filter: drop-shadow(0 4px 3px #0006); will-change: transform; }
+  html:not(.js) .flyball, html:not(.js) .arc { display: none; }
+
+  /* base-path tracker: the runner goes around the bases as you read the tickets */
+  .diamond {
+    position: fixed; left: 10px; bottom: 10px; z-index: 5; width: 74px; height: 74px; pointer-events: none;
+    opacity: 0; translate: 0 20px; transition: opacity .3s, translate .3s;
+  }
+  .diamond.show { opacity: 1; translate: 0 0; }
+  .diamond svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 4px 6px #0008); }
+  .diamond .base { fill: #efe2c4; stroke: #2b2118; stroke-width: 2.5; transition: fill .25s; }
+  .diamond .base.lit { fill: #ffd98a; }
+  .safe {
+    position: absolute; left: 50%; bottom: 100%; translate: -50% 0; scale: 0;
+    font: 400 18px Rye, serif; color: var(--red); background: var(--paper); border: 2.5px solid var(--ink);
+    padding: 0 6px; rotate: -8deg; white-space: nowrap; transition: scale .3s cubic-bezier(.2,1.6,.4,1);
+  }
+  .diamond.home .safe { scale: 1; }
+
+  /* home run at the bottom: bat swings, ball flies out, CRACK! */
+  .homerun { position: relative; width: min(300px, 86%); height: 150px; margin: 0 auto 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .homerun .bat { position: absolute; left: 34%; bottom: 0; height: 150px; width: auto; transform-origin: 50% 97%; rotate: -80deg; }
+  .homerun .ball { position: absolute; left: calc(34% + 12px); top: 14px; width: 30px; height: 30px; }
+  .crack {
+    position: absolute; right: 0; top: 6px; font: 400 30px Rye, serif; color: var(--red);
+    -webkit-text-stroke: 1px var(--ink); text-shadow: 2px 2px 0 var(--paper); rotate: -10deg; scale: 0;
+  }
+  .homerun.go .bat { animation: swing .5s cubic-bezier(.5,0,.3,1) forwards; }
+  .homerun.go .ball { animation: launch 1.3s .2s cubic-bezier(.2,.6,.4,1) forwards; }
+  .homerun.go .crack { animation: crack .9s .22s cubic-bezier(.2,1.6,.4,1) forwards; }
+  @keyframes swing { from { rotate: -80deg; } to { rotate: 35deg; } }
+  @keyframes launch {
+    0% { translate: 0 0; rotate: 0deg; scale: 1; opacity: 1; }
+    80% { opacity: 1; }
+    100% { translate: 240px -320px; rotate: 900deg; scale: .35; opacity: 0; }
+  }
+  @keyframes crack { 0% { scale: 0; } 60% { scale: 1.25; } 100% { scale: 1; } }
+  .homerun .tap { position: absolute; left: 0; bottom: 2px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--paper-dk); opacity: 0; transition: opacity .4s 1.4s; }
+  .homerun.go .tap { opacity: .7; }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .bulbs i, .arrow, .leader .sweep { animation: none; }
-    .js .ticket { opacity: 1; translate: none; transition: none; }
+    .js .ticket, .js .ticket:nth-child(even) { opacity: 1; translate: none; rotate: none; transition: none; }
+    .js .ticket .seal { scale: 1; animation: none; }
+    .flyball, .arc { display: none; }
+    .homerun.go .bat, .homerun.go .ball, .homerun.go .crack { animation: none; }
+    .homerun.go .crack { scale: 1; }
+    .diamond, .safe { transition: none; }
   }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="holes" width="12" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="7" r="2.8" fill="#2b2118" fill-opacity=".8"/>
+    </pattern>
+    <symbol id="ball" viewBox="-20 -20 40 40">
+      <circle r="18" fill="#f6ecd6" stroke="#2b2118" stroke-width="2.5"/>
+      <path d="M-11 -14 C-4 -6 -4 6 -11 14 M11 -14 C4 -6 4 6 11 14" fill="none" stroke="#2b2118" stroke-width="1" opacity=".5"/>
+      <path d="M-11 -14 C-4 -6 -4 6 -11 14 M11 -14 C4 -6 4 6 11 14" fill="none" stroke="#a3322b" stroke-width="3" stroke-dasharray="1.6 2.4"/>
+    </symbol>
+    <linearGradient id="woodg" x1="0" x2="1">
+      <stop offset="0" stop-color="#d9a36b"/><stop offset=".5" stop-color="#c58b52"/><stop offset="1" stop-color="#9a6534"/>
+    </linearGradient>
+  </defs>
+</svg>
 
 <header class="hero">
   <p class="kicker">★ Special Christmas Bulletin ★</p>
@@ -288,6 +362,8 @@
 
 <main class="trips" id="trips">
   <div class="head">
+    <svg class="arc" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path id="arcPath" d="M0 190 Q500 -150 1000 190" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+    <svg class="flyball" id="flyball" aria-hidden="true"><use href="#ball"/></svg>
     <p class="kicker">★ Season of 2027 ★</p>
     <h2>Pick Your Trip</h2>
     <p>Two cities. Two ballgames. One big road trip. Read every ticket, then pick the one you want!</p>
@@ -297,7 +373,7 @@
     <li class="ticket t1">
       <div class="stub-wrap">
         <div class="stub"><span>Admit</span><b>1</b><small>No. 1</small></div>
-        <div class="perf" aria-hidden="true"></div>
+        <div class="perf" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#holes)"/></svg></div>
         <div class="main">
           <div class="top"><span>Ticket No. 1</span><span>★ Road Trip ★</span></div>
           <p class="dates">April 23–24</p>
@@ -315,7 +391,7 @@
     <li class="ticket t2">
       <div class="stub-wrap">
         <div class="stub"><span>Admit</span><b>1</b><small>No. 2</small></div>
-        <div class="perf" aria-hidden="true"></div>
+        <div class="perf" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#holes)"/></svg></div>
         <div class="main">
           <div class="top"><span>Ticket No. 2</span><span>★ Road Trip ★</span></div>
           <p class="dates">April 23–24</p>
@@ -333,7 +409,7 @@
     <li class="ticket t3">
       <div class="stub-wrap">
         <div class="stub"><span>Admit</span><b>1</b><small>No. 3</small></div>
-        <div class="perf" aria-hidden="true"></div>
+        <div class="perf" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#holes)"/></svg></div>
         <div class="main">
           <div class="top"><span>Ticket No. 3</span><span>★ Road Trip ★</span></div>
           <p class="dates">April 23–24</p>
@@ -351,7 +427,7 @@
     <li class="ticket t4">
       <div class="stub-wrap">
         <div class="stub"><span>Admit</span><b>1</b><small>No. 4</small></div>
-        <div class="perf" aria-hidden="true"></div>
+        <div class="perf" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#holes)"/></svg></div>
         <div class="main">
           <div class="top"><span>Ticket No. 4</span><span>★ Road Trip ★</span></div>
           <p class="dates">April 23–24</p>
@@ -369,7 +445,7 @@
     <li class="ticket t5">
       <div class="stub-wrap">
         <div class="stub"><span>Admit</span><b>1</b><small>No. 5</small></div>
-        <div class="perf" aria-hidden="true"></div>
+        <div class="perf" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#holes)"/></svg></div>
         <div class="main">
           <div class="top"><span>Ticket No. 5</span><span>★ Road Trip ★</span></div>
           <p class="dates">May 14–15</p>
@@ -387,7 +463,7 @@
     <li class="ticket t6">
       <div class="stub-wrap">
         <div class="stub"><span>Admit</span><b>1</b><small>No. 6</small></div>
-        <div class="perf" aria-hidden="true"></div>
+        <div class="perf" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#holes)"/></svg></div>
         <div class="main">
           <div class="top"><span>Ticket No. 6</span><span>★ Road Trip ★</span></div>
           <p class="dates">May 14–15</p>
@@ -404,11 +480,35 @@
   </ol>
 
   <div class="end">
+    <div class="homerun" id="homerun" aria-hidden="true">
+      <svg class="bat" viewBox="-24 -206 48 418">
+        <path d="M-6,200 L-5,70 C-5,15 -19,-50 -19,-105 L-19,-178 Q-19,-202 0,-202 Q19,-202 19,-178 L19,-105 C19,-50 5,15 5,70 L6,200 Z" fill="url(#woodg)" stroke="#2b2118" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M-5.5,150 H5.5 M-5.5,162 H5.5 M-5.5,174 H5.5 M-5.5,186 H5.5" stroke="#2b2118" stroke-width="3" opacity=".75"/>
+        <ellipse cx="0" cy="204" rx="13" ry="6.5" fill="#9a6534" stroke="#2b2118" stroke-width="4"/>
+      </svg>
+      <svg class="ball"><use href="#ball"/></svg>
+      <span class="crack">CRACK!</span>
+      <span class="tap">tap for another swing</span>
+    </div>
     <p>Which one will it be, slugger?</p>
     <p class="fine"><b>The fine print:</b> if baseball is still on strike, we might have to change the dates or switch up the plan. But whatever happens, we're still going to have a blast!</p>
     <small>★ Merry Christmas ★</small>
   </div>
 </main>
+
+<div class="diamond" id="diamond" aria-hidden="true">
+  <span class="safe">SAFE!</span>
+  <svg viewBox="0 0 100 100">
+    <rect x="17" y="17" width="66" height="66" rx="3" transform="rotate(45 50 50)" fill="#2f4c3a" stroke="#2b2118" stroke-width="3"/>
+    <rect x="31" y="31" width="38" height="38" transform="rotate(45 50 50)" fill="#c58b52" stroke="#2b2118" stroke-width="2"/>
+    <rect x="37" y="37" width="26" height="26" transform="rotate(45 50 50)" fill="#2f4c3a"/>
+    <rect class="base" data-b="1" x="81" y="44" width="11" height="11" transform="rotate(45 86.5 49.5)"/>
+    <rect class="base" data-b="2" x="44.5" y="7" width="11" height="11" transform="rotate(45 50 12.5)"/>
+    <rect class="base" data-b="3" x="8" y="44" width="11" height="11" transform="rotate(45 13.5 49.5)"/>
+    <path class="base" data-b="4" d="M44 82 H56 V88 L50 94 L44 88 Z"/>
+    <circle id="runner" cx="50" cy="88" r="6.5" fill="#a3322b" stroke="#efe2c4" stroke-width="2"/>
+  </svg>
+</div>
 
 <script>
 {
@@ -458,6 +558,66 @@
       if (p && p.catch) p.catch(() => {});
     });
   }
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // home run: swing once when it scrolls into view, and again on every tap
+  const hr = document.getElementById("homerun");
+  const swing = () => { hr.classList.remove("go"); void hr.offsetWidth; hr.classList.add("go"); };
+  hr.addEventListener("click", swing);
+  if ("IntersectionObserver" in window) {
+    const hrObserver = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) { swing(); hrObserver.disconnect(); }
+    }, { threshold: 0.6 });
+    hrObserver.observe(hr);
+  } else {
+    hr.classList.add("go");
+  }
+
+  // scroll-linked: fly ball over the heading, runner around the bases
+  const head = document.querySelector(".head");
+  const fly = document.getElementById("flyball");
+  const arcPath = document.getElementById("arcPath");
+  const hero = document.querySelector(".hero");
+  const diamond = document.getElementById("diamond");
+  const runner = document.getElementById("runner");
+  const bases = diamond.querySelectorAll(".base");
+  const corners = [[50, 88], [86.5, 49.5], [50, 12.5], [13.5, 49.5], [50, 88]];
+  const clamp = v => Math.min(1, Math.max(0, v));
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const vh = innerHeight;
+
+    // fly ball: t goes 0 to 1 as the heading moves from the bottom of the screen to near the top
+    const r = head.getBoundingClientRect();
+    const t = clamp((vh - r.top) / (vh * 0.85));
+    if (!reduce) {
+      const w = r.width * 1.12, h = r.height + 40, x0 = -r.width * 0.06, y0 = -40;
+      const u = 1 - t;
+      const qx = u * u * 0 + 2 * u * t * 500 + t * t * 1000;      // same curve as the dotted path
+      const qy = u * u * 190 + 2 * u * t * -150 + t * t * 190;
+      fly.style.transform = `translate(${x0 + (qx / 1000) * w}px, ${y0 + (qy / 200) * h}px) rotate(${t * 900}deg)`;
+      fly.style.opacity = t > 0 && t < 1 ? 1 : 0;
+      arcPath.style.strokeDasharray = `${t} 1`;
+    }
+
+    // base path: runner goes around as you read through the tickets
+    const start = hero.offsetHeight * 0.6;
+    const max = document.documentElement.scrollHeight - vh;
+    const p = clamp((scrollY - start) / Math.max(1, max - start));
+    diamond.classList.toggle("show", scrollY > start);
+    const leg = Math.min(3, Math.floor(p * 4)), f = p * 4 - leg;
+    const [ax, ay] = corners[leg], [bx, by] = corners[leg + 1];
+    runner.setAttribute("cx", (ax + (bx - ax) * f).toFixed(1));
+    runner.setAttribute("cy", (ay + (by - ay) * f).toFixed(1));
+    bases.forEach(b => b.classList.toggle("lit", p >= b.dataset.b / 4 - 0.001));
+    diamond.classList.toggle("home", p > 0.985);
+  };
+  const requestTick = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
+  addEventListener("scroll", requestTick, { passive: true });
+  addEventListener("resize", requestTick);
+  onScroll();
 
   // tickets slide in as they come into view
   const tickets = document.querySelectorAll(".ticket");
