@@ -225,9 +225,10 @@ const caseCard = (p, size) => `<a class="card" href="project-${esc(p.slug)}.html
 
 // a piece is labelled Video or Stills by what it holds; "kind" in the data
 // overrides that (animated images, say)
+const popupImages = (a) => (a.images || []).map((src) => (loopFor(src) ? { src, loop: loopFor(src) } : src));
 const kindOf = (a) => a.kind || (a.video ? "Video" : "Stills");
-const pieceCard = (a, size) => `<button type="button" class="card piece" data-kind="piece" data-size="${esc(size)}" data-tags="${esc(tagsOf(a).join(" "))}" data-item="${item({ title: a.title, video: a.video, images: a.images })}">
-  <span class="im"><img src="${esc(a.thumb)}"${dims(a.thumb)} alt="" loading="lazy"></span>
+const pieceCard = (a, size) => `<button type="button" class="card piece" data-kind="piece" data-size="${esc(size)}" data-tags="${esc(tagsOf(a).join(" "))}" data-item="${item({ title: a.title, video: a.video, images: popupImages(a) })}">
+  <span class="im"><img src="${esc(a.thumb)}"${dims(a.thumb)} alt="" loading="lazy">${loopFor(a.thumb) ? `<video class="hov" src="${esc(loopFor(a.thumb))}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : ""}</span>
   <span class="kind mono">${a.video ? "&#9654; " : ""}${esc(kindOf(a))}</span>
   <span class="cap"><strong>${esc(a.title)}</strong><span class="mono">${meta(a, kindOf(a))}</span></span></button>`;
 
@@ -330,7 +331,7 @@ function buildLogos() {
     const inner = `<span class="art">${mark(l, true)}</span><span class="nm mono"><span>${esc(l.name)}</span>${t ? "<b>View project &nearr;</b>" : ""}</span>`;
     const cls = `logo rise${l.color ? " has-full" : ""}`;
     if (t && t.slug) return `<a class="${cls}" href="project-${esc(t.slug)}.html">${inner}</a>`;
-    if (t) return `<button type="button" class="${cls}" data-item="${item({ title: t.title, video: t.video, images: t.images })}">${inner}</button>`;
+    if (t) return `<button type="button" class="${cls}" data-item="${item({ title: t.title, video: t.video, images: popupImages(t) })}">${inner}</button>`;
     return `<div class="${cls}">${inner}</div>`;
   };
   return `${head({ title: `${logos.title} — ${site.name}`, description: `${logos.title} by ${site.name}, including ${listed(logos.items.map((l) => l.name))}.`, page: LOGOS_PAGE })}
@@ -387,6 +388,17 @@ ${footer()}`;
 
 // text sections become cards; a run of images shows the first full width and
 // the rest in pairs (an odd one out goes full width); videos are full width
+// An animation is a short silent video with a still beside it: name.mp4 next
+// to name.webp. Pick the still in the CMS and the page plays the video.
+const loopFor = (src) => {
+  const mp4 = String(src || "").replace(/\.\w+$/, ".mp4");
+  return mp4 !== src && fs.existsSync(path.join(ROOT, mp4)) ? mp4 : "";
+};
+// site.js swaps the browser's own controls for a pause button and plays the
+// loop only while it is on screen (never for reduced-motion visitors)
+const loopTag = (src, alt) =>
+  `<div class="loop"><video src="${esc(loopFor(src))}" poster="${esc(src)}"${dims(src)} aria-label="${esc(alt)}" muted loop playsinline controls preload="none"></video></div>`;
+
 // an image with a larger copy beside it (name-full.webp next to name.webp)
 // links to that copy, so pages stay light and the detail is one click away
 const fullSize = (src) => {
@@ -400,7 +412,7 @@ function projectBlocks(p) {
   const flush = () => {
     run.forEach((b, i) => {
       const fullWidth = i === 0 || ((run.length - 1) % 2 === 1 && i === run.length - 1);
-      const pic = `<img src="${esc(b.src)}"${dims(b.src)} alt="${esc(b.caption || p.title)}" loading="lazy">`;
+      const pic = loopFor(b.src) ? loopTag(b.src, b.caption || p.title) : `<img src="${esc(b.src)}"${dims(b.src)} alt="${esc(b.caption || p.title)}" loading="lazy">`;
       const big = fullSize(b.src);
       const linked = big ? `<a class="zoom" href="${esc(big)}" target="_blank" rel="noopener" aria-label="${esc(b.caption || p.title)}, open full size">${pic}<span class="mono">Full size &nearr;</span></a>` : pic;
       out.push(`<figure class="media ${fullWidth ? "m12" : "m6"} rise">${linked}${b.caption ? `<figcaption class="mono">${esc(b.caption)}</figcaption>` : ""}</figure>`);

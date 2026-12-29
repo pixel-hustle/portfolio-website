@@ -248,6 +248,13 @@ button.reel{width:100%;text-align:left}
 .vid button:hover i{background:var(--hot);color:var(--on-hot);transform:translate(-50%,-50%) scale(1.06)}
 figure.media figcaption{padding:10px 14px;background:var(--card);color:var(--mute)}
 .backlink{color:var(--faint)}.backlink:hover{color:var(--hot-deep)}
+/* loops: silent animations with a pause button */
+.loop{position:relative}
+.loop video{display:block;width:100%;height:auto}
+.loop button{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:rgba(20,20,20,.72);color:#fff;font-size:12px;line-height:44px;text-align:center;transition:background .2s}
+.loop button:hover{background:var(--hot-deep);color:var(--on-hot)}
+.look .loop{border-radius:calc(var(--r)*.6);overflow:hidden}
+.work .card video.hov{width:100%;height:100%;object-fit:cover}
 .zoom{display:block;position:relative;cursor:zoom-in}
 .zoom .mono{position:absolute;right:12px;top:12px;padding:5px 10px;border-radius:99px;background:rgba(20,20,20,.72);color:#fff}
 @media(max-width:620px){.zoom .mono{right:6px;top:6px;padding:3px 8px;font-size:9px}}

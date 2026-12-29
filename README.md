@@ -44,6 +44,10 @@ The CMS runs only on your machine. What you publish is still just static files.
 (about 2800 px wide) and put the original beside it with `-full` in its name, like
 `poster.webp` and `poster-full.webp`. The page shows the first and links to the second.
 
+**Animations:** save them as a silent MP4 with a still image beside it, same name
+(`loader.mp4` and `loader.webp`), and pick the still in the CMS. The page plays the
+video with a pause button. Animated GIFs and WebPs work too, but are far heavier.
+
 **Link previews:** a 1200 × 630 JPG named after a project's slug in
 `assets/img/share/` is the picture people see when that page is shared.
 `home.jpg` covers every other page.

@@ -82,6 +82,41 @@ document.querySelectorAll("[data-back-work]").forEach((a) => {
   if (k && k !== "all") a.setAttribute("href", `index.html?filter=${encodeURIComponent(k)}#work`);
 });
 
+// ---- loops: short silent animations that play while on screen, with a pause button ----
+const loops = "IntersectionObserver" in window && new IntersectionObserver((entries) =>
+  entries.forEach(({ target: v, isIntersecting }) => {
+    if (isIntersecting && !v.dataset.held) v.play().catch(() => {}); else v.pause();
+  }), { threshold: 0.2 });
+function setupLoop(box) {
+  const v = box.querySelector("video");
+  const btn = document.createElement("button");
+  const face = () => {
+    btn.textContent = v.paused ? "\u25B6" : "\u275A\u275A";
+    btn.setAttribute("aria-label", v.paused ? "Play the animation" : "Pause the animation");
+  };
+  btn.type = "button";
+  btn.addEventListener("click", () => {
+    if (v.paused) { delete v.dataset.held; v.play().catch(() => {}); } else { v.dataset.held = "1"; v.pause(); }
+  });
+  v.addEventListener("play", face);
+  v.addEventListener("pause", face);
+  v.muted = true;
+  v.controls = false;
+  if (CALM || !loops) v.dataset.held = "1";
+  face();
+  box.append(btn);
+  if (loops) loops.observe(v);
+}
+document.querySelectorAll(".loop").forEach(setupLoop);
+
+// an animated tile on the Work grid plays while it is hovered or focused
+if (!CALM) document.querySelectorAll(".card video.hov").forEach((v) => {
+  const card = v.closest(".card");
+  v.muted = true;
+  ["pointerenter", "focus"].forEach((e) => card.addEventListener(e, () => v.play().catch(() => {})));
+  ["pointerleave", "blur"].forEach((e) => card.addEventListener(e, () => v.pause()));
+});
+
 // ---- pop-up viewer: quick-look projects, the reel, logo projects, bench screenshots ----
 const dlg = document.querySelector("dialog.look");
 if (dlg) {
@@ -97,7 +132,18 @@ if (dlg) {
         v.appendChild(ytFrame(d.video, d.title));
         stack.appendChild(v);
       }
-      (d.images || []).forEach((src) => {
+      (d.images || []).forEach((it) => {
+        const src = it.src || it;
+        if (it.loop) {
+          const box = document.createElement("div");
+          const v = document.createElement("video");
+          box.className = "loop";
+          v.src = it.loop; v.poster = src; v.loop = v.playsInline = true;
+          v.setAttribute("aria-label", d.title);
+          box.appendChild(v);
+          stack.appendChild(box);
+          return setupLoop(box);
+        }
         const im = new Image();
         im.src = src;
         im.alt = d.title;

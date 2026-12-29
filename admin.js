@@ -27,7 +27,7 @@ const PORT = 5252;
 const MIME = {
   ".html": "text/html", ".css": "text/css", ".js": "text/javascript",
   ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif",
+  ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif", ".mp4": "video/mp4",
   ".svg": "image/svg+xml", ".ico": "image/x-icon",
 };
 
