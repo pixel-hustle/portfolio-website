@@ -40,6 +40,14 @@ Click **Save & Rebuild** when done. Preview the result at
 
 The CMS runs only on your machine. What you publish is still just static files.
 
+**Very large images:** to keep a page light, save a smaller copy for the page
+(about 2800 px wide) and put the original beside it with `-full` in its name, like
+`poster.webp` and `poster-full.webp`. The page shows the first and links to the second.
+
+**Link previews:** a 1200 × 630 JPG named after a project's slug in
+`assets/img/share/` is the picture people see when that page is shared.
+`home.jpg` covers every other page.
+
 ## Rebuilding without the CMS
 
 If you edit `data/data.json` by hand:

@@ -351,13 +351,23 @@ ${footer()}`;
 
 // text sections become cards; a run of images shows the first full width and
 // the rest in pairs (an odd one out goes full width); videos are full width
+// an image with a larger copy beside it (name-full.webp next to name.webp)
+// links to that copy, so pages stay light and the detail is one click away
+const fullSize = (src) => {
+  const big = src.replace(/(\.\w+)$/, "-full$1");
+  return big !== src && fs.existsSync(path.join(ROOT, big)) ? big : "";
+};
+
 function projectBlocks(p) {
   const out = [];
   let run = [];
   const flush = () => {
     run.forEach((b, i) => {
       const fullWidth = i === 0 || ((run.length - 1) % 2 === 1 && i === run.length - 1);
-      out.push(`<figure class="media ${fullWidth ? "m12" : "m6"} rise"><img src="${esc(b.src)}" alt="${esc(b.caption || p.title)}" loading="lazy">${b.caption ? `<figcaption class="mono">${esc(b.caption)}</figcaption>` : ""}</figure>`);
+      const pic = `<img src="${esc(b.src)}" alt="${esc(b.caption || p.title)}" loading="lazy">`;
+      const big = fullSize(b.src);
+      const linked = big ? `<a class="zoom" href="${esc(big)}" target="_blank" rel="noopener" aria-label="${esc(b.caption || p.title)}, open full size">${pic}<span class="mono">Full size &nearr;</span></a>` : pic;
+      out.push(`<figure class="media ${fullWidth ? "m12" : "m6"} rise">${linked}${b.caption ? `<figcaption class="mono">${esc(b.caption)}</figcaption>` : ""}</figure>`);
     });
     run = [];
   };

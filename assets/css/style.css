@@ -246,6 +246,9 @@ button.reel{width:100%;text-align:left}
 .vid button:hover i{background:var(--hot);color:var(--on-hot);transform:translate(-50%,-50%) scale(1.06)}
 figure.media figcaption{padding:10px 14px;background:var(--card);color:var(--mute)}
 .backlink{color:var(--faint)}.backlink:hover{color:var(--hot-text)}
+.zoom{display:block;position:relative;cursor:zoom-in}
+.zoom .mono{position:absolute;right:12px;top:12px;padding:5px 10px;border-radius:99px;background:rgba(20,20,20,.72);color:#fff}
+@media(max-width:620px){.zoom .mono{right:6px;top:6px;padding:3px 8px;font-size:9px}}
 /* test bench */
 .bench{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
 .bench .info{grid-column:span 4;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
