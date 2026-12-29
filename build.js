@@ -64,6 +64,36 @@ const accent = (s) =>
 
 const mailto = `mailto:${site.email}?subject=${encodeURIComponent(site.emailSubject || "")}`;
 const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+// Pixel size of an image, read from the file's own header (PNG, JPEG, WebP),
+// so every <img> can carry width and height and the page doesn't jump as
+// pictures arrive. Anything it can't read simply goes without.
+const sizes = new Map();
+function dims(src) {
+  if (!src || /^https?:/.test(src)) return "";
+  if (!sizes.has(src)) {
+    let wh = null;
+    try { wh = readSize(fs.readFileSync(path.join(ROOT, src))); } catch (e) {}
+    sizes.set(src, wh ? ` width="${wh[0]}" height="${wh[1]}"` : "");
+  }
+  return sizes.get(src);
+}
+function readSize(b) {
+  if (b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  if (b.toString("latin1", 0, 4) === "RIFF" && b.toString("latin1", 8, 12) === "WEBP") {
+    const kind = b.toString("latin1", 12, 16);
+    if (kind === "VP8X") return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+    if (kind === "VP8L") { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >>> 14) & 0x3fff) + 1]; }
+    if (kind === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  }
+  if (b.readUInt16BE(0) === 0xffd8) {
+    for (let i = 2; i < b.length - 9; ) {
+      const m = b[i + 1];
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  }
+  return null;
+}
 const listed = (names) => new Intl.ListFormat("en").format(names);
 const jsonScript = (obj) => JSON.stringify(obj).replace(/</g, "\\u003c");
 const item = (obj) => esc(JSON.stringify(obj));
@@ -90,7 +120,7 @@ const gridArch = arch.filter((a) => !viaWall.has(a.id));
 // stylesheet's folder, which would point at the wrong place.
 const mark = (l, withColor) =>
   `<span class="mark" style="-webkit-mask-image:url('${esc(l.mono)}');mask-image:url('${esc(l.mono)}')" role="img" aria-label="${esc(l.name)}"></span>${
-    withColor && l.color ? `<img class="full" src="${esc(l.color)}" alt="" loading="lazy">` : ""
+    withColor && l.color ? `<img class="full" src="${esc(l.color)}"${dims(l.color)} alt="" loading="lazy">` : ""
   }`;
 
 // ---------- shared shell ----------
@@ -183,7 +213,7 @@ function footer() {
 const meta = (x, extra) => [...new Set([extra, ...tagsOf(x).map(label)])].filter(Boolean).map(esc).join(" &middot; ");
 
 const caseCard = (p, size) => `<a class="card" href="project-${esc(p.slug)}.html" data-kind="case" data-size="${esc(size)}" data-tags="${esc(tagsOf(p).join(" "))}">
-  <div class="im"><img src="${esc(p.thumb)}" alt="" loading="lazy">${p.thumbHover ? `<img class="hov" src="${esc(p.thumbHover)}" alt="" loading="lazy">` : ""}</div>
+  <div class="im"><img src="${esc(p.thumb)}"${dims(p.thumb)} alt="" loading="lazy">${p.thumbHover ? `<img class="hov" src="${esc(p.thumbHover)}"${dims(p.thumbHover)} alt="" loading="lazy">` : ""}</div>
   <span class="kind mono">Case study</span>
   <div class="cap"><strong>${esc(p.title)}</strong><span class="mono">${esc(p.client)} &middot; ${esc(p.discipline)}</span></div></a>`;
 
@@ -191,7 +221,7 @@ const caseCard = (p, size) => `<a class="card" href="project-${esc(p.slug)}.html
 // overrides that (animated images, say)
 const kindOf = (a) => a.kind || (a.video ? "Video" : "Stills");
 const pieceCard = (a, size) => `<button type="button" class="card piece" data-kind="piece" data-size="${esc(size)}" data-tags="${esc(tagsOf(a).join(" "))}" data-item="${item({ title: a.title, video: a.video, images: a.images })}">
-  <div class="im"><img src="${esc(a.thumb)}" alt="" loading="lazy"></div>
+  <div class="im"><img src="${esc(a.thumb)}"${dims(a.thumb)} alt="" loading="lazy"></div>
   <span class="kind mono">${a.video ? "&#9654; " : ""}${esc(kindOf(a))}</span>
   <div class="cap"><strong>${esc(a.title)}</strong><span class="mono">${meta(a, kindOf(a))}</span></div></button>`;
 
@@ -255,7 +285,7 @@ function buildWork() {
   const tool = bench[0];
   const benchCard = tool
     ? `<a class="box tri dark rise" href="testbench.html" style="flex-direction:row;align-items:stretch"><div style="flex:1;display:flex;flex-direction:column;justify-content:space-between"><div><span class="mono">${esc(sections.testbench.label)}</span><h3 style="margin-top:10px">${esc(tool.name)}${bench.length > 1 ? ` + ${bench.length - 1} more tool${bench.length > 2 ? "s" : ""}` : ""}</h3><p style="margin-top:8px">${esc(sections.testbench.desc)}</p></div><span class="mono">Open the bench &rarr;</span></div>${
-        (tool.images || [])[0] ? `<div class="shot" style="flex:1.2;align-self:center"><img src="${esc(tool.images[0])}" alt="" loading="lazy"></div>` : ""
+        (tool.images || [])[0] ? `<div class="shot" style="flex:1.2;align-self:center"><img src="${esc(tool.images[0])}"${dims(tool.images[0])} alt="" loading="lazy"></div>` : ""
       }</a>`
     : "";
 
@@ -269,7 +299,7 @@ ${nav("work")}
   <div class="label filters${full}" id="work"><h2>${esc(work.label || "Work")}</h2><div class="fpills" role="group" aria-label="Filter projects">${pills.join("")}</div></div>
   ${
     reel
-      ? `<div class="side solo"><button type="button" class="box reel" data-item="${item({ title: "Motion reel", video: site.reelVideo })}" aria-label="Play the motion reel"><img src="${esc(site.reelPoster || ytThumb(site.reelVideo))}" alt=""><span class="chip"><i>&#9654;</i> Play the motion reel</span></button></div>`
+      ? `<div class="side solo"><button type="button" class="box reel" data-item="${item({ title: "Motion reel", video: site.reelVideo })}" aria-label="Play the motion reel"><img src="${esc(site.reelPoster || ytThumb(site.reelVideo))}"${dims(site.reelPoster || ytThumb(site.reelVideo))} alt=""><span class="chip"><i>&#9654;</i> Play the motion reel</span></button></div>`
       : ""
   }
 </div>
@@ -278,7 +308,7 @@ ${nav("work")}
 </div></div>
 <section class="grid">
   <div class="label" id="about"><h2>About</h2><span class="mono">Charlotte, NC</span></div>
-  <div class="box tri about rise${benchCard ? "" : " wide"}"><div class="ph"><img src="${esc(about.portrait)}" alt="Portrait of ${esc(site.name)}" loading="lazy"></div><div class="tx"><p>${esc(about.intro)}</p><a class="pill cta" href="${mailto}" style="align-self:flex-start">Email me &nearr;</a></div></div>
+  <div class="box tri about rise${benchCard ? "" : " wide"}"><div class="ph"><img src="${esc(about.portrait)}"${dims(about.portrait)} alt="Portrait of ${esc(site.name)}" loading="lazy"></div><div class="tx"><p>${esc(about.intro)}</p><a class="pill cta" href="${mailto}" style="align-self:flex-start">Email me &nearr;</a></div></div>
   ${benchCard}
 </section>
 </main>
@@ -319,7 +349,7 @@ function buildTestbench() {
     .map((t, i) => {
       const shots = (t.images && t.images.length ? t.images : [t.image]).filter(Boolean);
       const payload = item({ title: t.name, images: shots });
-      const shot = (src, n) => `<button type="button" class="shot" data-item="${payload}" data-index="${n}" aria-label="View ${esc(t.name)} screenshot ${n + 1} of ${shots.length}"><img src="${esc(src)}" alt="${esc(t.name)} screenshot ${n + 1}" loading="lazy"></button>`;
+      const shot = (src, n) => `<button type="button" class="shot" data-item="${payload}" data-index="${n}" aria-label="View ${esc(t.name)} screenshot ${n + 1} of ${shots.length}"><img src="${esc(src)}"${dims(src)} alt="${esc(t.name)} screenshot ${n + 1}" loading="lazy"></button>`;
       // no link yet → no button at all
       const action =
         t.link && t.link.url
@@ -364,7 +394,7 @@ function projectBlocks(p) {
   const flush = () => {
     run.forEach((b, i) => {
       const fullWidth = i === 0 || ((run.length - 1) % 2 === 1 && i === run.length - 1);
-      const pic = `<img src="${esc(b.src)}" alt="${esc(b.caption || p.title)}" loading="lazy">`;
+      const pic = `<img src="${esc(b.src)}"${dims(b.src)} alt="${esc(b.caption || p.title)}" loading="lazy">`;
       const big = fullSize(b.src);
       const linked = big ? `<a class="zoom" href="${esc(big)}" target="_blank" rel="noopener" aria-label="${esc(b.caption || p.title)}, open full size">${pic}<span class="mono">Full size &nearr;</span></a>` : pic;
       out.push(`<figure class="media ${fullWidth ? "m12" : "m6"} rise">${linked}${b.caption ? `<figcaption class="mono">${esc(b.caption)}</figcaption>` : ""}</figure>`);
@@ -389,7 +419,7 @@ function buildProject(p) {
   const prev = cases[(i - 1 + cases.length) % cases.length] || p;
   const next = cases[(i + 1) % cases.length] || p;
   const role = (p.credits && p.credits[0] ? p.credits[0].split(":")[0] : "Art Direction").trim();
-  const pn = (q, text) => `<a class="box pn rise" href="project-${esc(q.slug)}.html">${q.thumb ? `<div class="ph"><img src="${esc(q.thumb)}" alt="" loading="lazy"></div>` : ""}<div class="tx"><span class="mono">${text}</span><strong>${esc(q.title)}</strong></div></a>`;
+  const pn = (q, text) => `<a class="box pn rise" href="project-${esc(q.slug)}.html">${q.thumb ? `<div class="ph"><img src="${esc(q.thumb)}"${dims(q.thumb)} alt="" loading="lazy"></div>` : ""}<div class="tx"><span class="mono">${text}</span><strong>${esc(q.title)}</strong></div></a>`;
 
   return `${head({
     title: `${p.title} — ${site.name}`,
@@ -409,7 +439,7 @@ ${nav("work")}
 <main class="grid">
   <section class="box title"><a class="mono backlink" href="${WORK_PAGE}#work" data-back-work>&larr; Back to work</a><h1>${esc(p.title)}</h1></section>
   <div class="facts"><div class="box fact"><span class="mono">Client</span><strong>${esc(p.client)}</strong></div><div class="box fact"><span class="mono">Discipline</span><strong>${esc(p.discipline)}</strong></div><div class="box fact hot"><span class="mono">Role</span><strong>${esc(role)}</strong></div></div>
-  ${p.hero ? `<figure class="media hero"><img src="${esc(p.hero)}" alt="${esc(p.title)}"></figure>` : ""}
+  ${p.hero ? `<figure class="media hero"><img src="${esc(p.hero)}"${dims(p.hero)} alt="${esc(p.title)}"></figure>` : ""}
   ${projectBlocks(p)}
   <section class="box credits rise"><span class="mono">Credits</span><ul>${(p.credits || []).map((c) => `<li>${esc(c)}</li>`).join("")}</ul></section>
   ${pn(prev, "&larr; Previous")}${pn(next, "Next &rarr;")}
