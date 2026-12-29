@@ -68,7 +68,8 @@
         "Cinematographer: Will Morris"
       ],
       "hidden": false,
-      "id": "case-viral-christmas-video"
+      "id": "case-viral-christmas-video",
+      "heroFull": "assets/img/project-viralvideo-tn2.webp"
     },
     {
       "slug": "clevercx-branding",
@@ -230,7 +231,8 @@
         "Art Direction / 3D Modeling / Animation: Jared Hanline",
         "Sound Design: Bill Mazzola"
       ],
-      "id": "case-drive-in-movie-intro"
+      "id": "case-drive-in-movie-intro",
+      "heroFull": "assets/img/project-drivein-gallery2.webp"
     },
     {
       "slug": "insp-network-look",
@@ -464,7 +466,8 @@
         "Art Direction / Illustration / Layout Design: Jared Hanline",
         "Cultural content developed by a small team that included Jared"
       ],
-      "id": "case-dna-culture-handbook"
+      "id": "case-dna-culture-handbook",
+      "heroFull": "assets/img/project-dnajournal-gallery2.webp"
     },
     {
       "slug": "bridge-groups-branding",
@@ -551,7 +554,8 @@
         "Creative / Art Direction: Jared Hanline",
         "Graphic Design: Erin Swanson, Juan Gonzalez"
       ],
-      "id": "case-bridge-groups-branding"
+      "id": "case-bridge-groups-branding",
+      "heroFull": "assets/img/project-bridgegroup-gallery7.webp"
     },
     {
       "slug": "characters-series",
@@ -643,7 +647,8 @@
         "Art Direction / Graphic Design: Jared Hanline",
         "Additional Poster Design: Leah Haines, Erin Swanson, Carl Etzel"
       ],
-      "id": "case-characters-series"
+      "id": "case-characters-series",
+      "heroFull": "assets/img/project-characters-gallery14.webp"
     }
   ],
   "archive": [

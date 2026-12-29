@@ -87,6 +87,12 @@ dialog.look::backdrop{background:rgba(8,8,8,.8);-webkit-backdrop-filter:blur(6px
 .look .stack{display:grid;gap:10px;padding:0 14px 14px}
 .look .stack img{height:auto;border-radius:calc(var(--r)*.6)}
 .look .stack .vid{aspect-ratio:16/9;border-radius:calc(var(--r)*.6);overflow:hidden;background:#000}
+/* one picture on its own: the window shrinks to fit it, whole */
+.look.single{width:fit-content;max-width:94vw;min-width:min(420px,94vw);overflow:hidden}
+.look.single .stack{justify-items:center}
+.look.single .stack img{width:auto;max-width:100%;max-height:calc(90vh - 84px);cursor:zoom-out}
+.look.single header strong{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.look header a,.look header button{flex:none}.look header a{margin-left:auto}
 .look iframe{width:100%;height:100%;border:0;display:block}
 /* closing row */
 .tri{grid-column:span 6;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
@@ -124,7 +130,7 @@ a.tri:hover{transform:translateY(-3px)}
   .row.tall{grid-template-columns:repeat(2,minmax(0,1fr))}
   .row.tall>:first-child:nth-last-child(odd){grid-column:1/-1}
 }
-.hero{grid-column:1/-1}.hero.tall{max-height:78vh}.hero.tall img{height:100%;max-height:78vh}
+.hero{grid-column:1/-1}.hero.tall{max-height:78vh}.hero.tall img{height:78vh}
 .text{grid-column:1/-1;display:grid;grid-template-columns:4fr 8fr;gap:24px;padding:clamp(24px,3.5vw,44px)}
 .text .mono{color:var(--hot-deep);padding-top:6px}
 .text p{font-size:clamp(17px,1.5vw,21px);line-height:1.5;letter-spacing:-.01em;max-width:60ch}
@@ -262,7 +268,7 @@ figure.media figcaption{padding:10px 14px;background:var(--card);color:var(--mut
 .loop button:hover{background:var(--hot-deep);color:var(--on-hot)}
 .look .loop{border-radius:calc(var(--r)*.6);overflow:hidden}
 .work .card video.hov{width:100%;height:100%;object-fit:cover}
-.zoom{display:block;position:relative;cursor:zoom-in}
+.zoom{display:block;position:relative;cursor:zoom-in}.zoom:focus-visible{outline-offset:-4px}
 .zoom .mono{position:absolute;right:12px;top:12px;padding:5px 10px;border-radius:99px;background:rgba(20,20,20,.72);color:#fff}
 @media(max-width:620px){.zoom .mono{right:6px;top:6px;padding:3px 8px;font-size:9px}}
 /* test bench */

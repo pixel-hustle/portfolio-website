@@ -117,10 +117,11 @@ if (!CALM) document.querySelectorAll(".card video.hov").forEach((v) => {
   ["pointerleave", "blur"].forEach((e) => card.addEventListener(e, () => v.pause()));
 });
 
-// ---- pop-up viewer: quick-look projects, the reel, logo projects, bench screenshots ----
+// ---- pop-up viewer: quick-look projects, the reel, logo projects, bench screenshots, project page pictures ----
 const dlg = document.querySelector("dialog.look");
 if (dlg) {
   const stack = dlg.querySelector(".stack");
+  const full = dlg.querySelector("header a");
   document.querySelectorAll("[data-item]").forEach((c) =>
     c.addEventListener("click", () => {
       const d = JSON.parse(c.dataset.item);
@@ -154,10 +155,29 @@ if (dlg) {
       if (at && stack.children[at]) stack.children[at].scrollIntoView();
     })
   );
+  // pictures on project pages open on their own, fitted to the window; a click
+  // with a modifier key still opens the file in a new tab
+  document.querySelectorAll("a[data-box]").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const from = a.querySelector("img");
+      const im = new Image();
+      dlg.querySelector("strong").textContent = a.dataset.box;
+      im.alt = from ? from.alt : a.dataset.box;
+      im.src = a.href;
+      stack.replaceChildren(im);
+      full.hidden = !a.dataset.full;
+      if (a.dataset.full) full.href = a.dataset.full;
+      dlg.classList.add("single");
+      dlg.showModal();
+    })
+  );
+  stack.addEventListener("click", () => { if (dlg.classList.contains("single")) dlg.close(); });
   dlg.querySelector("button").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   // emptying the viewer stops any video that was playing
-  dlg.addEventListener("close", () => { stack.innerHTML = ""; });
+  dlg.addEventListener("close", () => { stack.innerHTML = ""; dlg.classList.remove("single"); full.hidden = true; });
 }
 
 // ---- entrances: the first screen shows at once; boxes below it rise in as they scroll into view ----

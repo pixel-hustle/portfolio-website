@@ -238,7 +238,7 @@ function footer() {
   <div class="base mono"><span>&copy; ${new Date().getFullYear()} ${esc(site.name)}</span><span>${esc(site.email)}</span><span>Charlotte, NC</span></div>
 </section>
 </div>
-<dialog class="look" aria-labelledby="look-title"><header><strong id="look-title"></strong><button class="pill on" type="button">Close &#10005;</button></header><div class="stack"></div></dialog>
+<dialog class="look" aria-labelledby="look-title"><header><strong id="look-title"></strong><a class="pill" target="_blank" rel="noopener" hidden>Full size &nearr;</a><button class="pill on" type="button">Close &#10005;</button></header><div class="stack"></div></dialog>
 <script src="${stamp("assets/js/site.js")}"></script>
 </body>
 </html>`;
@@ -470,6 +470,11 @@ function mediaRows(run) {
   return rows;
 }
 
+// A picture that leads nowhere else opens larger in the pop-up viewer. It is a
+// plain link to the image file, so it still works if the script does not run.
+const lightbox = (href, title, alt, pic, big) =>
+  `<a class="zoom" href="${esc(href)}" data-box="${esc(title)}"${big ? ` data-full="${esc(big)}"` : ""} aria-label="${esc(alt)}, view larger">${pic}</a>`;
+
 function rowHtml({ shape, items }, p) {
   const total = items.reduce((n, b) => n + ratio(b.src), 0);
   // one or two tall pieces alone would tower over the window, so cap them
@@ -480,7 +485,9 @@ function rowHtml({ shape, items }, p) {
     const sizes = shape === "tall" ? spanSizes(part).replace("620px) 100vw", "620px) 50vw") : spanSizes(part);
     const pic = loopFor(b.src) ? loopTag(b.src, text) : `<img src="${esc(b.src)}"${fit(b.src, sizes)} alt="${esc(text)}" loading="lazy">`;
     const big = fullSize(b.src);
-    const linked = big ? `<a class="zoom" href="${esc(big)}" target="_blank" rel="noopener" aria-label="${esc(text)}, open full size">${pic}<span class="mono">Full size &nearr;</span></a>` : pic;
+    // a long strip is no bigger in the viewer than on the page: it links straight
+    // to its full-size original, where other pictures offer that inside the viewer
+    const linked = big && shape === "strip" ? `<a class="zoom" href="${esc(big)}" target="_blank" rel="noopener" aria-label="${esc(text)}, open full size">${pic}<span class="mono">Full size &nearr;</span></a>` : loopFor(b.src) ? pic : lightbox(b.src, b.caption || p.title, text, pic, big);
     return `<figure class="media rise" style="flex-grow:${ratio(b.src).toFixed(3)}">${linked}${b.caption ? `<figcaption class="mono">${esc(b.caption)}</figcaption>` : ""}</figure>`;
   });
   return `<div class="row ${shape}"${cap}>${figures.join("")}</div>`;
@@ -506,12 +513,14 @@ function projectBlocks(p) {
 
 // The hero shows whole at any width, so it should be wide (2800 × 1400 is
 // ideal). Phones can have a squarer one of their own: "heroPhone". An older
-// square hero with no wide version is still trimmed to fit the window.
+// square hero with no wide version is still trimmed to fit the window. When the
+// hero is cut from a bigger picture, "heroFull" names it for the pop-up viewer.
 function heroFigure(p) {
   if (!p.hero) return "";
   const phone = p.heroPhone ? `<source media="(max-width:620px)" srcset="${esc(srcset(p.heroPhone) || p.heroPhone)}" sizes="100vw"${dims(p.heroPhone)}>` : "";
   const img = `<img src="${esc(p.hero)}"${fit(p.hero, PAGE)} alt="${esc(p.heroAlt || p.title)}">`;
-  return `<figure class="media hero${ratio(p.hero) < 1.6 ? " tall" : ""}">${phone ? `<picture>${phone}${img}</picture>` : img}</figure>`;
+  const pic = lightbox(p.heroFull || p.hero, p.title, p.heroAlt || p.title, phone ? `<picture>${phone}${img}</picture>` : img);
+  return `<figure class="media hero${ratio(p.hero) < 1.6 ? " tall" : ""}">${pic}</figure>`;
 }
 
 function buildProject(p) {
