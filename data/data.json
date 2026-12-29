@@ -37,6 +37,7 @@
       "thumb": "assets/img/project-viralvideo-tn1.webp",
       "thumbHover": "assets/img/project-viralvideo-tn2.webp",
       "hero": "assets/img/hero-viral-christmas-video.webp",
+      "heroAlt": "A man sits up in bed, shocked, wrapped in torn red Christmas paper",
       "heroPhone": "assets/img/project-viralvideo-tn2.webp",
       "blocks": [
         {
@@ -81,6 +82,7 @@
       "thumb": "assets/img/project-clevercx-tn1.webp",
       "thumbHover": "assets/img/project-clevercx-logos.webp",
       "hero": "assets/img/hero-clevercx-branding.webp",
+      "heroAlt": "A CleverCX billboard reading \"don't rent your future, own it\", the Level dashboard on a laptop, business cards and a lit sign",
       "heroPhone": "assets/img/project-clevercx-hero.webp",
       "blocks": [
         {
@@ -102,28 +104,34 @@
         },
         {
           "type": "image",
-          "src": "assets/img/project-clevercx-stylescape-final.webp"
+          "src": "assets/img/project-clevercx-stylescape-final.webp",
+          "alt": "Final CleverCX stylescape: the lime and green logo, typefaces, app screens, product logos, a billboard and business cards on one long board"
         },
         {
           "type": "image",
           "src": "assets/img/project-clevercx-logos.webp",
+          "alt": "The CleverCX logo above the Next, askPenny, Level and onTrajectory logos on a dark teal laptop screen",
           "caption": "CleverCX and its product logos: Next, askPenny, Level and onTrajectory"
         },
         {
           "type": "image",
-          "src": "assets/img/project-clevercs-gallery1.webp"
+          "src": "assets/img/project-clevercs-gallery1.webp",
+          "alt": "The onTrajectory website on a laptop, headlined \"Don't rent your future, own it\""
         },
         {
           "type": "image",
-          "src": "assets/img/project-clevercs-gallery2.webp"
+          "src": "assets/img/project-clevercs-gallery2.webp",
+          "alt": "The Level website, headlined \"Level the Playing Field\", with three feature cards below"
         },
         {
           "type": "image",
-          "src": "assets/img/project-clevercs-gallery3.webp"
+          "src": "assets/img/project-clevercs-gallery3.webp",
+          "alt": "The Level dashboard on a laptop, with quarterly goals, proposals and top products"
         },
         {
           "type": "image",
-          "src": "assets/img/project-clevercs-gallery4.webp"
+          "src": "assets/img/project-clevercs-gallery4.webp",
+          "alt": "Two phones showing the green onTrajectory sign-in screen, \"find the future that excites you\""
         },
         {
           "type": "text",
@@ -134,19 +142,23 @@
         },
         {
           "type": "image",
-          "src": "assets/img/project-clevercx-stylescape-opt1.webp"
+          "src": "assets/img/project-clevercx-stylescape-opt1.webp",
+          "alt": "Early stylescape in red, navy and yellow, with postage stamps, travel photos and hand-drawn lettering"
         },
         {
           "type": "image",
-          "src": "assets/img/project-clevercx-stylescape-opt2.webp"
+          "src": "assets/img/project-clevercx-stylescape-opt2.webp",
+          "alt": "Early stylescape in deep green, peach and orange, with plants, line icons and a slab serif typeface"
         },
         {
           "type": "image",
-          "src": "assets/img/project-clevercx-stylescape-opt3.webp"
+          "src": "assets/img/project-clevercx-stylescape-opt3.webp",
+          "alt": "Early stylescape in navy, tan and mint, with a high-contrast serif and quiet office photos"
         },
         {
           "type": "image",
-          "src": "assets/img/project-clevercx-stylescape-opt4.webp"
+          "src": "assets/img/project-clevercx-stylescape-opt4.webp",
+          "alt": "Early stylescape in black, lime and purple, with bold slanted type and hand-drawn marks"
         }
       ],
       "credits": [
@@ -166,6 +178,7 @@
       "thumb": "assets/img/project-drivein-tn1.webp",
       "thumbHover": "assets/img/project-drivein-tn2.webp",
       "hero": "assets/img/hero-drive-in-movie-intro.webp",
+      "heroAlt": "The neon INSP Drive In Theatre sign with its cowboy hat, reading \"Feature Presentation\", over a dark lot of parked cars",
       "heroPhone": "assets/img/project-drivein-gallery2.webp",
       "blocks": [
         {
@@ -194,19 +207,23 @@
         },
         {
           "type": "image",
-          "src": "assets/img/project-drivein-gallery1.webp"
+          "src": "assets/img/project-drivein-gallery1.webp",
+          "alt": "The ticket booth at sunset, seen past the edge of the drive-in sign"
         },
         {
           "type": "image",
-          "src": "assets/img/project-drivein-gallery3.webp"
+          "src": "assets/img/project-drivein-gallery3.webp",
+          "alt": "The INSP Drive In Theatre sign unlit at dusk, with rows of parked cars behind it"
         },
         {
           "type": "image",
-          "src": "assets/img/project-drivein-gallery4.webp"
+          "src": "assets/img/project-drivein-gallery4.webp",
+          "alt": "Close view of the glowing Tickets sign, with the movie screen blurred in the distance"
         },
         {
           "type": "image",
-          "src": "assets/img/project-drivein-gallery5.webp"
+          "src": "assets/img/project-drivein-gallery5.webp",
+          "alt": "The view from beside the ticket window toward the movie screen under a red sky"
         }
       ],
       "credits": [
@@ -228,6 +245,7 @@
       "thumb": "assets/img/portfolio-inspnetlook-tn1.webp",
       "thumbHover": "assets/img/portfolio-inspnetlook-tn.webp",
       "hero": "assets/img/project-inspnetlook-img1.webp",
+      "heroAlt": "Tom Selleck's name in huge textured type beside a cowboy with a rifle, in front of red desert rocks",
       "blocks": [
         {
           "type": "text",
@@ -250,19 +268,23 @@
         },
         {
           "type": "image",
-          "src": "assets/img/project-inspnetlook-img3.webp"
+          "src": "assets/img/project-inspnetlook-img3.webp",
+          "alt": "The INSP logo on a stitched blue leather tag, over a painted sky, red rocks and star borders"
         },
         {
           "type": "image",
-          "src": "assets/img/project-inspnetlook-img4.webp"
+          "src": "assets/img/project-inspnetlook-img4.webp",
+          "alt": "The look across a newsletter, social posts and a \"Heroes live here\" banner"
         },
         {
           "type": "image",
-          "src": "assets/img/project-inspnetlook-img5.webp"
+          "src": "assets/img/project-inspnetlook-img5.webp",
+          "alt": "\"An INSP original film\" in large textured type behind two cowboys"
         },
         {
           "type": "image",
-          "src": "assets/img/project-inspnetlook-img6.webp"
+          "src": "assets/img/project-inspnetlook-img6.webp",
+          "alt": "\"Don't miss it\" in orange type over a black and white western scene"
         },
         {
           "type": "text",
@@ -274,31 +296,38 @@
         {
           "type": "image",
           "src": "assets/img/project-inspnetlook-bts4.webp",
+          "alt": "The earlier network look: photo-led promos, fonts and filigree in blue, brown and gold",
           "caption": "The brand package we were replacing."
         },
         {
           "type": "image",
-          "src": "assets/img/project-inspnetlook-bts7.webp"
+          "src": "assets/img/project-inspnetlook-bts7.webp",
+          "alt": "\"2 Stage Simple\" pitch: show titles on flat orange, navy and red cards with star borders"
         },
         {
           "type": "image",
-          "src": "assets/img/project-inspnetlook-bts5.webp"
+          "src": "assets/img/project-inspnetlook-bts5.webp",
+          "alt": "\"Buckle Bonanza\" pitch: stars beside show titles framed in belt buckle shapes"
         },
         {
           "type": "image",
-          "src": "assets/img/project-inspnetlook-bts6.webp"
+          "src": "assets/img/project-inspnetlook-bts6.webp",
+          "alt": "\"Made in the West\" pitch: stars beside show titles on stitched color panels"
         },
         {
           "type": "image",
-          "src": "assets/img/project-inspnetlook-bts1.webp"
+          "src": "assets/img/project-inspnetlook-bts1.webp",
+          "alt": "\"Cowboy Catalog\" pitch: a cream, navy and red look based on old mail-order catalogs"
         },
         {
           "type": "image",
-          "src": "assets/img/project-inspnetlook-bts2.webp"
+          "src": "assets/img/project-inspnetlook-bts2.webp",
+          "alt": "\"Paper Sun\" pitch: heroes in front of a large paper sun with angled color rays"
         },
         {
           "type": "image",
-          "src": "assets/img/project-inspnetlook-bts3.webp"
+          "src": "assets/img/project-inspnetlook-bts3.webp",
+          "alt": "\"Desert Horizon\" pitch: faded orange and purple landscapes blended with the talent"
         }
       ],
       "credits": [
@@ -322,6 +351,7 @@
       "thumb": "assets/img/project-mogrt-tn1.webp",
       "thumbHover": "assets/img/project-mogrt-tn2.webp",
       "hero": "assets/img/hero-conversation-mogrt-template.webp",
+      "heroAlt": "Four styles of the CleverCX chat animation side by side, ending on \"Financial advice at your own pace\"",
       "heroPhone": "assets/img/hero-conversation-mogrt-template-phone.webp",
       "blocks": [
         {
@@ -340,23 +370,28 @@
         },
         {
           "type": "image",
-          "src": "assets/img/mesage-mogrt-1.webp"
+          "src": "assets/img/mesage-mogrt-1.webp",
+          "alt": "Animated chat: a tilted white phone on teal asks \"How can I start saving more for retirement?\""
         },
         {
           "type": "image",
-          "src": "assets/img/message-mogrt.webp"
+          "src": "assets/img/message-mogrt.webp",
+          "alt": "Animated chat: the question builds in dark type on lime, then lands in a flat phone"
         },
         {
           "type": "image",
-          "src": "assets/img/message-mogrt-3.webp"
+          "src": "assets/img/message-mogrt-3.webp",
+          "alt": "Animated chat: a teal phone on a yellow gradient shows an advisor and customer trading messages"
         },
         {
           "type": "image",
-          "src": "assets/img/message-mogrt-4.webp"
+          "src": "assets/img/message-mogrt-4.webp",
+          "alt": "Animated chat: a photo-real phone wipes away to \"Financial advice at your own pace\""
         },
         {
           "type": "image",
-          "src": "assets/img/project-mogrt-img7.webp"
+          "src": "assets/img/project-mogrt-img7.webp",
+          "alt": "The template's controls in After Effects: phone type, colors, messages and timing"
         }
       ],
       "credits": [
@@ -376,6 +411,7 @@
       "thumb": "assets/img/project-dnajournal-tn1.webp",
       "thumbHover": "assets/img/project-dnajournal-tn2.webp",
       "hero": "assets/img/hero-dna-culture-handbook.webp",
+      "heroAlt": "The navy \"Our Culture\" handbook with circuit-like lines across its cover",
       "heroPhone": "assets/img/project-dnajournal-hero.webp",
       "blocks": [
         {
@@ -395,27 +431,33 @@
         },
         {
           "type": "image",
-          "src": "assets/img/project-dnajournal-gallery1.webp"
+          "src": "assets/img/project-dnajournal-gallery1.webp",
+          "alt": "A spread on balance, with paper planes looping across both pages"
         },
         {
           "type": "image",
-          "src": "assets/img/project-dnajournal-gallery3.webp"
+          "src": "assets/img/project-dnajournal-gallery3.webp",
+          "alt": "The cover beside a spread showing the \"Organized Organism\" pyramid and the three parts of the book"
         },
         {
           "type": "image",
-          "src": "assets/img/project-dnajournal-gallery4.webp"
+          "src": "assets/img/project-dnajournal-gallery4.webp",
+          "alt": "The orange \"Intelligent Design\" opener, where a light bulb becomes a pencil"
         },
         {
           "type": "image",
-          "src": "assets/img/project-dnajournal-gallery5.webp"
+          "src": "assets/img/project-dnajournal-gallery5.webp",
+          "alt": "A spread where a stormy sea turns into a surfer's wave reaching an island"
         },
         {
           "type": "image",
-          "src": "assets/img/project-dnajournal-gallery6.webp"
+          "src": "assets/img/project-dnajournal-gallery6.webp",
+          "alt": "A spread on responsibility in large type, with a surfboard on the shore"
         },
         {
           "type": "image",
-          "src": "assets/img/project-dnajournal-gallery7.webp"
+          "src": "assets/img/project-dnajournal-gallery7.webp",
+          "alt": "A spread asking whether this is the highest and best use of people, time, money and resources"
         }
       ],
       "credits": [
@@ -436,6 +478,7 @@
       "thumb": "assets/img/project-bridgegroup-tn1.webp",
       "thumbHover": "assets/img/project-bridgegroup-tn2.webp",
       "hero": "assets/img/hero-bridge-groups-branding.webp",
+      "heroAlt": "The stacked Bridge Groups logo with pink brush strokes over a green and purple hill",
       "heroPhone": "assets/img/project-bridgegroup-hero.webp",
       "blocks": [
         {
@@ -455,43 +498,53 @@
         },
         {
           "type": "image",
-          "src": "assets/img/project-bridgegroups-gallery1.webp"
+          "src": "assets/img/project-bridgegroups-gallery1.webp",
+          "alt": "A video call on a laptop, each person framed by a bright Bridge Groups background"
         },
         {
           "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery2.webp"
+          "src": "assets/img/project-bridgegroup-gallery2.webp",
+          "alt": "Poster with the stacked Bridge Groups logo above a smiling woman on purple and orange"
         },
         {
           "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery4.webp"
+          "src": "assets/img/project-bridgegroup-gallery4.webp",
+          "alt": "Poster reading \"Experience unique, gospel community\" above a smiling man"
         },
         {
           "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery5.webp"
+          "src": "assets/img/project-bridgegroup-gallery5.webp",
+          "alt": "\"Build Bridges\" in heavy type around a woman in a green sweater"
         },
         {
           "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery6.webp"
+          "src": "assets/img/project-bridgegroup-gallery6.webp",
+          "alt": "A 2022 Bridge Groups graphic, \"everybody in\", on a pink to green gradient"
         },
         {
           "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery8.webp"
+          "src": "assets/img/project-bridgegroup-gallery8.webp",
+          "alt": "\"Dynamic Life\" poster with a laughing woman in front of an orange circle"
         },
         {
           "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery9.webp"
+          "src": "assets/img/project-bridgegroup-gallery9.webp",
+          "alt": "\"Experience the Gospel, Engage in Community, Equip Bridge Builders\" over vivid leaves"
         },
         {
           "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery10.webp"
+          "src": "assets/img/project-bridgegroup-gallery10.webp",
+          "alt": "The same three phrases over red and purple palm leaves"
         },
         {
           "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery11.webp"
+          "src": "assets/img/project-bridgegroup-gallery11.webp",
+          "alt": "The same three phrases on black labels over speckled white paper"
         },
         {
           "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery12.webp"
+          "src": "assets/img/project-bridgegroup-gallery12.webp",
+          "alt": "Event slide, \"less walls. more bridges.\", with four people and the September 23 Connect Event"
         }
       ],
       "credits": [
@@ -512,6 +565,7 @@
       "thumb": "assets/img/project-characters-tn1.webp",
       "thumbHover": "assets/img/project-characters-tn2.webp",
       "hero": "assets/img/hero-characters-series.webp",
+      "heroAlt": "\"Moses\" and \"Joseph\" posters pasted over a graffiti-covered shopfront behind a scooter",
       "heroPhone": "assets/img/project-characters-hero.webp",
       "blocks": [
         {
@@ -531,47 +585,58 @@
         },
         {
           "type": "image",
-          "src": "assets/img/project-characters-gallery1.webp"
+          "src": "assets/img/project-characters-gallery1.webp",
+          "alt": "A wall of \"Jacob vs the Man\" boxing posters with one pasted on top at an angle"
         },
         {
           "type": "image",
-          "src": "assets/img/project-characters-gallery4.webp"
+          "src": "assets/img/project-characters-gallery4.webp",
+          "alt": "A busy street with a mural above a row of \"Jacob vs the Man\" posters"
         },
         {
           "type": "image",
-          "src": "assets/img/project-characters-gallery5.webp"
+          "src": "assets/img/project-characters-gallery5.webp",
+          "alt": "\"Isaac, Coming Soon\" posters on a brick wall behind parked bikes, with old \"Abraham\" posters showing through"
         },
         {
           "type": "image",
-          "src": "assets/img/project-characters-gallery6.webp"
+          "src": "assets/img/project-characters-gallery6.webp",
+          "alt": "The same Isaac scene as a Cinema 4D setup, with the photo projected onto simple shapes"
         },
         {
           "type": "image",
-          "src": "assets/img/project-characters-gallery7.webp"
+          "src": "assets/img/project-characters-gallery7.webp",
+          "alt": "A man on the phone walking past a wall of Isaac posters"
         },
         {
           "type": "image",
-          "src": "assets/img/project-characters-gallery8.webp"
+          "src": "assets/img/project-characters-gallery8.webp",
+          "alt": "The Jacob poster wall as a bare Cinema 4D setup"
         },
         {
           "type": "image",
-          "src": "assets/img/project-characters-gallery9.webp"
+          "src": "assets/img/project-characters-gallery9.webp",
+          "alt": "Purple \"Joseph\" food festival posters with a masked pharaoh, on a city corner"
         },
         {
           "type": "image",
-          "src": "assets/img/project-characters-gallery10.webp"
+          "src": "assets/img/project-characters-gallery10.webp",
+          "alt": "A \"King David\" movie poster lit up at a bus stop at night"
         },
         {
           "type": "image",
-          "src": "assets/img/project-characters-gallery11.webp"
+          "src": "assets/img/project-characters-gallery11.webp",
+          "alt": "Close view of the \"King David, From Shepherd to King\" poster on a wet street"
         },
         {
           "type": "image",
-          "src": "assets/img/project-characters-gallery12.webp"
+          "src": "assets/img/project-characters-gallery12.webp",
+          "alt": "Creased \"Moses\" posters with a painted doorway, pasted in a grid on brick"
         },
         {
           "type": "image",
-          "src": "assets/img/project-characters-gallery13.webp"
+          "src": "assets/img/project-characters-gallery13.webp",
+          "alt": "One \"Moses\" poster in a brass frame on a pale brick wall"
         }
       ],
       "credits": [

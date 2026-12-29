@@ -710,6 +710,7 @@ function blockHtml(b, bi) {
             <input type="text" value="\${esc(b.src)}" placeholder="assets/img/…" onchange="\${B}.src=this.value.trim();render()">
             <button class="ghost" onclick="openPicker(p => { \${B}.src = p; render(); })">Choose…</button>
           </div>
+          <input type="text" value="\${esc(b.alt || '')}" placeholder="Describe the picture for people who can't see it" onchange="\${B}.alt=this.value.trim()">
           <input type="text" value="\${esc(b.caption || '')}" placeholder="Caption (optional)" onchange="\${B}.caption=this.value">
         </div>
       </div>\`;
@@ -815,6 +816,8 @@ function renderCaseForm() {
       \${imgField('Thumbnail', p.thumb, v => data.caseStudies[editing].thumb = v)}
       \${imgField('Thumbnail on hover (animated)', p.thumbHover, v => data.caseStudies[editing].thumbHover = v, 'Optional — shown when the cursor is over the card.')}
       \${imgField('Hero image', p.hero, v => data.caseStudies[editing].hero = v, 'The big image at the top of the page, above the layout below. It shows whole, so use a wide one: 2800 × 1400 is ideal. Leave empty for none.')}
+      <label>Hero image, described</label>
+      <input type="text" value="\${esc(p.heroAlt || '')}" placeholder="For people who can't see it" onchange="data.caseStudies[\${editing}].heroAlt=this.value.trim()">
       \${imgField('Hero image on phones', p.heroPhone, v => { if (v) data.caseStudies[editing].heroPhone = v; else delete data.caseStudies[editing].heroPhone; }, 'Optional: a squarer version for small screens. Leave empty to use the wide one.')}
 
       <h2 class="section">Carousel</h2>

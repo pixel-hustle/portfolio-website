@@ -475,7 +475,7 @@ function rowHtml({ shape, items }, p) {
   // one or two tall pieces alone would tower over the window, so cap them
   const cap = shape === "tall" && items.length < 3 ? ` style="max-width:${Math.round(total * 720 + (items.length - 1) * 10)}px"` : "";
   const figures = items.map((b) => {
-    const text = b.caption || p.title;
+    const text = b.alt || b.caption || p.title;
     const part = ratio(b.src) / total;
     const sizes = shape === "tall" ? spanSizes(part).replace("620px) 100vw", "620px) 50vw") : spanSizes(part);
     const pic = loopFor(b.src) ? loopTag(b.src, text) : `<img src="${esc(b.src)}"${fit(b.src, sizes)} alt="${esc(text)}" loading="lazy">`;
@@ -510,7 +510,7 @@ function projectBlocks(p) {
 function heroFigure(p) {
   if (!p.hero) return "";
   const phone = p.heroPhone ? `<source media="(max-width:620px)" srcset="${esc(srcset(p.heroPhone) || p.heroPhone)}" sizes="100vw"${dims(p.heroPhone)}>` : "";
-  const img = `<img src="${esc(p.hero)}"${fit(p.hero, PAGE)} alt="${esc(p.title)}">`;
+  const img = `<img src="${esc(p.hero)}"${fit(p.hero, PAGE)} alt="${esc(p.heroAlt || p.title)}">`;
   return `<figure class="media hero${ratio(p.hero) < 1.6 ? " tall" : ""}">${phone ? `<picture>${phone}${img}</picture>` : img}</figure>`;
 }
 
