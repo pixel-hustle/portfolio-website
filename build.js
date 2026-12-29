@@ -63,6 +63,7 @@ const accent = (s) =>
 
 const mailto = `mailto:${site.email}?subject=${encodeURIComponent(site.emailSubject || "")}`;
 const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const listed = (names) => new Intl.ListFormat("en").format(names);
 const jsonScript = (obj) => JSON.stringify(obj).replace(/</g, "\\u003c");
 const item = (obj) => esc(JSON.stringify(obj));
 
@@ -280,7 +281,7 @@ function buildLogos() {
     if (t) return `<button type="button" class="${cls}" data-item="${item({ title: t.title, video: t.video, images: t.images })}">${inner}</button>`;
     return `<div class="${cls}">${inner}</div>`;
   };
-  return `${head({ title: `${logos.title} — ${site.name}`, description: logos.intro || `Logo design by ${site.name}.`, page: LOGOS_PAGE })}
+  return `${head({ title: `${logos.title} — ${site.name}`, description: `${logos.title} by ${site.name}, including ${listed(logos.items.map((l) => l.name))}.`, page: LOGOS_PAGE })}
 ${nav("work")}
 <main>
 <div class="grid">
@@ -319,7 +320,7 @@ function buildTestbench() {
     })
     .join("\n");
 
-  return `${head({ title: `${tb.label} — ${site.name}`, description: tb.blurb || `${tb.desc} by ${site.name}.`, page: "testbench.html" })}
+  return `${head({ title: `${tb.label} — ${site.name}`, description: `After Effects extensions and software experiments by ${site.name}${items.length ? `, including ${listed(items.map((t) => t.name))}` : ""}.`, page: "testbench.html" })}
 ${nav("testbench")}
 <main>
 <div class="grid">
@@ -366,7 +367,7 @@ function buildProject(p) {
 
   return `${head({
     title: `${p.title} — ${site.name}`,
-    description: `${p.title} · ${p.client} · ${p.discipline}`,
+    description: p.summary || `${p.title} · ${p.client} · ${p.discipline}`,
     page: `project-${p.slug}.html`,
     share: shareImage(p.slug, p.hero || p.thumb),
   })}

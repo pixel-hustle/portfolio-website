@@ -809,6 +809,9 @@ function renderCaseForm() {
       <input type="text" value="\${esc(p.client)}" onchange="data.caseStudies[\${editing}].client=this.value">
       <label>Discipline</label>
       <input type="text" value="\${esc(p.discipline)}" onchange="data.caseStudies[\${editing}].discipline=this.value">
+      <label>Summary</label>
+      <textarea style="min-height:60px" onchange="data.caseStudies[\${editing}].summary=this.value.trim()">\${esc(p.summary || '')}</textarea>
+      <p class="hint">One sentence, shown in search results and when someone shares the link. It isn't printed on the page.</p>
       \${imgField('Thumbnail', p.thumb, v => data.caseStudies[editing].thumb = v)}
       \${imgField('Thumbnail on hover (animated)', p.thumbHover, v => data.caseStudies[editing].thumbHover = v, 'Optional — shown when the cursor is over the card.')}
       \${imgField('Hero image', p.hero, v => data.caseStudies[editing].hero = v, 'The big image at the top of the page, above the layout below. Leave empty for none.')}
