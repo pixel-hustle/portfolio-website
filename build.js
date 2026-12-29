@@ -93,7 +93,19 @@ const mark = (l, withColor) =>
 
 // ---------- shared shell ----------
 
-function head(title, description, image) {
+// link previews: apps only show a picture given as a full address, and most
+// can't read WebP, so each page points at a 1200 × 630 JPG in assets/img/share
+// (named after the project's slug). A project without one falls back to its
+// own image; other pages use the home picture.
+const SITE_URL = (site.url || "").replace(/\/+$/, "");
+const pageUrl = (page) => `${SITE_URL}/${page === WORK_PAGE ? "" : page}`;
+function shareImage(name, fallback) {
+  const file = `assets/img/share/${name}.jpg`;
+  if (fs.existsSync(path.join(ROOT, file))) return { src: file, sized: true };
+  return fallback ? { src: fallback } : shareImage("home", site.reelPoster);
+}
+
+function head({ title, description, page, share = shareImage("home", site.reelPoster) }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -103,7 +115,13 @@ function head(title, description, image) {
 <meta name="description" content="${esc(description)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-${image ? `<meta property="og:image" content="${esc(image)}">` : ""}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:url" content="${esc(pageUrl(page))}">
+<meta property="og:image" content="${esc(`${SITE_URL}/${share.src}`)}">
+${share.sized ? `<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+` : ""}<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -224,7 +242,7 @@ function buildWork() {
       }</a>`
     : "";
 
-  return `${head(site.title, site.tagline, site.reelPoster)}
+  return `${head({ title: site.title, description: site.tagline, page: WORK_PAGE })}
 ${nav("work")}
 <main>
 <script type="application/json" data-views>${jsonScript(views)}</script>
@@ -262,7 +280,7 @@ function buildLogos() {
     if (t) return `<button type="button" class="${cls}" data-item="${item({ title: t.title, video: t.video, images: t.images })}">${inner}</button>`;
     return `<div class="${cls}">${inner}</div>`;
   };
-  return `${head(`${logos.title} — ${site.name}`, logos.intro || `Logo design by ${site.name}.`)}
+  return `${head({ title: `${logos.title} — ${site.name}`, description: logos.intro || `Logo design by ${site.name}.`, page: LOGOS_PAGE })}
 ${nav("work")}
 <main>
 <div class="grid">
@@ -301,7 +319,7 @@ function buildTestbench() {
     })
     .join("\n");
 
-  return `${head(`${tb.label} — ${site.name}`, tb.blurb || `${tb.desc} by ${site.name}.`)}
+  return `${head({ title: `${tb.label} — ${site.name}`, description: tb.blurb || `${tb.desc} by ${site.name}.`, page: "testbench.html" })}
 ${nav("testbench")}
 <main>
 <div class="grid">
@@ -346,7 +364,12 @@ function buildProject(p) {
   const role = (p.credits && p.credits[0] ? p.credits[0].split(":")[0] : "Art Direction").trim();
   const pn = (q, text) => `<a class="box pn rise" href="project-${esc(q.slug)}.html">${q.thumb ? `<div class="ph"><img src="${esc(q.thumb)}" alt="" loading="lazy"></div>` : ""}<div class="tx"><span class="mono">${text}</span><strong>${esc(q.title)}</strong></div></a>`;
 
-  return `${head(`${p.title} — ${site.name}`, `${p.title} · ${p.client} · ${p.discipline}`, p.hero)}
+  return `${head({
+    title: `${p.title} — ${site.name}`,
+    description: `${p.title} · ${p.client} · ${p.discipline}`,
+    page: `project-${p.slug}.html`,
+    share: shareImage(p.slug, p.hero || p.thumb),
+  })}
 ${nav("work")}
 <main class="grid">
   <section class="box title"><a class="mono backlink" href="${WORK_PAGE}#work" data-back-work>&larr; All work</a><h1>${esc(p.title)}</h1></section>
