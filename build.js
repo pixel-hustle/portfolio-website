@@ -203,7 +203,7 @@ function footer() {
   <div class="base mono"><span>&copy; ${new Date().getFullYear()} ${esc(site.name)}</span><span>${esc(site.email)}</span><span>Charlotte, NC</span></div>
 </section>
 </div>
-<dialog class="look"><header><strong></strong><button class="pill on" type="button">Close &#10005;</button></header><div class="stack"></div></dialog>
+<dialog class="look" aria-labelledby="look-title"><header><strong id="look-title"></strong><button class="pill on" type="button">Close &#10005;</button></header><div class="stack"></div></dialog>
 <script src="${stamp("assets/js/site.js")}"></script>
 </body>
 </html>`;
@@ -222,9 +222,9 @@ const caseCard = (p, size) => `<a class="card" href="project-${esc(p.slug)}.html
 // overrides that (animated images, say)
 const kindOf = (a) => a.kind || (a.video ? "Video" : "Stills");
 const pieceCard = (a, size) => `<button type="button" class="card piece" data-kind="piece" data-size="${esc(size)}" data-tags="${esc(tagsOf(a).join(" "))}" data-item="${item({ title: a.title, video: a.video, images: a.images })}">
-  <div class="im"><img src="${esc(a.thumb)}"${dims(a.thumb)} alt="" loading="lazy"></div>
+  <span class="im"><img src="${esc(a.thumb)}"${dims(a.thumb)} alt="" loading="lazy"></span>
   <span class="kind mono">${a.video ? "&#9654; " : ""}${esc(kindOf(a))}</span>
-  <div class="cap"><strong>${esc(a.title)}</strong><span class="mono">${meta(a, kindOf(a))}</span></div></button>`;
+  <span class="cap"><strong>${esc(a.title)}</strong><span class="mono">${meta(a, kindOf(a))}</span></span></button>`;
 
 // a 3 × 3 sheet of marks: the first three logos sit whole in the middle row,
 // the rest fill the cut-off rows above and below (repeating if there are few)
@@ -322,7 +322,7 @@ function buildLogos() {
   const target = (id) => arch.find((a) => a.id === id) || cases.find((c) => c.id === id || c.slug === id);
   const tile = (l) => {
     const t = l.link && target(l.link);
-    const inner = `<div class="art">${mark(l, true)}</div><div class="nm mono"><span>${esc(l.name)}</span>${t ? "<b>View project &nearr;</b>" : ""}</div>`;
+    const inner = `<span class="art">${mark(l, true)}</span><span class="nm mono"><span>${esc(l.name)}</span>${t ? "<b>View project &nearr;</b>" : ""}</span>`;
     const cls = `logo rise${l.color ? " has-full" : ""}`;
     if (t && t.slug) return `<a class="${cls}" href="project-${esc(t.slug)}.html">${inner}</a>`;
     if (t) return `<button type="button" class="${cls}" data-item="${item({ title: t.title, video: t.video, images: t.images })}">${inner}</button>`;
