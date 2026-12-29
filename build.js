@@ -477,6 +477,8 @@ const lightbox = (href, title, alt, pic, big) =>
 
 function rowHtml({ shape, items }, p) {
   const total = items.reduce((n, b) => n + ratio(b.src), 0);
+  // shares that add up to less than 1 would leave part of the row empty
+  const share = Math.max(1, 1 / total);
   // one or two tall pieces alone would tower over the window, so cap them
   const cap = shape === "tall" && items.length < 3 ? ` style="max-width:${Math.round(total * 720 + (items.length - 1) * 10)}px"` : "";
   const figures = items.map((b) => {
@@ -488,7 +490,7 @@ function rowHtml({ shape, items }, p) {
     // a long strip is no bigger in the viewer than on the page: it links straight
     // to its full-size original, where other pictures offer that inside the viewer
     const linked = big && shape === "strip" ? `<a class="zoom" href="${esc(big)}" target="_blank" rel="noopener" aria-label="${esc(text)}, open full size">${pic}<span class="mono">Full size &nearr;</span></a>` : loopFor(b.src) ? pic : lightbox(b.src, b.caption || p.title, text, pic, big);
-    return `<figure class="media rise" style="flex-grow:${ratio(b.src).toFixed(3)}">${linked}${b.caption ? `<figcaption class="mono">${esc(b.caption)}</figcaption>` : ""}</figure>`;
+    return `<figure class="media rise" style="flex-grow:${(ratio(b.src) * share).toFixed(3)}">${linked}${b.caption ? `<figcaption class="mono">${esc(b.caption)}</figcaption>` : ""}</figure>`;
   });
   return `<div class="row ${shape}"${cap}>${figures.join("")}</div>`;
 }

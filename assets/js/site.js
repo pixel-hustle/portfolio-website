@@ -159,7 +159,10 @@ if (dlg) {
       });
       dlg.showModal();
       const at = Number(c.dataset.index) || 0;
-      if (at && stack.children[at]) stack.children[at].scrollIntoView();
+      // pictures above the chosen one have no height until they load, so wait for them
+      const pick = at && stack.children[at];
+      if (pick) Promise.allSettled([...stack.querySelectorAll("img")].slice(0, at + 1).map((im) => im.decode()))
+        .then(() => { if (pick.isConnected) pick.scrollIntoView(); });
     })
   );
   // pictures on project pages open on their own, fitted to the window; a click
