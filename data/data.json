@@ -24,6 +24,49 @@
   },
   "caseStudies": [
     {
+      "slug": "viral-christmas-video",
+      "title": "Viral Christmas Video: 20 Million Views",
+      "tags": [
+        "design",
+        "motion"
+      ],
+      "client": "Forest Hill",
+      "discipline": "Video & Creative Direction",
+      "thumb": "assets/img/project-viralvideo-tn1.webp",
+      "thumbHover": "assets/img/project-viralvideo-tn2.webp",
+      "hero": "assets/img/project-viralvideo-hero.webp",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "The Ask",
+          "body": [
+            "Forest Hill was looking to make video content to bring joy and help reframe the Christmas season — a low-pressure invite and social media share for their members to use for Christmas Eve."
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "The Result",
+          "body": [
+            "The resulting narrative was \"Christmas Presents\", a video that very vividly reminds you that everything in life is a gift. Having both humor and heart, Matt Nunn plays the lead role of a father unwrapping his life. Serendipitously, perhaps, a different actor was originally scheduled to play the part and cancelled the morning of the shoot — the director had to hand the camera over and use his acting chops.",
+            "Over the initial Christmas season, the video was viewed over 20 million times in over 50 countries, with countless requests from businesses and organizations to show it. Each year, the video would re-emerge on social media and go for another round. In 2019, the last count across all channels was over 100 million views. The video was so successful it was written about in the Charlotte Observer — one year after it originally aired."
+          ]
+        },
+        {
+          "type": "video",
+          "id": "gi_tedIr_-g",
+          "caption": "Christmas Presents"
+        }
+      ],
+      "credits": [
+        "Producer / Creative Director: Jared Hanline",
+        "Producer: Andrew Weiler",
+        "Director / Lead Actor: Matt Nunn",
+        "Cinematographer: Will Morris"
+      ],
+      "hidden": false,
+      "id": "case-viral-christmas-video"
+    },
+    {
       "slug": "clevercx-branding",
       "title": "CleverCX Rebrand & Product Logos",
       "tags": [
@@ -98,7 +141,8 @@
       ],
       "credits": [
         "All Design & Direction: Jared Hanline"
-      ]
+      ],
+      "id": "case-clevercx-branding"
     },
     {
       "slug": "drive-in-movie-intro",
@@ -160,7 +204,8 @@
       "credits": [
         "Art Direction / 3D Modeling / Animation: Jared Hanline",
         "Sound Design: Bill Mazzola"
-      ]
+      ],
+      "id": "case-drive-in-movie-intro"
     },
     {
       "slug": "insp-network-look",
@@ -256,7 +301,8 @@
         "Co-Art Director: Oscar Arrango",
         "Design: Patrick McGill, Madelyn Brotherton",
         "Motion Design: Mason Adams, Justin Warren, Tyler Outen, Kaitlyn Simpson"
-      ]
+      ],
+      "id": "case-insp-network-look"
     },
     {
       "slug": "conversation-mogrt-template",
@@ -308,7 +354,8 @@
       ],
       "credits": [
         "Art Direction / Motion Design / Scripting: Jared Hanline"
-      ]
+      ],
+      "id": "case-conversation-mogrt-template"
     },
     {
       "slug": "dna-culture-handbook",
@@ -369,7 +416,8 @@
       "credits": [
         "Art Direction / Illustration / Layout Design: Jared Hanline",
         "Cultural content developed by a small team that included Jared"
-      ]
+      ],
+      "id": "case-dna-culture-handbook"
     },
     {
       "slug": "bridge-groups-branding",
@@ -446,7 +494,8 @@
       "credits": [
         "Creative / Art Direction: Jared Hanline",
         "Graphic Design: Erin Swanson, Juan Gonzalez"
-      ]
+      ],
+      "id": "case-bridge-groups-branding"
     },
     {
       "slug": "characters-series",
@@ -527,48 +576,8 @@
       "credits": [
         "Art Direction / Graphic Design: Jared Hanline",
         "Additional Poster Design: Leah Haines, Erin Swanson, Carl Etzel"
-      ]
-    },
-    {
-      "slug": "viral-christmas-video",
-      "title": "Viral Christmas Video",
-      "tags": [
-        "design"
       ],
-      "client": "Forest Hill",
-      "discipline": "Video & Creative Direction",
-      "thumb": "assets/img/project-viralvideo-tn1.webp",
-      "thumbHover": "assets/img/project-viralvideo-tn2.webp",
-      "hero": "assets/img/project-viralvideo-hero.webp",
-      "blocks": [
-        {
-          "type": "text",
-          "heading": "The Ask",
-          "body": [
-            "Forest Hill was looking to make video content to bring joy and help reframe the Christmas season — a low-pressure invite and social media share for their members to use for Christmas Eve."
-          ]
-        },
-        {
-          "type": "text",
-          "heading": "The Result",
-          "body": [
-            "The resulting narrative was \"Christmas Presents\", a video that very vividly reminds you that everything in life is a gift. Having both humor and heart, Matt Nunn plays the lead role of a father unwrapping his life. Serendipitously, perhaps, a different actor was originally scheduled to play the part and cancelled the morning of the shoot — the director had to hand the camera over and use his acting chops.",
-            "Over the initial Christmas season, the video was viewed over 20 million times in over 50 countries, with countless requests from businesses and organizations to show it. Each year, the video would re-emerge on social media and go for another round. In 2019, the last count across all channels was over 100 million views. The video was so successful it was written about in the Charlotte Observer — one year after it originally aired."
-          ]
-        },
-        {
-          "type": "video",
-          "id": "gi_tedIr_-g",
-          "caption": "Christmas Presents"
-        }
-      ],
-      "credits": [
-        "Producer / Creative Director: Jared Hanline",
-        "Producer: Andrew Weiler",
-        "Director / Lead Actor: Matt Nunn",
-        "Cinematographer: Will Morris"
-      ],
-      "hidden": false
+      "id": "case-characters-series"
     }
   ],
   "archive": [
@@ -590,7 +599,8 @@
         "motion"
       ],
       "thumb": "assets/img/archive-newyear-tn.webp",
-      "video": "13_uPDVKRFY"
+      "video": "13_uPDVKRFY",
+      "id": "piece-insp-new-year-id"
     },
     {
       "title": "A.W. Interiors Logo",
@@ -611,7 +621,8 @@
         "motion"
       ],
       "thumb": "assets/img/archive-inspcurtain-tn.webp",
-      "video": "pLs8DK_q5p0"
+      "video": "pLs8DK_q5p0",
+      "id": "piece-insp-curtain-raiser"
     },
     {
       "title": "Twelve Logo",
@@ -632,7 +643,8 @@
         "motion"
       ],
       "thumb": "assets/img/archive-wbf-tn.webp",
-      "video": "GzrJ9cfyY1c"
+      "video": "GzrJ9cfyY1c",
+      "id": "piece-walk-by-faith-intro"
     },
     {
       "title": "18X Consulting Logo Package",
@@ -658,7 +670,8 @@
         "assets/img/generic-ot-loader.webp",
         "assets/img/hidden-chevron.webp",
         "assets/img/archive-ontrajectory-illustration.webp"
-      ]
+      ],
+      "id": "piece-on-trajectory-illustrations-loaders"
     },
     {
       "title": "Pick It Up Put It Down",
@@ -666,7 +679,8 @@
         "motion"
       ],
       "thumb": "assets/img/archive-pickupputdown-tn.webp",
-      "video": "xYtK2F8qs7I"
+      "video": "xYtK2F8qs7I",
+      "id": "piece-pick-it-up-put-it-down"
     },
     {
       "title": "Shadow Creek Apiary Brand",
@@ -688,7 +702,8 @@
         "motion"
       ],
       "thumb": "assets/img/archive-halloween-tn.webp",
-      "video": "BM6pQnhISJU"
+      "video": "BM6pQnhISJU",
+      "id": "piece-insp-halloween-id"
     },
     {
       "title": "Immanuel Church Logo",
@@ -732,7 +747,8 @@
       ],
       "thumb": "assets/img/endure-tn.webp",
       "video": "cBX2HGaPS3M",
-      "hidden": true
+      "hidden": true,
+      "id": "piece-endure-short-film"
     },
     {
       "title": "Animated Easter Intro",
@@ -740,7 +756,8 @@
         "motion"
       ],
       "thumb": "assets/img/animatedintro-tn.webp",
-      "video": "tyHzKijM4V8"
+      "video": "tyHzKijM4V8",
+      "id": "piece-animated-easter-intro"
     },
     {
       "title": "Blue Session Intros",
@@ -748,7 +765,8 @@
         "motion"
       ],
       "thumb": "assets/img/archive-blue-sessionintro.webp",
-      "video": "fqblVjXcHqU"
+      "video": "fqblVjXcHqU",
+      "id": "piece-blue-session-intros"
     }
   ],
   "about": {
@@ -919,5 +937,24 @@
         "placeholder": true
       }
     ]
-  }
+  },
+  "workOrder": [
+    "case-viral-christmas-video",
+    "piece-insp-new-year-id",
+    "case-clevercx-branding",
+    "piece-insp-curtain-raiser",
+    "case-drive-in-movie-intro",
+    "logos",
+    "case-insp-network-look",
+    "piece-walk-by-faith-intro",
+    "case-conversation-mogrt-template",
+    "piece-on-trajectory-illustrations-loaders",
+    "piece-pick-it-up-put-it-down",
+    "case-dna-culture-handbook",
+    "piece-insp-halloween-id",
+    "piece-animated-easter-intro",
+    "case-bridge-groups-branding",
+    "piece-blue-session-intros",
+    "case-characters-series"
+  ]
 }
