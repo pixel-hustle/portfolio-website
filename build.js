@@ -538,7 +538,7 @@ function buildProject(p) {
 ${nav("work")}
 <main class="grid">
   <section class="box title"><a class="mono backlink" href="${WORK_PAGE}#work" data-back-work>&larr; Back to work</a><h1>${esc(p.title)}</h1></section>
-  <div class="facts"><div class="box fact"><span class="mono">Client</span><strong>${esc(p.client)}</strong></div><div class="box fact"><span class="mono">Discipline</span><strong>${esc(p.discipline)}</strong></div><div class="box fact hot"><span class="mono">Role</span><strong>${esc(role)}</strong></div></div>
+  <div class="facts"><div class="box fact"><span class="mono">Client</span><strong>${esc(p.client)}</strong></div><div class="box fact"><span class="mono">Discipline</span><strong>${esc(p.discipline)}</strong></div><div class="box fact"><span class="mono">Role</span><strong>${esc(role)}</strong></div></div>
   ${heroFigure(p)}
   ${projectBlocks(p)}
   <section class="box credits rise"><span class="mono">Credits</span><ul>${(p.credits || []).map((c) => `<li>${esc(c)}</li>`).join("")}</ul></section>
