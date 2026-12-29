@@ -149,13 +149,14 @@ a.tri:hover{transform:translateY(-3px)}
 .work .card .kind{left:auto;right:12px;top:12px;bottom:auto;padding:5px 10px}
 .work .card.piece .kind{background:rgba(20,20,20,.55);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .work .card .go{display:none}
-/* smallest screens: boxes are too small to carry words, so the caption
-   (and its shadow) only appears on hover, press or keyboard focus */
+/* smallest screens: every box keeps its title. The half-width boxes carry the
+   title alone, in smaller type over a taller shadow, so it stays readable */
 @media(max-width:620px){
-  .work .cap,.work .card:not(.wall)::after{opacity:0;transition:opacity .25s}
-  .work .card:hover .cap,.work .card:focus-visible .cap,.work .card:active .cap,
-  .work .card:not(.wall):hover::after,.work .card:not(.wall):focus-visible::after,.work .card:not(.wall):active::after{opacity:1}
-  .work .card.wall .cap{opacity:1}
+  .work .card:not(.wall)::after{inset:30% 0 0}
+  .work .cap{padding:10px 12px}
+  .work .card[data-size=small] .cap strong,.work .card[data-size=tall] .cap strong{font-size:13px;line-height:1.18}
+  .work .card[data-size=small] .cap .mono,.work .card[data-size=tall] .cap .mono{display:none}
+  .work .card[data-size=small] .kind,.work .card[data-size=tall] .kind{right:8px;top:8px;padding:4px 8px;font-size:9px}
   .work .card.wall .marks{top:44%;height:160%}
   .work .card.wall .marks>span{padding:9% 16%}
 }
