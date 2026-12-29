@@ -83,7 +83,7 @@
       "thumbHover": "assets/img/project-clevercx-logos.webp",
       "hero": "assets/img/hero-clevercx-branding.webp",
       "heroAlt": "A CleverCX billboard reading \"don't rent your future, own it\", the Level dashboard on a laptop, business cards and a lit sign",
-      "heroPhone": "assets/img/project-clevercx-hero.webp",
+      "heroPhone": "assets/img/hero-clevercx-branding-phone.webp",
       "blocks": [
         {
           "type": "text",
@@ -412,7 +412,7 @@
       "thumbHover": "assets/img/project-dnajournal-tn2.webp",
       "hero": "assets/img/hero-dna-culture-handbook.webp",
       "heroAlt": "The navy \"Our Culture\" handbook with circuit-like lines across its cover",
-      "heroPhone": "assets/img/project-dnajournal-hero.webp",
+      "heroPhone": "assets/img/hero-dna-culture-handbook-phone.webp",
       "blocks": [
         {
           "type": "text",
@@ -479,7 +479,7 @@
       "thumbHover": "assets/img/project-bridgegroup-tn2.webp",
       "hero": "assets/img/hero-bridge-groups-branding.webp",
       "heroAlt": "The stacked Bridge Groups logo with pink brush strokes over a green and purple hill",
-      "heroPhone": "assets/img/project-bridgegroup-hero.webp",
+      "heroPhone": "assets/img/hero-bridge-groups-branding-phone.webp",
       "blocks": [
         {
           "type": "text",
@@ -566,7 +566,7 @@
       "thumbHover": "assets/img/project-characters-tn2.webp",
       "hero": "assets/img/hero-characters-series.webp",
       "heroAlt": "\"Moses\" and \"Joseph\" posters pasted over a graffiti-covered shopfront behind a scooter",
-      "heroPhone": "assets/img/project-characters-hero.webp",
+      "heroPhone": "assets/img/hero-characters-series-phone.webp",
       "blocks": [
         {
           "type": "text",
