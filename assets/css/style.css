@@ -85,7 +85,7 @@ dialog.look::backdrop{background:rgba(8,8,8,.8);-webkit-backdrop-filter:blur(6px
 .look header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 14px 14px 22px;background:var(--card)}
 .look header strong{font-family:var(--display);font-weight:var(--hw);letter-spacing:calc(var(--ht)*.6);text-transform:var(--hc);font-size:22px}
 .look .stack{display:grid;gap:10px;padding:0 14px 14px}
-.look .stack img{height:auto;border-radius:calc(var(--r)*.6)}
+.look .stack img{height:auto;scroll-margin-top:70px;border-radius:calc(var(--r)*.6)}
 .look .stack .vid{aspect-ratio:16/9;border-radius:calc(var(--r)*.6);overflow:hidden;background:#000}
 /* one picture on its own: the window shrinks to fit it, whole */
 .look.single{width:fit-content;max-width:94vw;min-width:min(420px,94vw);overflow:hidden}
