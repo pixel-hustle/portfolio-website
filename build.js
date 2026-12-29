@@ -12,6 +12,7 @@
  *   project-<slug>.html        one per case study
  *   logos.html                 the logo wall (when it has logos)
  *   testbench.html             tools & software experiments (toggleable)
+ *   404.html                   what visitors see at an address that doesn't exist
  *   sitemap.xml, robots.txt    the list of pages for search engines
  *   home.html, work.html, archive.html, motion.html, design.html,
  *   archive-motion.html, archive-design.html
@@ -155,13 +156,14 @@ function head({ title, description, page, share = shareImage("home", site.reelPo
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${esc(pageUrl(page))}">
+${page ? `<link rel="canonical" href="${esc(pageUrl(page))}">` : `<meta name="robots" content="noindex">
+<base href="/">`}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.name)}">
-<meta property="og:url" content="${esc(pageUrl(page))}">
-<meta property="og:image" content="${esc(`${SITE_URL}/${share.src}`)}">
+${page ? `<meta property="og:url" content="${esc(pageUrl(page))}">
+` : ""}<meta property="og:image" content="${esc(`${SITE_URL}/${share.src}`)}">
 ${share.sized ? `<meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 ` : ""}<meta name="twitter:card" content="summary_large_image">
@@ -446,6 +448,21 @@ ${nav("work")}
 ${footer()}`;
 }
 
+// ---------- missing pages ----------
+
+// GitHub Pages shows 404.html for any address that doesn't exist, however
+// deep, so head() gives this page (the one with no address) a <base> of "/"
+function buildMissing() {
+  return `${head({ title: `Page not found — ${site.name}`, description: site.tagline })}
+${nav("")}
+<main>
+<div class="grid">
+  <section class="box wallhead"><div><h1 class="big">${accent("This Page |Isn't *Here*")}</h1></div><div><p>It broke a little more than usual. The work is still where I left it.</p><a class="pill cta" href="${WORK_PAGE}" style="display:inline-block;margin-top:18px">See my work &rarr;</a></div></section>
+</div>
+</main>
+${footer()}`;
+}
+
 // older URLs stay alive as redirects (keeping any ?filter= and #hash)
 function redirectPage(to) {
   return `<!DOCTYPE html>
@@ -482,7 +499,7 @@ const redirects = {
   "archive-design.html": workHref(hasFilter("design") && "design"),
 };
 
-const expected = new Set([WORK_PAGE, ...Object.keys(redirects)]);
+const expected = new Set([WORK_PAGE, "404.html", ...Object.keys(redirects)]);
 if (logos) expected.add(LOGOS_PAGE);
 if (testbench.enabled) expected.add("testbench.html");
 cases.forEach((p) => expected.add(`project-${p.slug}.html`));
@@ -500,6 +517,7 @@ write(WORK_PAGE, buildWork());
 if (logos) write(LOGOS_PAGE, buildLogos());
 if (testbench.enabled) write("testbench.html", buildTestbench());
 cases.forEach((p) => write(`project-${p.slug}.html`, buildProject(p)));
+write("404.html", buildMissing());
 for (const [name, to] of Object.entries(redirects)) write(name, redirectPage(to));
 
 // the site map lists only the pages meant to be found: no redirects
