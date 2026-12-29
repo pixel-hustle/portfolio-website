@@ -238,7 +238,7 @@ function footer() {
   <div class="base mono"><span>&copy; ${new Date().getFullYear()} ${esc(site.name)}</span><span>${esc(site.email)}</span><span>Charlotte, NC</span></div>
 </section>
 </div>
-<dialog class="look" aria-labelledby="look-title"><header><strong id="look-title"></strong><a class="pill" target="_blank" rel="noopener" hidden>Full size &nearr;</a><button class="pill on" type="button">Close &#10005;</button></header><div class="stack"></div></dialog>
+<dialog class="look" aria-labelledby="look-title"><header><strong id="look-title"></strong><button class="pill on" type="button">Close &#10005;</button></header><div class="stack"></div></dialog>
 <script src="${stamp("assets/js/site.js")}"></script>
 </body>
 </html>`;
@@ -262,7 +262,7 @@ const caseCard = (p, size) => `<a class="card" href="project-${esc(p.slug)}.html
 const popupImages = (a) => (a.images || []).map((src) => (loopFor(src) ? { src, loop: loopFor(src) } : src));
 const kindOf = (a) => a.kind || (a.video ? "Video" : "Stills");
 const pieceCard = (a, size) => `<button type="button" class="card piece" data-kind="piece" data-size="${esc(size)}" data-tags="${esc(tagsOf(a).join(" "))}" data-item="${item({ title: a.title, video: a.video, images: popupImages(a) })}">
-  <span class="im"><img src="${esc(a.thumb)}"${fit(a.thumb, tileSizes(size))} alt="" loading="lazy">${loopFor(a.thumb) ? `<video class="hov" src="${esc(loopFor(a.thumb))}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : ""}</span>
+  <span class="im"${loopFor(a.thumb) ? ` data-loop="${esc(loopFor(a.thumb))}"` : ""}><img src="${esc(a.thumb)}"${fit(a.thumb, tileSizes(size))} alt="" loading="lazy"></span>
   <span class="kind mono">${a.video ? "&#9654; " : ""}${esc(kindOf(a))}</span>
   <span class="cap"><strong>${esc(a.title)}</strong><span class="mono">${meta(a, kindOf(a))}</span></span></button>`;
 

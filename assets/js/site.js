@@ -110,9 +110,13 @@ function setupLoop(box) {
 document.querySelectorAll(".loop").forEach(setupLoop);
 
 // an animated tile on the Work grid plays while it is hovered or focused
-if (!CALM) document.querySelectorAll(".card video.hov").forEach((v) => {
-  const card = v.closest(".card");
-  v.muted = true;
+if (!CALM) document.querySelectorAll(".card [data-loop]").forEach((im) => {
+  const card = im.closest(".card");
+  const v = document.createElement("video");
+  v.className = "hov"; v.preload = "none"; v.src = im.dataset.loop;
+  v.muted = v.loop = v.playsInline = true;
+  v.setAttribute("aria-hidden", "true");
+  im.append(v);
   ["pointerenter", "focus"].forEach((e) => card.addEventListener(e, () => v.play().catch(() => {})));
   ["pointerleave", "blur"].forEach((e) => card.addEventListener(e, () => v.pause()));
 });
@@ -121,7 +125,10 @@ if (!CALM) document.querySelectorAll(".card video.hov").forEach((v) => {
 const dlg = document.querySelector("dialog.look");
 if (dlg) {
   const stack = dlg.querySelector(".stack");
-  const full = dlg.querySelector("header a");
+  const full = document.createElement("a");
+  full.className = "pill"; full.target = "_blank"; full.rel = "noopener"; full.hidden = true;
+  full.textContent = "Full size \u2197";
+  dlg.querySelector("header button").before(full);
   document.querySelectorAll("[data-item]").forEach((c) =>
     c.addEventListener("click", () => {
       const d = JSON.parse(c.dataset.item);
