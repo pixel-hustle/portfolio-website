@@ -44,6 +44,11 @@ The CMS runs only on your machine. What you publish is still just static files.
 (about 2800 px wide) and put the original beside it with `-full` in its name, like
 `poster.webp` and `poster-full.webp`. The page shows the first and links to the second.
 
+**Smaller copies:** `assets/img/sizes/` holds 800, 1200 and 1600 px copies of the
+site's images, and the browser picks the lightest one that stays sharp. They are
+optional and tied to the exact file they were made from: replace a picture and its
+old copies are ignored until new ones are made.
+
 **Animations:** save them as a silent MP4 with a still image beside it, same name
 (`loader.mp4` and `loader.webp`), and pick the still in the CMS. The page plays the
 video with a pause button. Animated GIFs and WebPs work too, but are far heavier.

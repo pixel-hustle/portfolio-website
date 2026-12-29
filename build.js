@@ -83,6 +83,36 @@ function dims(src) {
 }
 // width over height; anything unreadable is treated as an ordinary landscape
 const ratio = (src) => { const m = dims(src).match(/\d+/g); return m ? m[0] / m[1] : 1.6; };
+
+// Smaller copies for smaller screens live in assets/img/sizes, named after the
+// picture, a fingerprint of its contents, and their width:
+//   hero.1a2b3c4d.800.webp
+// The browser picks the lightest one that stays sharp. Replace a picture and
+// its old copies stop matching, so a stale one can never show; without copies
+// the picture itself is used.
+const SIZES_DIR = path.join(ROOT, "assets", "img", "sizes");
+const copies = fs.existsSync(SIZES_DIR) ? fs.readdirSync(SIZES_DIR) : [];
+const PAGE = "(min-width:1616px) 1560px, 100vw";
+const spanSizes = (part) => `(max-width:620px) 100vw, (min-width:1616px) ${Math.round(part * 1560)}px, ${Math.round(part * 100)}vw`;
+const srcsets = new Map();
+function srcset(src) {
+  if (!src || /^https?:/.test(src)) return "";
+  if (!srcsets.has(src)) {
+    let set = "";
+    try {
+      const mark = require("crypto").createHash("md5").update(fs.readFileSync(path.join(ROOT, src))).digest("hex").slice(0, 8);
+      const stem = `${path.basename(src).replace(/\.\w+$/, "")}.${mark}.`;
+      const found = copies.filter((f) => f.startsWith(stem)).map((f) => [+f.slice(stem.length).split(".")[0], f]).sort((a, b) => a[0] - b[0]);
+      const own = (dims(src).match(/\d+/) || [])[0];
+      if (found.length && own) set = [...found.map(([w, f]) => `assets/img/sizes/${f} ${w}w`), `${src} ${own}w`].join(", ");
+    } catch (e) {}
+    srcsets.set(src, set);
+  }
+  return srcsets.get(src);
+}
+// everything an <img> needs after its src: width, height and the lighter copies
+const fit = (src, sizes) => dims(src) + (srcset(src) ? ` srcset="${esc(srcset(src))}" sizes="${esc(sizes)}"` : "");
+
 function readSize(b) {
   if (b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)];
   if (b.toString("latin1", 0, 4) === "RIFF" && b.toString("latin1", 8, 12) === "WEBP") {
@@ -218,8 +248,12 @@ function footer() {
 
 const meta = (x, extra) => [...new Set([extra, ...tagsOf(x).map(label)])].filter(Boolean).map(esc).join(" &middot; ");
 
+const tileSizes = (size) => (size === "small" || size === "tall" ? "(max-width:900px) 50vw, 25vw" : size === "full" ? PAGE : "(max-width:900px) 100vw, 50vw");
+// touch screens never hover, so they get an empty picture instead of the hover one
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+
 const caseCard = (p, size) => `<a class="card" href="project-${esc(p.slug)}.html" data-kind="case" data-size="${esc(size)}" data-tags="${esc(tagsOf(p).join(" "))}">
-  <div class="im"><img src="${esc(p.thumb)}"${dims(p.thumb)} alt="" loading="lazy">${p.thumbHover ? `<img class="hov" src="${esc(p.thumbHover)}"${dims(p.thumbHover)} alt="" loading="lazy">` : ""}</div>
+  <div class="im"><img src="${esc(p.thumb)}"${fit(p.thumb, tileSizes(size))} alt="" loading="lazy">${p.thumbHover ? `<picture><source media="(hover:none)" srcset="${BLANK}"><img class="hov" src="${esc(p.thumbHover)}"${fit(p.thumbHover, tileSizes(size))} alt="" loading="lazy"></picture>` : ""}</div>
   <span class="kind mono">Case study</span>
   <div class="cap"><strong>${esc(p.title)}</strong><span class="mono">${esc(p.client)} &middot; ${esc(p.discipline)}</span></div></a>`;
 
@@ -228,7 +262,7 @@ const caseCard = (p, size) => `<a class="card" href="project-${esc(p.slug)}.html
 const popupImages = (a) => (a.images || []).map((src) => (loopFor(src) ? { src, loop: loopFor(src) } : src));
 const kindOf = (a) => a.kind || (a.video ? "Video" : "Stills");
 const pieceCard = (a, size) => `<button type="button" class="card piece" data-kind="piece" data-size="${esc(size)}" data-tags="${esc(tagsOf(a).join(" "))}" data-item="${item({ title: a.title, video: a.video, images: popupImages(a) })}">
-  <span class="im"><img src="${esc(a.thumb)}"${dims(a.thumb)} alt="" loading="lazy">${loopFor(a.thumb) ? `<video class="hov" src="${esc(loopFor(a.thumb))}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : ""}</span>
+  <span class="im"><img src="${esc(a.thumb)}"${fit(a.thumb, tileSizes(size))} alt="" loading="lazy">${loopFor(a.thumb) ? `<video class="hov" src="${esc(loopFor(a.thumb))}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : ""}</span>
   <span class="kind mono">${a.video ? "&#9654; " : ""}${esc(kindOf(a))}</span>
   <span class="cap"><strong>${esc(a.title)}</strong><span class="mono">${meta(a, kindOf(a))}</span></span></button>`;
 
@@ -292,7 +326,7 @@ function buildWork() {
   const tool = bench[0];
   const benchCard = tool
     ? `<a class="box tri dark rise" href="testbench.html" style="flex-direction:row;align-items:stretch"><div style="flex:1;display:flex;flex-direction:column;justify-content:space-between"><div><span class="mono">${esc(sections.testbench.label)}</span><h3 style="margin-top:10px">${esc(tool.name)}${bench.length > 1 ? ` + ${bench.length - 1} more tool${bench.length > 2 ? "s" : ""}` : ""}</h3><p style="margin-top:8px">${esc(sections.testbench.desc)}</p></div><span class="mono">Open the bench &rarr;</span></div>${
-        (tool.images || [])[0] ? `<div class="shot" style="flex:1.2;align-self:center"><img src="${esc(tool.images[0])}"${dims(tool.images[0])} alt="" loading="lazy"></div>` : ""
+        (tool.images || [])[0] ? `<div class="shot" style="flex:1.2;align-self:center"><img src="${esc(tool.images[0])}"${fit(tool.images[0], "360px")} alt="" loading="lazy"></div>` : ""
       }</a>`
     : "";
 
@@ -306,7 +340,7 @@ ${nav("work")}
   <div class="label filters${full}" id="work"><h2>${esc(work.label || "Work")}</h2><div class="fpills" role="group" aria-label="Filter projects">${pills.join("")}</div></div>
   ${
     reel
-      ? `<div class="side solo"><button type="button" class="box reel" data-item="${item({ title: "Motion reel", video: site.reelVideo })}" aria-label="Play the motion reel"><img src="${esc(site.reelPoster || ytThumb(site.reelVideo))}"${dims(site.reelPoster || ytThumb(site.reelVideo))} alt=""><span class="chip"><i>&#9654;</i> Play the motion reel</span></button></div>`
+      ? `<div class="side solo"><button type="button" class="box reel" data-item="${item({ title: "Motion reel", video: site.reelVideo })}" aria-label="Play the motion reel"><img src="${esc(site.reelPoster || ytThumb(site.reelVideo))}"${fit(site.reelPoster, "(max-width:900px) 100vw, 33vw")} alt=""><span class="chip"><i>&#9654;</i> Play the motion reel</span></button></div>`
       : ""
   }
 </div>
@@ -315,7 +349,7 @@ ${nav("work")}
 </div></div>
 <section class="grid">
   <div class="label" id="about"><h2>About</h2><span class="mono">Charlotte, NC</span></div>
-  <div class="box tri about rise${benchCard ? "" : " wide"}"><div class="ph"><img src="${esc(about.portrait)}"${dims(about.portrait)} alt="Portrait of ${esc(site.name)}" loading="lazy"></div><div class="tx"><p>${esc(about.intro)}</p><a class="pill cta" href="${mailto}" style="align-self:flex-start">Email me &nearr;</a></div></div>
+  <div class="box tri about rise${benchCard ? "" : " wide"}"><div class="ph"><img src="${esc(about.portrait)}"${fit(about.portrait, "(max-width:620px) 100vw, 330px")} alt="Portrait of ${esc(site.name)}" loading="lazy"></div><div class="tx"><p>${esc(about.intro)}</p><a class="pill cta" href="${mailto}" style="align-self:flex-start">Email me &nearr;</a></div></div>
   ${benchCard}
 </section>
 </main>
@@ -356,7 +390,7 @@ function buildTestbench() {
     .map((t, i) => {
       const shots = (t.images && t.images.length ? t.images : [t.image]).filter(Boolean);
       const payload = item({ title: t.name, images: shots });
-      const shot = (src, n) => `<button type="button" class="shot" data-item="${payload}" data-index="${n}" aria-label="View ${esc(t.name)} screenshot ${n + 1} of ${shots.length}"><img src="${esc(src)}"${dims(src)} alt="${esc(t.name)} screenshot ${n + 1}" loading="lazy"></button>`;
+      const shot = (src, n) => `<button type="button" class="shot" data-item="${payload}" data-index="${n}" aria-label="View ${esc(t.name)} screenshot ${n + 1} of ${shots.length}"><img src="${esc(src)}"${fit(src, n ? "(max-width:900px) 50vw, 32vw" : "(max-width:900px) 100vw, 65vw")} alt="${esc(t.name)} screenshot ${n + 1}" loading="lazy"></button>`;
       // no link yet → no button at all
       const action =
         t.link && t.link.url
@@ -442,7 +476,9 @@ function rowHtml({ shape, items }, p) {
   const cap = shape === "tall" && items.length < 3 ? ` style="max-width:${Math.round(total * 720 + (items.length - 1) * 10)}px"` : "";
   const figures = items.map((b) => {
     const text = b.caption || p.title;
-    const pic = loopFor(b.src) ? loopTag(b.src, text) : `<img src="${esc(b.src)}"${dims(b.src)} alt="${esc(text)}" loading="lazy">`;
+    const part = ratio(b.src) / total;
+    const sizes = shape === "tall" ? spanSizes(part).replace("620px) 100vw", "620px) 50vw") : spanSizes(part);
+    const pic = loopFor(b.src) ? loopTag(b.src, text) : `<img src="${esc(b.src)}"${fit(b.src, sizes)} alt="${esc(text)}" loading="lazy">`;
     const big = fullSize(b.src);
     const linked = big ? `<a class="zoom" href="${esc(big)}" target="_blank" rel="noopener" aria-label="${esc(text)}, open full size">${pic}<span class="mono">Full size &nearr;</span></a>` : pic;
     return `<figure class="media rise" style="flex-grow:${ratio(b.src).toFixed(3)}">${linked}${b.caption ? `<figcaption class="mono">${esc(b.caption)}</figcaption>` : ""}</figure>`;
@@ -473,8 +509,8 @@ function projectBlocks(p) {
 // square hero with no wide version is still trimmed to fit the window.
 function heroFigure(p) {
   if (!p.hero) return "";
-  const phone = p.heroPhone ? `<source media="(max-width:620px)" srcset="${esc(p.heroPhone)}"${dims(p.heroPhone)}>` : "";
-  const img = `<img src="${esc(p.hero)}"${dims(p.hero)} alt="${esc(p.title)}">`;
+  const phone = p.heroPhone ? `<source media="(max-width:620px)" srcset="${esc(srcset(p.heroPhone) || p.heroPhone)}" sizes="100vw"${dims(p.heroPhone)}>` : "";
+  const img = `<img src="${esc(p.hero)}"${fit(p.hero, PAGE)} alt="${esc(p.title)}">`;
   return `<figure class="media hero${ratio(p.hero) < 1.6 ? " tall" : ""}">${phone ? `<picture>${phone}${img}</picture>` : img}</figure>`;
 }
 
@@ -483,7 +519,7 @@ function buildProject(p) {
   const prev = cases[(i - 1 + cases.length) % cases.length] || p;
   const next = cases[(i + 1) % cases.length] || p;
   const role = (p.credits && p.credits[0] ? p.credits[0].split(":")[0] : "Art Direction").trim();
-  const pn = (q, text) => `<a class="box pn rise" href="project-${esc(q.slug)}.html">${q.thumb ? `<div class="ph"><img src="${esc(q.thumb)}"${dims(q.thumb)} alt="" loading="lazy"></div>` : ""}<div class="tx"><span class="mono">${text}</span><strong>${esc(q.title)}</strong></div></a>`;
+  const pn = (q, text) => `<a class="box pn rise" href="project-${esc(q.slug)}.html">${q.thumb ? `<div class="ph"><img src="${esc(q.thumb)}"${fit(q.thumb, "220px")} alt="" loading="lazy"></div>` : ""}<div class="tx"><span class="mono">${text}</span><strong>${esc(q.title)}</strong></div></a>`;
 
   return `${head({
     title: `${p.title} — ${site.name}`,

@@ -79,7 +79,7 @@
       "discipline": "Branding",
       "summary": "A rebrand and a family of product logos for CleverCX, a maker of financial tools that wanted life and energy in place of an institutional, corporate look.",
       "thumb": "assets/img/project-clevercx-tn1.webp",
-      "thumbHover": "assets/img/project-clevercs-tn2.png",
+      "thumbHover": "assets/img/project-clevercx-logos.webp",
       "hero": "assets/img/hero-clevercx-branding.webp",
       "heroPhone": "assets/img/project-clevercx-hero.webp",
       "blocks": [
@@ -487,7 +487,7 @@
         },
         {
           "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery11.png"
+          "src": "assets/img/project-bridgegroup-gallery11.webp"
         },
         {
           "type": "image",
@@ -815,7 +815,7 @@
         "name": "Matchbook",
         "blurb": "Easy asset delivery and versioning. When a client needs a specific size of their logo, they can create it quickly with Matchbook, using the brand colors without having to look up hex codes. Access brand fonts and colors, and download master .ai files from one single link.",
         "images": [
-          "assets/img/testbench-matchbook.png"
+          "assets/img/testbench-matchbook.webp"
         ],
         "link": {
           "type": "web",
@@ -826,8 +826,8 @@
         "name": "Snipe Hunter",
         "blurb": "Data merge for After Effects. Version out using spreadsheet data to replace images/videos, text, colors, or anything you can imagine.\n\nSave config files and use in Snipe Buddy, a companion app that lets anyone with an Excel file create the versions they need with a click of a button.",
         "images": [
-          "assets/img/testbench-snipehunter1.png",
-          "assets/img/testbench-snipehunter2.png"
+          "assets/img/testbench-snipehunter1.webp",
+          "assets/img/testbench-snipehunter2.webp"
         ],
         "link": {
           "type": "web",
@@ -838,7 +838,7 @@
         "name": "Phosphor",
         "blurb": "An expression editing IDE. A much larger interface for writing expressions that includes IDE coloring and an expression library for you to save and re-use your favorites. Create an easy expression that allows you to edit placeholders more quickly than scrolling through your entire script and highlighting and retyping values.",
         "images": [
-          "assets/img/testbench-phosphor1.png"
+          "assets/img/testbench-phosphor1.webp"
         ],
         "link": {
           "type": "web",
@@ -849,9 +849,9 @@
         "name": "Striker",
         "blurb": "Batch Mogrt exports so you don't have to wait. No endless modals to approve, just select the ones you want and export. Grab a cup of coffee and come back to your pile of Mogrts. Re-import mogrts into your current AE project, and preview animated thumbnails of mogrts you've exported. Honestly, all the mogrt features that After Effects should ship natively.",
         "images": [
-          "assets/img/testbench-striker1.png",
-          "assets/img/testbench-striker2.png",
-          "assets/img/testbench-striker3.png"
+          "assets/img/testbench-striker1.webp",
+          "assets/img/testbench-striker2.webp",
+          "assets/img/testbench-striker3.webp"
         ],
         "link": {
           "type": "web",
@@ -862,9 +862,9 @@
         "name": "Spark",
         "blurb": "A YouTube Player panel for After Effects. Follow along with tutorials, adding notes and bookmarks that you can reference anytime. Save your favorite methods to reference with ease, or put on your favorite content creator as background noise as you get in the flow state.",
         "images": [
-          "assets/img/testbench-spark1.png",
-          "assets/img/testbench-spark2.png",
-          "assets/img/testbench-spark3.png"
+          "assets/img/testbench-spark1.webp",
+          "assets/img/testbench-spark2.webp",
+          "assets/img/testbench-spark3.webp"
         ],
         "link": {
           "type": "web",
