@@ -47,6 +47,8 @@ h1.big span{color:var(--hot-text)}
 .reel:hover .chip i{background:var(--hot);color:var(--on-hot)}
 /* section label */
 .label{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:26px 8px 6px}
+/* a link to #work or #about stops with its heading below the floating menu */
+.label[id]{scroll-margin-top:60px}
 .label h2{font-size:22px;font-weight:500;letter-spacing:-.03em}
 .label .mono{color:var(--mute)}
 .label .tools{display:flex;gap:6px;align-items:center}

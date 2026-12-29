@@ -180,21 +180,24 @@ function footer() {
 
 // ---------- work page ----------
 
-const meta = (x, extra) => [extra, ...tagsOf(x).map(label)].filter(Boolean).map(esc).join(" &middot; ");
+const meta = (x, extra) => [...new Set([extra, ...tagsOf(x).map(label)])].filter(Boolean).map(esc).join(" &middot; ");
 
 const caseCard = (p, size) => `<a class="card" href="project-${esc(p.slug)}.html" data-kind="case" data-size="${esc(size)}" data-tags="${esc(tagsOf(p).join(" "))}">
   <div class="im"><img src="${esc(p.thumb)}" alt="" loading="lazy">${p.thumbHover ? `<img class="hov" src="${esc(p.thumbHover)}" alt="" loading="lazy">` : ""}</div>
   <span class="kind mono">Case study</span>
   <div class="cap"><strong>${esc(p.title)}</strong><span class="mono">${esc(p.client)} &middot; ${esc(p.discipline)}</span></div></a>`;
 
+// a piece is labelled Video or Stills by what it holds; "kind" in the data
+// overrides that (animated images, say)
+const kindOf = (a) => a.kind || (a.video ? "Video" : "Stills");
 const pieceCard = (a, size) => `<button type="button" class="card piece" data-kind="piece" data-size="${esc(size)}" data-tags="${esc(tagsOf(a).join(" "))}" data-item="${item({ title: a.title, video: a.video, images: a.images })}">
   <div class="im"><img src="${esc(a.thumb)}" alt="" loading="lazy"></div>
-  <span class="kind mono">${a.video ? "&#9654; Video" : "Stills"}</span>
-  <div class="cap"><strong>${esc(a.title)}</strong><span class="mono">${meta(a, a.video ? "Video" : "Stills")}</span></div></button>`;
+  <span class="kind mono">${a.video ? "&#9654; " : ""}${esc(kindOf(a))}</span>
+  <div class="cap"><strong>${esc(a.title)}</strong><span class="mono">${meta(a, kindOf(a))}</span></div></button>`;
 
 // a 3 × 3 sheet of marks: the first three logos sit whole in the middle row,
 // the rest fill the cut-off rows above and below (repeating if there are few)
-const wallCard = (size) => `<a class="card wall" href="${LOGOS_PAGE}" data-kind="case" data-size="${esc(size)}" data-tags="${esc(tagsOf(logos).join(" "))}">
+const wallCard = (size) => `<a class="card wall" href="${LOGOS_PAGE}" data-kind="logos" data-size="${esc(size)}" data-tags="${esc(tagsOf(logos).join(" "))}">
   <div class="marks">${[3, 4, 5, 0, 1, 2, 6, 7, 8]
     .map((n) => logos.items[n % logos.items.length])
     .map((l) => `<span>${mark(l)}</span>`)
@@ -237,7 +240,7 @@ function workSequence() {
 function buildWork() {
   const all = [...cases, ...gridArch, ...(logos ? [logos] : [])];
   const count = (k) => all.filter((x) => tagsOf(x).includes(k)).length;
-  const nCases = cases.length + (logos ? 1 : 0);
+  const nCases = cases.length;
   const fp = (k, name, n, on) => `<button type="button" class="fp" data-f="${esc(k)}" aria-pressed="${!!on}">${esc(name)}<sup>${pad(n)}</sup></button>`;
   const pills = [fp("all", "All", all.length, true)];
   if (nCases && nCases < all.length) pills.push(fp("cases", "Case studies", nCases));
@@ -275,8 +278,8 @@ ${nav("work")}
 </div></div>
 <section class="grid">
   <div class="label" id="about"><h2>About</h2><span class="mono">Charlotte, NC</span></div>
-  ${benchCard}
   <div class="box tri about rise${benchCard ? "" : " wide"}"><div class="ph"><img src="${esc(about.portrait)}" alt="Portrait of ${esc(site.name)}" loading="lazy"></div><div class="tx"><p>${esc(about.intro)}</p><a class="pill cta" href="${mailto}" style="align-self:flex-start">Email me &nearr;</a></div></div>
+  ${benchCard}
 </section>
 </main>
 ${footer()}`;
@@ -298,7 +301,7 @@ function buildLogos() {
 ${nav("work")}
 <main>
 <div class="grid">
-  <section class="box wallhead"><div><a class="mono backlink" href="${WORK_PAGE}#work" data-back-work style="display:block;margin-bottom:18px">&larr; All work</a><h1>${esc(logos.title)}</h1></div><p>${esc(logos.intro || "")}</p></section>
+  <section class="box wallhead"><div><a class="mono backlink" href="${WORK_PAGE}#work" data-back-work style="display:block;margin-bottom:18px">&larr; Back to work</a><h1>${esc(logos.title)}</h1></div><p>${esc(logos.intro || "")}</p></section>
 </div>
 <div class="wall-grid">
   ${logos.items.map(tile).join("\n  ")}
@@ -394,7 +397,7 @@ function buildProject(p) {
   })}
 ${nav("work")}
 <main class="grid">
-  <section class="box title"><a class="mono backlink" href="${WORK_PAGE}#work" data-back-work>&larr; All work</a><h1>${esc(p.title)}</h1></section>
+  <section class="box title"><a class="mono backlink" href="${WORK_PAGE}#work" data-back-work>&larr; Back to work</a><h1>${esc(p.title)}</h1></section>
   <div class="facts"><div class="box fact"><span class="mono">Client</span><strong>${esc(p.client)}</strong></div><div class="box fact"><span class="mono">Discipline</span><strong>${esc(p.discipline)}</strong></div><div class="box fact hot"><span class="mono">Role</span><strong>${esc(role)}</strong></div></div>
   ${p.hero ? `<figure class="media hero"><img src="${esc(p.hero)}" alt="${esc(p.title)}"></figure>` : ""}
   ${projectBlocks(p)}

@@ -685,7 +685,8 @@
         "assets/img/hidden-chevron.webp",
         "assets/img/archive-ontrajectory-illustration.webp"
       ],
-      "id": "piece-on-trajectory-illustrations-loaders"
+      "id": "piece-on-trajectory-illustrations-loaders",
+      "kind": "Motion"
     },
     {
       "title": "Pick It Up Put It Down",
@@ -889,7 +890,7 @@
     "id": "logos",
     "enabled": true,
     "title": "Logo Design",
-    "intro": "Marks and wordmarks, big clients and small. Hover a logo for its colors, click it for the full project.",
+    "intro": "Marks and wordmarks, big clients and small. Click a logo for the full project.",
     "tags": [
       "design"
     ],
