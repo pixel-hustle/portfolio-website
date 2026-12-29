@@ -386,8 +386,6 @@ ${footer()}`;
 
 // ---------- case study pages ----------
 
-// text sections become cards; a run of images shows the first full width and
-// the rest in pairs (an odd one out goes full width); videos are full width
 // An animation is a short silent video with a still beside it: name.mp4 next
 // to name.webp. Pick the still in the CMS and the page plays the video.
 const loopFor = (src) => {
@@ -406,19 +404,57 @@ const fullSize = (src) => {
   return big !== src && fs.existsSync(path.join(ROOT, big)) ? big : "";
 };
 
+// A run of images is laid out in rows of like shapes, so no picture sits in an
+// empty box beside a taller one. Very wide pieces get a row each; ordinary
+// landscapes go one large, then in pairs; tall ones stand three or four
+// abreast. Within a row each width follows the picture's shape, which makes
+// every height equal without cropping.
+function mediaRows(run) {
+  const groups = [];
+  run.forEach((b) => {
+    const r = ratio(b.src);
+    const shape = r > 2.6 ? "strip" : r > 1.25 ? "wide" : r > 0.8 ? "square" : "tall";
+    const open = shape !== "strip" && groups.find((g) => g.shape === shape);
+    if (open) open.items.push(b); else groups.push({ shape, items: [b] });
+  });
+  const rows = [];
+  groups.forEach(({ shape, items }) => {
+    const add = (list) => list.length && rows.push({ shape, items: list });
+    if (shape === "wide") {
+      const rest = items.length === 2 ? items : (add(items.slice(0, 1)), items.slice(1));
+      for (let i = 0; i < rest.length; i += 2) add(rest.slice(i, i + 2));
+    } else {
+      const most = shape === "tall" ? 4 : 3;
+      let left = items.slice();
+      while (left.length) {
+        // 6 tall pieces read better as 3 + 3 than 4 + 2
+        const n = left.length <= most ? left.length : left.length - most === 2 || (left.length % most && left.length % (most - 1) === 0) ? most - 1 : most;
+        add(left.splice(0, n));
+      }
+    }
+  });
+  return rows;
+}
+
+function rowHtml({ shape, items }, p) {
+  const total = items.reduce((n, b) => n + ratio(b.src), 0);
+  // one or two tall pieces alone would tower over the window, so cap them
+  const cap = shape === "tall" && items.length < 3 ? ` style="max-width:${Math.round(total * 720 + (items.length - 1) * 10)}px"` : "";
+  const figures = items.map((b) => {
+    const text = b.caption || p.title;
+    const pic = loopFor(b.src) ? loopTag(b.src, text) : `<img src="${esc(b.src)}"${dims(b.src)} alt="${esc(text)}" loading="lazy">`;
+    const big = fullSize(b.src);
+    const linked = big ? `<a class="zoom" href="${esc(big)}" target="_blank" rel="noopener" aria-label="${esc(text)}, open full size">${pic}<span class="mono">Full size &nearr;</span></a>` : pic;
+    return `<figure class="media rise" style="flex-grow:${ratio(b.src).toFixed(3)}">${linked}${b.caption ? `<figcaption class="mono">${esc(b.caption)}</figcaption>` : ""}</figure>`;
+  });
+  return `<div class="row ${shape}"${cap}>${figures.join("")}</div>`;
+}
+
+// text sections become cards, images rows, and videos run the full width
 function projectBlocks(p) {
   const out = [];
   let run = [];
-  const flush = () => {
-    run.forEach((b, i) => {
-      const fullWidth = i === 0 || ((run.length - 1) % 2 === 1 && i === run.length - 1);
-      const pic = loopFor(b.src) ? loopTag(b.src, b.caption || p.title) : `<img src="${esc(b.src)}"${dims(b.src)} alt="${esc(b.caption || p.title)}" loading="lazy">`;
-      const big = fullSize(b.src);
-      const linked = big ? `<a class="zoom" href="${esc(big)}" target="_blank" rel="noopener" aria-label="${esc(b.caption || p.title)}, open full size">${pic}<span class="mono">Full size &nearr;</span></a>` : pic;
-      out.push(`<figure class="media ${fullWidth ? "m12" : "m6"} rise">${linked}${b.caption ? `<figcaption class="mono">${esc(b.caption)}</figcaption>` : ""}</figure>`);
-    });
-    run = [];
-  };
+  const flush = () => { mediaRows(run).forEach((row) => out.push(rowHtml(row, p))); run = []; };
   for (const b of p.blocks || []) {
     if (b.type === "image" && b.src) { run.push(b); continue; }
     flush();
