@@ -12,6 +12,7 @@
  *   project-<slug>.html        one per case study
  *   logos.html                 the logo wall (when it has logos)
  *   testbench.html             tools & software experiments (toggleable)
+ *   sitemap.xml, robots.txt    the list of pages for search engines
  *   home.html, work.html, archive.html, motion.html, design.html,
  *   archive-motion.html, archive-design.html
  *                              redirects, so every older link still lands
@@ -106,7 +107,17 @@ function shareImage(name, fallback) {
   return fallback ? { src: fallback } : shareImage("home", site.reelPoster);
 }
 
-function head({ title, description, page, share = shareImage("home", site.reelPoster) }) {
+// what search engines are told about who made the work
+const person = {
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  url: pageUrl(WORK_PAGE),
+  image: `${SITE_URL}/${about.portrait}`,
+  sameAs: site.social.map((s) => s.url),
+};
+
+function head({ title, description, page, share = shareImage("home", site.reelPoster), data }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -114,6 +125,7 @@ function head({ title, description, page, share = shareImage("home", site.reelPo
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${esc(pageUrl(page))}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
@@ -123,7 +135,8 @@ function head({ title, description, page, share = shareImage("home", site.reelPo
 ${share.sized ? `<meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 ` : ""}<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/img/favicon.png">
+${data ? `<script type="application/ld+json">${jsonScript({ "@context": "https://schema.org", ...data })}</script>
+` : ""}<link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -243,7 +256,7 @@ function buildWork() {
       }</a>`
     : "";
 
-  return `${head({ title: site.title, description: site.tagline, page: WORK_PAGE })}
+  return `${head({ title: site.title, description: site.tagline, page: WORK_PAGE, data: { "@type": "WebSite", name: site.name, url: pageUrl(WORK_PAGE), author: person } })}
 ${nav("work")}
 <main>
 <script type="application/json" data-views>${jsonScript(views)}</script>
@@ -370,6 +383,14 @@ function buildProject(p) {
     description: p.summary || `${p.title} · ${p.client} · ${p.discipline}`,
     page: `project-${p.slug}.html`,
     share: shareImage(p.slug, p.hero || p.thumb),
+    data: {
+      "@type": "CreativeWork",
+      name: p.title,
+      description: p.summary,
+      url: pageUrl(`project-${p.slug}.html`),
+      image: `${SITE_URL}/${shareImage(p.slug, p.hero || p.thumb).src}`,
+      creator: person,
+    },
   })}
 ${nav("work")}
 <main class="grid">
@@ -438,5 +459,14 @@ if (logos) write(LOGOS_PAGE, buildLogos());
 if (testbench.enabled) write("testbench.html", buildTestbench());
 cases.forEach((p) => write(`project-${p.slug}.html`, buildProject(p)));
 for (const [name, to] of Object.entries(redirects)) write(name, redirectPage(to));
+
+// the site map lists only the pages meant to be found: no redirects
+const listedPages = [WORK_PAGE, ...cases.map((p) => `project-${p.slug}.html`), logos && LOGOS_PAGE, testbench.enabled && "testbench.html"].filter(Boolean);
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${listedPages.map((p) => `  <url><loc>${esc(pageUrl(p))}</loc></url>`).join("\n")}
+</urlset>
+`);
+write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
 console.log("Done.");
