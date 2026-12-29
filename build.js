@@ -171,7 +171,6 @@ ${data ? `<script type="application/ld+json">${jsonScript({ "@context": "https:/
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${stamp("assets/css/style.css")}">
-<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <div class="page">`;

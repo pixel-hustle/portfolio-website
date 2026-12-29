@@ -114,26 +114,23 @@ if (dlg) {
   dlg.addEventListener("close", () => { stack.innerHTML = ""; });
 }
 
-// ---- entrances: boxes rise in on load, then as they scroll into view ----
-{
-  const boxes = [...document.querySelectorAll(".rise, .box, .work .card, figure.media, .logo, .label, .bench, .bar")]
-    .filter((el) => !el.matches(".bench .box"));
+// ---- entrances: the first screen shows at once; boxes below it rise in as they scroll into view ----
+if (!CALM && "IntersectionObserver" in window) {
+  const boxes = [...document.querySelectorAll(".rise, .box, .work .card, figure.media, .logo, .label, .bench")]
+    .filter((el) => !el.matches(".bench .box"))
+    .filter((el) => el.getBoundingClientRect().top >= innerHeight);
   const show = (el, delay) => {
     el.style.animationDelay = `${delay}ms`;
-    el.classList.add("in");
+    el.classList.replace("wait", "in");
     // once settled, drop the animation so hover and filter transforms work normally
     setTimeout(() => { el.classList.add("done"); el.style.animationDelay = ""; }, delay + 950);
   };
-  if (CALM || !("IntersectionObserver" in window)) {
-    boxes.forEach((el) => el.classList.add("in", "done"));
-  } else {
-    const io = new IntersectionObserver((entries) => {
-      // boxes arriving together cascade top-to-bottom, left-to-right
-      entries
-        .filter((e) => e.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
-        .forEach((e, n) => { io.unobserve(e.target); show(e.target, Math.min(n, 9) * 70); });
-    }, { rootMargin: "0px 0px -4% 0px" });
-    boxes.forEach((el) => io.observe(el));
-  }
+  const io = new IntersectionObserver((entries) => {
+    // boxes arriving together cascade top-to-bottom, left-to-right
+    entries
+      .filter((e) => e.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+      .forEach((e, n) => { io.unobserve(e.target); show(e.target, Math.min(n, 9) * 70); });
+  }, { rootMargin: "0px 0px -4% 0px" });
+  boxes.forEach((el) => { el.classList.add("wait"); io.observe(el); });
 }
