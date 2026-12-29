@@ -97,6 +97,11 @@
         },
         {
           "type": "image",
+          "src": "assets/img/project-clevercx-logos.webp",
+          "caption": "CleverCX and its product logos: Next, askPenny, Level and onTrajectory"
+        },
+        {
+          "type": "image",
           "src": "assets/img/project-clevercs-gallery1.webp"
         },
         {
