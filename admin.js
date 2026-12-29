@@ -814,7 +814,8 @@ function renderCaseForm() {
       <p class="hint">One sentence, shown in search results and when someone shares the link. It isn't printed on the page.</p>
       \${imgField('Thumbnail', p.thumb, v => data.caseStudies[editing].thumb = v)}
       \${imgField('Thumbnail on hover (animated)', p.thumbHover, v => data.caseStudies[editing].thumbHover = v, 'Optional — shown when the cursor is over the card.')}
-      \${imgField('Hero image', p.hero, v => data.caseStudies[editing].hero = v, 'The big image at the top of the page, above the layout below. Leave empty for none.')}
+      \${imgField('Hero image', p.hero, v => data.caseStudies[editing].hero = v, 'The big image at the top of the page, above the layout below. It shows whole, so use a wide one: 2800 × 1400 is ideal. Leave empty for none.')}
+      \${imgField('Hero image on phones', p.heroPhone, v => { if (v) data.caseStudies[editing].heroPhone = v; else delete data.caseStudies[editing].heroPhone; }, 'Optional: a squarer version for small screens. Leave empty to use the wide one.')}
 
       <h2 class="section">Carousel</h2>
       <label class="check" style="margin-top:0">

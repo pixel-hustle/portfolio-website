@@ -36,7 +36,8 @@
       "summary": "A Christmas video about gratitude for Forest Hill, viewed over 20 million times in more than 50 countries in its first season.",
       "thumb": "assets/img/project-viralvideo-tn1.webp",
       "thumbHover": "assets/img/project-viralvideo-tn2.webp",
-      "hero": "assets/img/project-viralvideo-hero.webp",
+      "hero": "assets/img/hero-viral-christmas-video.webp",
+      "heroPhone": "assets/img/project-viralvideo-tn2.webp",
       "blocks": [
         {
           "type": "text",
@@ -79,7 +80,8 @@
       "summary": "A rebrand and a family of product logos for CleverCX, a maker of financial tools that wanted life and energy in place of an institutional, corporate look.",
       "thumb": "assets/img/project-clevercx-tn1.webp",
       "thumbHover": "assets/img/project-clevercs-tn2.png",
-      "hero": "assets/img/project-clevercx-hero.webp",
+      "hero": "assets/img/hero-clevercx-branding.webp",
+      "heroPhone": "assets/img/project-clevercx-hero.webp",
       "blocks": [
         {
           "type": "text",
@@ -163,7 +165,8 @@
       "summary": "A 3D drive-in theatre in a western landscape, inspired by Americana and Route 66, that tells INSP viewers a movie is about to start.",
       "thumb": "assets/img/project-drivein-tn1.webp",
       "thumbHover": "assets/img/project-drivein-tn2.webp",
-      "hero": "assets/img/project-drivein-hero.webp",
+      "hero": "assets/img/hero-drive-in-movie-intro.webp",
+      "heroPhone": "assets/img/project-drivein-gallery2.webp",
       "blocks": [
         {
           "type": "text",
@@ -192,10 +195,6 @@
         {
           "type": "image",
           "src": "assets/img/project-drivein-gallery1.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-drivein-gallery2.webp"
         },
         {
           "type": "image",
@@ -228,7 +227,7 @@
       "summary": "A bolder, more vibrant network look for INSP that puts its stars front and center, with oversized text, rough texture and a leather tag for the logo.",
       "thumb": "assets/img/portfolio-inspnetlook-tn1.webp",
       "thumbHover": "assets/img/portfolio-inspnetlook-tn.webp",
-      "hero": "assets/img/portfolio-inspnetlook-hero.webp",
+      "hero": "assets/img/project-inspnetlook-img1.webp",
       "blocks": [
         {
           "type": "text",
@@ -248,10 +247,6 @@
           "type": "video",
           "id": "p3CGEsDFQr8",
           "caption": "Network look in motion"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-inspnetlook-img1.webp"
         },
         {
           "type": "image",
@@ -326,7 +321,8 @@
       "summary": "A customizable After Effects template that lets anyone create on-brand conversation posts for CleverCX, with control of messaging, timing and style.",
       "thumb": "assets/img/project-mogrt-tn1.webp",
       "thumbHover": "assets/img/project-mogrt-tn2.webp",
-      "hero": "assets/img/project-mogrt-hero.webp",
+      "hero": "assets/img/hero-conversation-mogrt-template.webp",
+      "heroPhone": "assets/img/hero-conversation-mogrt-template-phone.webp",
       "blocks": [
         {
           "type": "text",
@@ -379,7 +375,8 @@
       "summary": "An illustrated culture handbook for Forest Hill staff across six locations, designed to feel like a peek into someone's sketchbook.",
       "thumb": "assets/img/project-dnajournal-tn1.webp",
       "thumbHover": "assets/img/project-dnajournal-tn2.webp",
-      "hero": "assets/img/project-dnajournal-hero.webp",
+      "hero": "assets/img/hero-dna-culture-handbook.webp",
+      "heroPhone": "assets/img/project-dnajournal-hero.webp",
       "blocks": [
         {
           "type": "text",
@@ -399,10 +396,6 @@
         {
           "type": "image",
           "src": "assets/img/project-dnajournal-gallery1.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-dnajournal-gallery2.webp"
         },
         {
           "type": "image",
@@ -442,7 +435,8 @@
       "summary": "A vibrant, bold identity for Forest Hill's community groups, made to bring life and joy to gatherings in person and on video.",
       "thumb": "assets/img/project-bridgegroup-tn1.webp",
       "thumbHover": "assets/img/project-bridgegroup-tn2.webp",
-      "hero": "assets/img/project-bridgegroup-hero.webp",
+      "hero": "assets/img/hero-bridge-groups-branding.webp",
+      "heroPhone": "assets/img/project-bridgegroup-hero.webp",
       "blocks": [
         {
           "type": "text",
@@ -478,10 +472,6 @@
         {
           "type": "image",
           "src": "assets/img/project-bridgegroup-gallery6.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery7.webp"
         },
         {
           "type": "image",
@@ -521,7 +511,8 @@
       "summary": "A series for Forest Hill that treats ancient figures like posters in a city, built as Cinema 4D scenes with physical rips, texture and lighting.",
       "thumb": "assets/img/project-characters-tn1.webp",
       "thumbHover": "assets/img/project-characters-tn2.webp",
-      "hero": "assets/img/project-characters-hero.webp",
+      "hero": "assets/img/hero-characters-series.webp",
+      "heroPhone": "assets/img/project-characters-hero.webp",
       "blocks": [
         {
           "type": "text",
@@ -581,10 +572,6 @@
         {
           "type": "image",
           "src": "assets/img/project-characters-gallery13.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-characters-gallery14.webp"
         }
       ],
       "credits": [

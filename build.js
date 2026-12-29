@@ -81,6 +81,8 @@ function dims(src) {
   }
   return sizes.get(src);
 }
+// width over height; anything unreadable is treated as an ordinary landscape
+const ratio = (src) => { const m = dims(src).match(/\d+/g); return m ? m[0] / m[1] : 1.6; };
 function readSize(b) {
   if (b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)];
   if (b.toString("latin1", 0, 4) === "RIFF" && b.toString("latin1", 8, 12) === "WEBP") {
@@ -418,6 +420,16 @@ function projectBlocks(p) {
   return out.join("\n  ");
 }
 
+// The hero shows whole at any width, so it should be wide (2800 × 1400 is
+// ideal). Phones can have a squarer one of their own: "heroPhone". An older
+// square hero with no wide version is still trimmed to fit the window.
+function heroFigure(p) {
+  if (!p.hero) return "";
+  const phone = p.heroPhone ? `<source media="(max-width:620px)" srcset="${esc(p.heroPhone)}"${dims(p.heroPhone)}>` : "";
+  const img = `<img src="${esc(p.hero)}"${dims(p.hero)} alt="${esc(p.title)}">`;
+  return `<figure class="media hero${ratio(p.hero) < 1.6 ? " tall" : ""}">${phone ? `<picture>${phone}${img}</picture>` : img}</figure>`;
+}
+
 function buildProject(p) {
   const i = cases.findIndex((x) => x.slug === p.slug);
   const prev = cases[(i - 1 + cases.length) % cases.length] || p;
@@ -443,7 +455,7 @@ ${nav("work")}
 <main class="grid">
   <section class="box title"><a class="mono backlink" href="${WORK_PAGE}#work" data-back-work>&larr; Back to work</a><h1>${esc(p.title)}</h1></section>
   <div class="facts"><div class="box fact"><span class="mono">Client</span><strong>${esc(p.client)}</strong></div><div class="box fact"><span class="mono">Discipline</span><strong>${esc(p.discipline)}</strong></div><div class="box fact hot"><span class="mono">Role</span><strong>${esc(role)}</strong></div></div>
-  ${p.hero ? `<figure class="media hero"><img src="${esc(p.hero)}"${dims(p.hero)} alt="${esc(p.title)}"></figure>` : ""}
+  ${heroFigure(p)}
   ${projectBlocks(p)}
   <section class="box credits rise"><span class="mono">Credits</span><ul>${(p.credits || []).map((c) => `<li>${esc(c)}</li>`).join("")}</ul></section>
   ${pn(prev, "&larr; Previous")}${pn(next, "Next &rarr;")}
