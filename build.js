@@ -63,6 +63,9 @@ const accent = (s) =>
     .replace(/\*([^*]+)\*/g, "<span>$1</span>")
     .replace(/\s*\|\s*/g, "<br>");
 
+// the line under a headline is plain text, so its "|" becomes a real line break
+const lines = (s) => String(s || "").replace(/\s*\|\s*/g, "\n");
+
 const mailto = `mailto:${site.email}?subject=${encodeURIComponent(site.emailSubject || "")}`;
 const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 // Pixel size of an image, read from the file's own header (PNG, JPEG, WebP),
@@ -278,8 +281,8 @@ function buildWork() {
   filters.filter((f) => count(f.key)).forEach((f) => pills.push(fp(f.key, f.label, count(f.key))));
 
   // each filter can bring its own header text; blank falls back to the page's own
-  const views = { all: { heading: accent(work.heading || work.label), blurb: work.blurb || "" } };
-  filters.forEach((f) => { if (f.heading) views[f.key] = { heading: accent(f.heading), blurb: f.blurb || "" }; });
+  const views = { all: { heading: accent(work.heading || work.label), blurb: lines(work.blurb) } };
+  filters.forEach((f) => { if (f.heading) views[f.key] = { heading: accent(f.heading), blurb: lines(f.blurb) }; });
 
   const reel = site.reelVideo && (work.showReel || filters.some((f) => f.showReel));
   const full = reel ? "" : " full";
