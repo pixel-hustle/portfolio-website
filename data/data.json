@@ -1,10 +1,11 @@
 {
   "site": {
     "name": "Jared Hanline",
-    "title": "Jared Hanline — Art Director & Motion Designer",
-    "role": "Art Director & Motion Designer",
+    "url": "https://www.jaredhanline.com",
+    "title": "Jared Hanline — Creative Director, Brand & Motion",
+    "role": "Creative Director",
     "headline": "Creative Director Brand & Motion",
-    "tagline": "Charlotte-based creative/art director with nearly 20 years leading cross-discipline teams — building brands, motion systems, and the AI-era workflows that power them.",
+    "tagline": "Charlotte-based creative director with nearly 20 years leading cross-discipline teams — building brands, motion systems, and the AI-era workflows that power them.",
     "email": "jhanline@gmail.com",
     "emailSubject": "Work Inquiry",
     "reelVideo": "RRXaC1RTvcg",
@@ -24,522 +25,20 @@
   },
   "caseStudies": [
     {
-      "slug": "clevercx-branding",
-      "title": "CleverCX Rebrand & Product Logos",
-      "tags": [
-        "design"
-      ],
-      "client": "CleverCX",
-      "discipline": "Branding",
-      "thumb": "assets/img/project-clevercx-tn1.webp",
-      "thumbHover": "assets/img/project-clevercs-tn2.png",
-      "hero": "assets/img/project-clevercx-hero.webp",
-      "blocks": [
-        {
-          "type": "text",
-          "heading": "The Ask",
-          "body": [
-            "CleverCX creates financial tools that aim to level the financial market and bring financial advice to everyone. After expanding their offerings to multiple sub-brands, they wanted to update their visual identity to align better with their new goals and a demographic focused on 30–40 year old women. They wanted it to have life and energy — not the institutional, corporate ethos of other brands in the space."
-          ]
-        },
-        {
-          "type": "text",
-          "heading": "The Result",
-          "body": [
-            "The result is a concept that synergizes the elements of lifestyle brands in the space with stability and a softness. There is energy, but it's controlled energy. When shown to the target demographic, they overwhelmingly preferred this more upbeat expression.",
-            "The process started with a few brand workshops helping to focus the target and define the brand values — a simplified brand process that paid dividends in the concept phase. There, we tried different ways to espouse the values in visuals with different priorities.",
-            "One of the tools I like to use is called a stylescape. At the beginning of a brand process, a stylescape is a prototyping tool that uses found imagery and existing design to help determine the tone and mood we're shooting for as the brand develops. As a brand takes shape, the chosen stylescape is updated with the elements of the new brand and example imagery to demonstrate the overall effect.",
-            "Below you'll find the final and near-final stylescapes for CleverCX — and as a glimpse into the branding process, the initial stylescapes provided to the client, showing how multiple directions were presented to help solidify the chosen one."
-          ]
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-clevercs-gallery1.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-clevercs-gallery2.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-clevercs-gallery3.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-clevercs-gallery4.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-clevercx-stylescape-final.webp"
-        },
-        {
-          "type": "text",
-          "heading": "Behind the Curtain",
-          "body": [
-            "Below are the stylesscapes pitched as part of the discovery process. Emphasizing different aspects of the brand of Clever could lead to vastly different directions. This variety helped the client make decisions and help articulate their brand better, unearthing valuable information that helped the final direction."
-          ]
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-clevercx-stylescape-opt1.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-clevercx-stylescape-opt2.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-clevercx-stylescape-opt3.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-clevercx-stylescape-opt4.webp"
-        }
-      ],
-      "credits": [
-        "All Design & Direction: Jared Hanline"
-      ]
-    },
-    {
-      "slug": "drive-in-movie-intro",
-      "title": "Drive In Movie Intro",
-      "tags": [
-        "motion"
-      ],
-      "client": "INSP",
-      "discipline": "3D & Motion Design",
-      "thumb": "assets/img/project-drivein-tn1.webp",
-      "thumbHover": "assets/img/project-drivein-tn2.webp",
-      "hero": "assets/img/project-drivein-hero.webp",
-      "blocks": [
-        {
-          "type": "text",
-          "heading": "The Ask",
-          "body": [
-            "INSP's programming is heavy on classic western television shows, but they also air a lot of western movies and western-adjacent content. They wanted a short intro that signaled to the viewer that something special was happening."
-          ]
-        },
-        {
-          "type": "text",
-          "heading": "The Result",
-          "body": [
-            "With the types of movies branching out past typical cowboy westerns, we created an Americana, Route 66–inspired drive-in movie theatre set in a western landscape. It's a nod to both the typical INSP programming and the brand of nostalgia their audience enjoys. The result is a slick \"INSP Presents\" style pre-roll that tells the viewer they can settle in for a spell."
-          ]
-        },
-        {
-          "type": "video",
-          "id": "DMM_9q3zwaM",
-          "caption": "Final intro"
-        },
-        {
-          "type": "video",
-          "id": "GceMzPRe0i4",
-          "caption": "Process breakdown"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-drivein-gallery1.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-drivein-gallery2.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-drivein-gallery3.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-drivein-gallery4.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-drivein-gallery5.webp"
-        }
-      ],
-      "credits": [
-        "Art Direction / 3D Modeling / Animation: Jared Hanline",
-        "Sound Design: Bill Mazzola"
-      ]
-    },
-    {
-      "slug": "insp-network-look",
-      "title": "INSP Network Look",
-      "tags": [
-        "design",
-        "motion"
-      ],
-      "client": "INSP",
-      "discipline": "Broadcast Branding & Motion",
-      "thumb": "assets/img/portfolio-inspnetlook-tn1.webp",
-      "thumbHover": "assets/img/portfolio-inspnetlook-tn.webp",
-      "hero": "assets/img/portfolio-inspnetlook-hero.webp",
-      "blocks": [
-        {
-          "type": "text",
-          "heading": "The Ask",
-          "body": [
-            "INSP's brand is about two things — big heroes and the epic scenery of the old west. After changing their logo in 2022, they wanted to update the network look and brand to match. While the previous brand emphasized the classic nature of their programming, we wanted the new brand to be bolder, more vibrant, and a little in your face — without leaving their main demographic of 65+ behind."
-          ]
-        },
-        {
-          "type": "text",
-          "heading": "The Result",
-          "body": [
-            "The resulting brand is a simple set of elements that puts the stars front and center, while oversized text turns the volume up a bit. Due to the nature of older acquired programming mixed with INSP originals, stills are used to bring cohesion to both. A blue and \"y-orange\" color scheme conveys the classic trust of a small-town sheriff. Texture brings a tactile roughness of the west. A leather tag serves as the frame for the logo — giving the brand a hand-tailored, man-made feel that matches the authenticity of the content."
-          ]
-        },
-        {
-          "type": "video",
-          "id": "p3CGEsDFQr8",
-          "caption": "Network look in motion"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-inspnetlook-img1.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-inspnetlook-img3.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-inspnetlook-img4.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-inspnetlook-img5.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-inspnetlook-img6.webp"
-        },
-        {
-          "type": "text",
-          "heading": "Behind the Curtain",
-          "body": [
-            "The evolution of an idea along the journey to approval is fascinating. Not everything is in your control, even if it's your project — decision-makers and stakeholders all help shape the final network look. The images below show the various pages of pitches, ending with the pitch that gave us the look that launched on-air. Ultimately the journey could be summed up in two words: Simplify and Stars."
-          ]
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-inspnetlook-bts4.webp",
-          "caption": "The brand package we were replacing."
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-inspnetlook-bts7.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-inspnetlook-bts5.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-inspnetlook-bts6.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-inspnetlook-bts1.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-inspnetlook-bts2.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-inspnetlook-bts3.webp"
-        }
-      ],
-      "credits": [
-        "Art Direction / Motion Design: Jared Hanline",
-        "Co-Art Director: Oscar Arrango",
-        "Design: Patrick McGill, Madelyn Brotherton",
-        "Motion Design: Mason Adams, Justin Warren, Tyler Outen, Kaitlyn Simpson"
-      ]
-    },
-    {
-      "slug": "conversation-mogrt-template",
-      "title": "CleverCX Conversation Template",
-      "tags": [
-        "design",
-        "motion"
-      ],
-      "client": "CleverCX",
-      "discipline": "Motion Design & Scripting",
-      "thumb": "assets/img/project-mogrt-tn1.webp",
-      "thumbHover": "assets/img/project-mogrt-tn2.webp",
-      "hero": "assets/img/project-mogrt-hero.webp",
-      "blocks": [
-        {
-          "type": "text",
-          "heading": "The Ask",
-          "body": [
-            "Startup world can be tough — you've got to move fast and do more with less. CleverCX was launching a new feature, chatting with an advisor, which included their new AI assistant, Penny. They needed a way to show off that feature on social media, with multiple conversations and styles so they weren't just running the same ad over and over."
-          ]
-        },
-        {
-          "type": "text",
-          "heading": "The Result",
-          "body": [
-            "The power of After Effects mogrts was leveraged to create a massive customizable template so anyone could create a conversation post for their feeds. They had control of all messaging, animation timing, multiple style and animation options, and even a few fun little controls for that something extra. The result turned what could have been a single graphic into the foundation for a broader campaign. Most importantly, the brand is built in — no matter the choices, the colors, fonts, and feel stay right in line with what CleverCX wants to be."
-          ]
-        },
-        {
-          "type": "image",
-          "src": "assets/img/mesage-mogrt-1.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/message-mogrt.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/message-mogrt-3.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/message-mogrt-4.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-mogrt-img7.webp"
-        }
-      ],
-      "credits": [
-        "Art Direction / Motion Design / Scripting: Jared Hanline"
-      ]
-    },
-    {
-      "slug": "dna-culture-handbook",
-      "title": "DNA Culture Handbook",
-      "tags": [
-        "design"
-      ],
-      "client": "Forest Hill",
-      "discipline": "Print, Illustration & Layout",
-      "thumb": "assets/img/project-dnajournal-tn1.webp",
-      "thumbHover": "assets/img/project-dnajournal-tn2.webp",
-      "hero": "assets/img/project-dnajournal-hero.webp",
-      "blocks": [
-        {
-          "type": "text",
-          "heading": "The Ask",
-          "body": [
-            "Growth problems are the ones people typically prefer, but as Forest Hill expanded to six locations with their own staff, unity became an issue — of thought and of culture. Leadership wanted a way for current and future hires to tap into the essence of Forest Hill's identity."
-          ]
-        },
-        {
-          "type": "text",
-          "heading": "The Result",
-          "body": [
-            "Developing the DNA notebook, \"Our Culture\", provided a resource for all staff to consistently reference the type of organization Forest Hill wants to be. Not wanting scale to make staff feel like \"cogs in a wheel,\" leadership often used the term \"Organized Organism.\" This became the guiding philosophy of the project, shaping the content to feel like a peek into someone's sketchbook. Tons of white space and 100 blank pages at the back encouraged it to be an interactive space for notes and reflection.",
-            "The content was divided into three parts: Relational Rhythm, Intelligent Design, and Savvy Stewardship. Each part was represented by a color, and a mixture of hand-drawn illustrations and digital \"cell\" elements captures the feel of an organized organism. The result is a playful, thought-provoking journey that engages the reader far more than your typical employee handbook. Below are selected spreads from the project."
-          ]
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-dnajournal-gallery1.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-dnajournal-gallery2.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-dnajournal-gallery3.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-dnajournal-gallery4.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-dnajournal-gallery5.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-dnajournal-gallery6.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-dnajournal-gallery7.webp"
-        }
-      ],
-      "credits": [
-        "Art Direction / Illustration / Layout Design: Jared Hanline",
-        "Cultural content developed by a small team that included Jared"
-      ]
-    },
-    {
-      "slug": "bridge-groups-branding",
-      "title": "Bridge Groups Branding",
-      "tags": [
-        "design"
-      ],
-      "client": "Forest Hill",
-      "discipline": "Branding",
-      "thumb": "assets/img/project-bridgegroup-tn1.webp",
-      "thumbHover": "assets/img/project-bridgegroup-tn2.webp",
-      "hero": "assets/img/project-bridgegroup-hero.webp",
-      "blocks": [
-        {
-          "type": "text",
-          "heading": "The Ask",
-          "body": [
-            "Forest Hill experienced a lot of change in the years leading up to the 2020 pandemic. Those organizational changes, along with the pandemic, left Forest Hill in need of a facelift. In rebranding their community groups — \"Bridge Groups\" — they wanted a visual identity that could signal a new day beginning.",
-            "They also wanted a brand that could reach a slightly younger demographic. We set out to create an identity that screamed life and joy. Even while some groups were meeting over video conference, we wanted to bring excitement to a group — even a Zoom one."
-          ]
-        },
-        {
-          "type": "text",
-          "heading": "The Result",
-          "body": [
-            "A vibrant, bold redesign filled with energy and movement. The vibrancy and people-forward design brought life to digital-only meeting spaces, and the in-person elements at events announced that something new was here — and you didn't want to miss it."
-          ]
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-bridgegroups-gallery1.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery2.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery4.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery5.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery6.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery7.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery8.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery9.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery10.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery11.png"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-bridgegroup-gallery12.webp"
-        }
-      ],
-      "credits": [
-        "Creative / Art Direction: Jared Hanline",
-        "Graphic Design: Erin Swanson, Juan Gonzalez"
-      ]
-    },
-    {
-      "slug": "characters-series",
-      "title": "Characters Series",
-      "tags": [
-        "design"
-      ],
-      "client": "Forest Hill",
-      "discipline": "Graphic Design & 3D",
-      "thumb": "assets/img/project-characters-tn1.webp",
-      "thumbHover": "assets/img/project-characters-tn2.webp",
-      "hero": "assets/img/project-characters-hero.webp",
-      "blocks": [
-        {
-          "type": "text",
-          "heading": "The Ask",
-          "body": [
-            "Forest Hill was kicking off a long series about ancient figures, and they wanted to find a way to make those figures feel like their lessons could apply today."
-          ]
-        },
-        {
-          "type": "text",
-          "heading": "The Result",
-          "body": [
-            "We decided to treat these characters like posters up in an urban environment. Rather than compositing in Photoshop, time was spent recreating basic scenes in Cinema 4D — giving each poster physical rips, tactile texture, and more accurate lighting. If you look closely at some images, you can see the remains of the previous week's poster, much like posters glued up in a city.",
-            "Multiple scenes were created for each poster, giving us a week's worth of social content in preparation for each weekend. While each image and poster has its own style, the in-space application brought cohesion. The series became a favorite of those who witnessed it for years to come. Below are some of the many images used in the series, as well as a couple of shots of the Cinema 4D rig for two of the scenes."
-          ]
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-characters-gallery1.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-characters-gallery4.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-characters-gallery5.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-characters-gallery6.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-characters-gallery7.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-characters-gallery8.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-characters-gallery9.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-characters-gallery10.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-characters-gallery11.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-characters-gallery12.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-characters-gallery13.webp"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/project-characters-gallery14.webp"
-        }
-      ],
-      "credits": [
-        "Art Direction / Graphic Design: Jared Hanline",
-        "Additional Poster Design: Leah Haines, Erin Swanson, Carl Etzel"
-      ]
-    },
-    {
       "slug": "viral-christmas-video",
-      "title": "Viral Christmas Video",
+      "title": "Viral Christmas Video: 20 Million Views",
       "tags": [
-        "design"
+        "design",
+        "motion"
       ],
       "client": "Forest Hill",
       "discipline": "Video & Creative Direction",
+      "summary": "A Christmas video about gratitude for Forest Hill, viewed over 20 million times in more than 50 countries in its first season.",
       "thumb": "assets/img/project-viralvideo-tn1.webp",
       "thumbHover": "assets/img/project-viralvideo-tn2.webp",
-      "hero": "assets/img/project-viralvideo-hero.webp",
+      "hero": "assets/img/hero-viral-christmas-video.webp",
+      "heroAlt": "A man sits up in bed, shocked, wrapped in torn red Christmas paper",
+      "heroPhone": "assets/img/project-viralvideo-tn2.webp",
       "blocks": [
         {
           "type": "text",
@@ -568,7 +67,588 @@
         "Director / Lead Actor: Matt Nunn",
         "Cinematographer: Will Morris"
       ],
-      "hidden": false
+      "hidden": false,
+      "id": "case-viral-christmas-video",
+      "heroFull": "assets/img/project-viralvideo-tn2.webp"
+    },
+    {
+      "slug": "clevercx-branding",
+      "title": "CleverCX Rebrand & Product Logos",
+      "tags": [
+        "design"
+      ],
+      "client": "CleverCX",
+      "discipline": "Branding",
+      "summary": "A rebrand and a family of product logos for CleverCX, a maker of financial tools that wanted life and energy in place of an institutional, corporate look.",
+      "thumb": "assets/img/project-clevercx-tn1.webp",
+      "thumbHover": "assets/img/project-clevercx-logos.webp",
+      "hero": "assets/img/hero-clevercx-branding.webp",
+      "heroAlt": "A CleverCX billboard reading \"don't rent your future, own it\", the Level dashboard on a laptop, business cards and a lit sign",
+      "heroPhone": "assets/img/hero-clevercx-branding-phone.webp",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "The Ask",
+          "body": [
+            "CleverCX creates financial tools that aim to level the financial market and bring financial advice to everyone. After expanding their offerings to multiple sub-brands, they wanted to update their visual identity to align better with their new goals and a demographic focused on 30–40-year-old women. They wanted it to have life and energy — not the institutional, corporate ethos of other brands in the space."
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "The Result",
+          "body": [
+            "The result is a concept that synergizes the elements of lifestyle brands in the space with stability and a softness. There is energy, but it's controlled energy. When shown to the target demographic, they overwhelmingly preferred this more upbeat expression.",
+            "The process started with a few brand workshops helping to focus the target and define the brand values — a simplified brand process that paid dividends in the concept phase. There, we tried different ways to espouse the values in visuals with different priorities.",
+            "One of the tools I like to use is called a stylescape. At the beginning of a brand process, a stylescape is a prototyping tool that uses found imagery and existing design to help determine the tone and mood we're shooting for as the brand develops. As a brand takes shape, the chosen stylescape is updated with the elements of the new brand and example imagery to demonstrate the overall effect.",
+            "Below you'll find the final and near-final stylescapes for CleverCX — and as a glimpse into the branding process, the initial stylescapes provided to the client, showing how multiple directions were presented to help solidify the chosen one."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-clevercx-stylescape-final.webp",
+          "alt": "Final CleverCX stylescape: the lime and green logo, typefaces, app screens, product logos, a billboard and business cards on one long board"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-clevercx-logos.webp",
+          "alt": "The CleverCX logo above the Next, askPenny, Level and onTrajectory logos on a dark teal laptop screen",
+          "caption": "CleverCX and its product logos: Next, askPenny, Level and onTrajectory"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-clevercs-gallery1.webp",
+          "alt": "The onTrajectory website on a laptop, headlined \"Don't rent your future, own it\""
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-clevercs-gallery2.webp",
+          "alt": "The Level website, headlined \"Level the Playing Field\", with three feature cards below"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-clevercs-gallery3.webp",
+          "alt": "The Level dashboard on a laptop, with quarterly goals, proposals and top products"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-clevercs-gallery4.webp",
+          "alt": "Two phones showing the green onTrajectory sign-in screen, \"find the future that excites you\""
+        },
+        {
+          "type": "text",
+          "heading": "Behind the Curtain",
+          "body": [
+            "Below are the stylescapes pitched as part of the discovery process. Emphasizing different aspects of the brand of Clever could lead to vastly different directions. This variety helped the client make decisions and articulate their brand better, unearthing valuable information that helped the final direction."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-clevercx-stylescape-opt1.webp",
+          "alt": "Early stylescape in red, navy and yellow, with postage stamps, travel photos and hand-drawn lettering"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-clevercx-stylescape-opt2.webp",
+          "alt": "Early stylescape in deep green, peach and orange, with plants, line icons and a slab serif typeface"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-clevercx-stylescape-opt3.webp",
+          "alt": "Early stylescape in navy, tan and mint, with a high-contrast serif and quiet office photos"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-clevercx-stylescape-opt4.webp",
+          "alt": "Early stylescape in black, lime and purple, with bold slanted type and hand-drawn marks"
+        }
+      ],
+      "credits": [
+        "All Design & Direction: Jared Hanline"
+      ],
+      "id": "case-clevercx-branding"
+    },
+    {
+      "slug": "drive-in-movie-intro",
+      "title": "Drive In Movie Intro",
+      "tags": [
+        "motion"
+      ],
+      "client": "INSP",
+      "discipline": "3D & Motion Design",
+      "summary": "A 3D drive-in theatre in a western landscape, inspired by Americana and Route 66, that tells INSP viewers a movie is about to start.",
+      "thumb": "assets/img/project-drivein-tn1.webp",
+      "thumbHover": "assets/img/project-drivein-tn2.webp",
+      "hero": "assets/img/hero-drive-in-movie-intro.webp",
+      "heroAlt": "The neon INSP Drive In Theatre sign with its cowboy hat, reading \"Feature Presentation\", over a dark lot of parked cars",
+      "heroPhone": "assets/img/project-drivein-gallery2.webp",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "The Ask",
+          "body": [
+            "INSP's programming is heavy on classic western television shows, but they also air a lot of western movies and western-adjacent content. They wanted a short intro that signaled to the viewer that something special was happening."
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "The Result",
+          "body": [
+            "With the types of movies branching out past typical cowboy westerns, we created an Americana, Route 66–inspired drive-in movie theatre set in a western landscape. It's a nod to both the typical INSP programming and the brand of nostalgia their audience enjoys. The result is a slick \"INSP Presents\" style pre-roll that tells the viewer they can settle in for a spell."
+          ]
+        },
+        {
+          "type": "video",
+          "id": "GceMzPRe0i4",
+          "caption": "Final intro"
+        },
+        {
+          "type": "video",
+          "id": "DMM_9q3zwaM",
+          "caption": "Process breakdown"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-drivein-gallery1.webp",
+          "alt": "The ticket booth at sunset, seen past the edge of the drive-in sign"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-drivein-gallery3.webp",
+          "alt": "The INSP Drive In Theatre sign unlit at dusk, with rows of parked cars behind it"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-drivein-gallery4.webp",
+          "alt": "Close view of the glowing Tickets sign, with the movie screen blurred in the distance"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-drivein-gallery5.webp",
+          "alt": "The view from beside the ticket window toward the movie screen under a red sky"
+        }
+      ],
+      "credits": [
+        "Art Direction / 3D Modeling / Animation: Jared Hanline",
+        "Sound Design: Bill Mazzola"
+      ],
+      "id": "case-drive-in-movie-intro",
+      "heroFull": "assets/img/project-drivein-gallery2.webp"
+    },
+    {
+      "slug": "insp-network-look",
+      "title": "INSP Network Look",
+      "tags": [
+        "design",
+        "motion"
+      ],
+      "client": "INSP",
+      "discipline": "Broadcast Branding & Motion",
+      "summary": "A bolder, more vibrant network look for INSP that puts its stars front and center, with oversized text, rough texture and a leather tag for the logo.",
+      "thumb": "assets/img/portfolio-inspnetlook-tn.webp",
+      "thumbHover": "assets/img/portfolio-inspnetlook-tn1.webp",
+      "hero": "assets/img/project-inspnetlook-img1.webp",
+      "heroAlt": "Tom Selleck's name in huge textured type beside a cowboy with a rifle, in front of red desert rocks",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "The Ask",
+          "body": [
+            "INSP's brand is about two things — big heroes and the epic scenery of the Old West. After changing their logo in 2022, they wanted to update the network look and brand to match. While the previous brand emphasized the classic nature of their programming, we wanted the new brand to be bolder, more vibrant, and a little in your face — without leaving their main demographic of 65+ behind."
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "The Result",
+          "body": [
+            "The resulting brand is a simple set of elements that puts the stars front and center, while oversized text turns the volume up a bit. Due to the nature of older acquired programming mixed with INSP originals, stills are used to bring cohesion to both. A blue and \"y-orange\" color scheme conveys the classic trust of a small-town sheriff. Texture brings a tactile roughness of the West. A leather tag serves as the frame for the logo — giving the brand a hand-tailored, man-made feel that matches the authenticity of the content."
+          ]
+        },
+        {
+          "type": "video",
+          "id": "p3CGEsDFQr8",
+          "caption": "Network look in motion"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-inspnetlook-img3.webp",
+          "alt": "The INSP logo on a stitched blue leather tag, over a painted sky, red rocks and star borders"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-inspnetlook-img4.webp",
+          "alt": "The look across a newsletter, social posts and a \"Heroes live here\" banner"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-inspnetlook-img5.webp",
+          "alt": "\"An INSP original film\" in large textured type behind two cowboys"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-inspnetlook-img6.webp",
+          "alt": "\"Don't miss it\" in orange type over a black and white western scene"
+        },
+        {
+          "type": "text",
+          "heading": "Behind the Curtain",
+          "body": [
+            "The evolution of an idea along the journey to approval is fascinating. Not everything is in your control, even if it's your project — decision-makers and stakeholders all help shape the final network look. The images below show the various pages of pitches, ending with the pitch that gave us the look that launched on-air. Ultimately the journey could be summed up in two words: Simplify and Stars."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-inspnetlook-bts4.webp",
+          "alt": "The earlier network look: photo-led promos, fonts and filigree in blue, brown and gold",
+          "caption": "The brand package we were replacing."
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-inspnetlook-bts7.webp",
+          "alt": "\"2 Stage Simple\" pitch: show titles on flat orange, navy and red cards with star borders"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-inspnetlook-bts5.webp",
+          "alt": "\"Buckle Bonanza\" pitch: stars beside show titles framed in belt buckle shapes"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-inspnetlook-bts6.webp",
+          "alt": "\"Made in the West\" pitch: stars beside show titles on stitched color panels"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-inspnetlook-bts1.webp",
+          "alt": "\"Cowboy Catalog\" pitch: a cream, navy and red look based on old mail-order catalogs"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-inspnetlook-bts2.webp",
+          "alt": "\"Paper Sun\" pitch: heroes in front of a large paper sun with angled color rays"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-inspnetlook-bts3.webp",
+          "alt": "\"Desert Horizon\" pitch: faded orange and purple landscapes blended with the talent"
+        }
+      ],
+      "credits": [
+        "Art Direction / Motion Design: Jared Hanline",
+        "Co-Art Director: Oscar Arrango",
+        "Design: Patrick McGill, Madelyn Brotherton",
+        "Motion Design: Mason Adams, Justin Warren, Tyler Outen, Kaitlyn Simpson"
+      ],
+      "id": "case-insp-network-look"
+    },
+    {
+      "slug": "conversation-mogrt-template",
+      "title": "CleverCX Conversation Template",
+      "tags": [
+        "design",
+        "motion"
+      ],
+      "client": "CleverCX",
+      "discipline": "Motion Design & Scripting",
+      "summary": "A customizable After Effects template that lets anyone create on-brand conversation posts for CleverCX, with control of messaging, timing and style.",
+      "thumb": "assets/img/project-mogrt-tn1.webp",
+      "thumbHover": "assets/img/project-mogrt-tn2.webp",
+      "hero": "assets/img/hero-conversation-mogrt-template.webp",
+      "heroAlt": "Four styles of the CleverCX chat animation side by side, ending on \"Financial advice at your own pace\"",
+      "heroPhone": "assets/img/hero-conversation-mogrt-template-phone.webp",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "The Ask",
+          "body": [
+            "Startup world can be tough — you've got to move fast and do more with less. CleverCX was launching a new feature, chatting with an advisor, which included their new AI assistant, Penny. They needed a way to show off that feature on social media, with multiple conversations and styles so they weren't just running the same ad over and over."
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "The Result",
+          "body": [
+            "The power of After Effects mogrts was leveraged to create a massive customizable template so anyone could create a conversation post for their feeds. They had control of all messaging, animation timing, multiple style and animation options, and even a few fun little controls for that something extra. The result turned what could have been a single graphic into the foundation for a broader campaign. Most importantly, the brand is built in — no matter the choices, the colors, fonts, and feel stay right in line with what CleverCX wants to be."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "assets/img/mesage-mogrt-1.webp",
+          "alt": "Animated chat: a tilted white phone on teal asks \"How can I start saving more for retirement?\""
+        },
+        {
+          "type": "image",
+          "src": "assets/img/message-mogrt.webp",
+          "alt": "Animated chat: the question builds in dark type on lime, then lands in a flat phone"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/message-mogrt-3.webp",
+          "alt": "Animated chat: a teal phone on a yellow gradient shows an advisor and customer trading messages"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/message-mogrt-4.webp",
+          "alt": "Animated chat: a photo-real phone wipes away to \"Financial advice at your own pace\""
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-mogrt-img7.webp",
+          "alt": "The template's controls in After Effects: phone type, colors, messages and timing"
+        }
+      ],
+      "credits": [
+        "Art Direction / Motion Design / Scripting: Jared Hanline"
+      ],
+      "id": "case-conversation-mogrt-template"
+    },
+    {
+      "slug": "dna-culture-handbook",
+      "title": "DNA Culture Handbook",
+      "tags": [
+        "design"
+      ],
+      "client": "Forest Hill",
+      "discipline": "Print, Illustration & Layout",
+      "summary": "An illustrated culture handbook for Forest Hill staff across six locations, designed to feel like a peek into someone's sketchbook.",
+      "thumb": "assets/img/project-dnajournal-tn1.webp",
+      "thumbHover": "assets/img/project-dnajournal-tn2.webp",
+      "hero": "assets/img/hero-dna-culture-handbook.webp",
+      "heroAlt": "The navy \"Our Culture\" handbook with circuit-like lines across its cover",
+      "heroPhone": "assets/img/hero-dna-culture-handbook-phone.webp",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "The Ask",
+          "body": [
+            "Growth problems are the ones people typically prefer, but as Forest Hill expanded to six locations with their own staff, unity became an issue — of thought and of culture. Leadership wanted a way for current and future hires to tap into the essence of Forest Hill's identity."
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "The Result",
+          "body": [
+            "Developing the DNA notebook, \"Our Culture\", provided a resource for all staff to consistently reference the type of organization Forest Hill wants to be. Not wanting scale to make staff feel like \"cogs in a wheel,\" leadership often used the term \"Organized Organism.\" This became the guiding philosophy of the project, shaping the content to feel like a peek into someone's sketchbook. Tons of white space and 100 blank pages at the back encouraged it to be an interactive space for notes and reflection.",
+            "The content was divided into three parts: Relational Rhythm, Intelligent Design, and Savvy Stewardship. Each part was represented by a color, and a mixture of hand-drawn illustrations and digital \"cell\" elements captures the feel of an organized organism. The result is a playful, thought-provoking journey that engages the reader far more than your typical employee handbook. Below are selected spreads from the project."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-dnajournal-gallery1.webp",
+          "alt": "A spread on balance, with paper planes looping across both pages"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-dnajournal-gallery3.webp",
+          "alt": "The cover beside a spread showing the \"Organized Organism\" pyramid and the three parts of the book"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-dnajournal-gallery4.webp",
+          "alt": "The orange \"Intelligent Design\" opener, where a light bulb becomes a pencil"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-dnajournal-gallery5.webp",
+          "alt": "A spread where a stormy sea turns into a surfer's wave reaching an island"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-dnajournal-gallery6.webp",
+          "alt": "A spread on responsibility in large type, with a surfboard on the shore"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-dnajournal-gallery7.webp",
+          "alt": "A spread asking whether this is the highest and best use of people, time, money and resources"
+        }
+      ],
+      "credits": [
+        "Art Direction / Illustration / Layout Design: Jared Hanline",
+        "Cultural content developed by a small team that included Jared"
+      ],
+      "id": "case-dna-culture-handbook",
+      "heroFull": "assets/img/project-dnajournal-gallery2.webp"
+    },
+    {
+      "slug": "bridge-groups-branding",
+      "title": "Bridge Groups Branding",
+      "tags": [
+        "design"
+      ],
+      "client": "Forest Hill",
+      "discipline": "Branding",
+      "summary": "A vibrant, bold identity for Forest Hill's community groups, made to bring life and joy to gatherings in person and on video.",
+      "thumb": "assets/img/project-bridgegroup-tn2.webp",
+      "thumbHover": "assets/img/project-bridgegroup-tn1.webp",
+      "hero": "assets/img/hero-bridge-groups-branding.webp",
+      "heroAlt": "The stacked Bridge Groups logo with pink brush strokes over a green and purple hill",
+      "heroPhone": "assets/img/hero-bridge-groups-branding-phone.webp",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "The Ask",
+          "body": [
+            "Forest Hill experienced a lot of change in the years leading up to the 2020 pandemic. Those organizational changes, along with the pandemic, left Forest Hill in need of a facelift. In rebranding their community groups — \"Bridge Groups\" — they wanted a visual identity that could signal a new day beginning.",
+            "They also wanted a brand that could reach a slightly younger demographic. We set out to create an identity that screamed life and joy. Even while some groups were meeting over video conference, we wanted to bring excitement to a group — even a Zoom one."
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "The Result",
+          "body": [
+            "A vibrant, bold redesign filled with energy and movement. The vibrancy and people-forward design brought life to digital-only meeting spaces, and the in-person elements at events announced that something new was here — and you didn't want to miss it."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-bridgegroups-gallery1.webp",
+          "alt": "A video call on a laptop, each person framed by a bright Bridge Groups background"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-bridgegroup-gallery2.webp",
+          "alt": "Poster with the stacked Bridge Groups logo above a smiling woman on purple and orange"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-bridgegroup-gallery4.webp",
+          "alt": "Poster reading \"Experience unique, gospel community\" above a smiling man"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-bridgegroup-gallery5.webp",
+          "alt": "\"Build Bridges\" in heavy type around a woman in a green sweater"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-bridgegroup-gallery6.webp",
+          "alt": "A 2022 Bridge Groups graphic, \"everybody in\", on a pink to green gradient"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-bridgegroup-gallery8.webp",
+          "alt": "\"Dynamic Life\" poster with a laughing woman in front of an orange circle"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-bridgegroup-gallery9.webp",
+          "alt": "\"Experience the Gospel, Engage in Community, Equip Bridge Builders\" over vivid leaves"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-bridgegroup-gallery10.webp",
+          "alt": "The same three phrases over red and purple palm leaves"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-bridgegroup-gallery11.webp",
+          "alt": "The same three phrases on black labels over speckled white paper"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-bridgegroup-gallery12.webp",
+          "alt": "Event slide, \"less walls. more bridges.\", with four people and the September 23 Connect Event"
+        }
+      ],
+      "credits": [
+        "Creative / Art Direction: Jared Hanline",
+        "Graphic Design: Erin Swanson, Juan Gonzalez"
+      ],
+      "id": "case-bridge-groups-branding",
+      "heroFull": "assets/img/project-bridgegroup-gallery7.webp"
+    },
+    {
+      "slug": "characters-series",
+      "title": "Characters Series",
+      "tags": [
+        "design"
+      ],
+      "client": "Forest Hill",
+      "discipline": "Graphic Design & 3D",
+      "summary": "A series for Forest Hill that treats ancient figures like posters in a city, built as Cinema 4D scenes with physical rips, texture and lighting.",
+      "thumb": "assets/img/project-characters-tn1.webp",
+      "thumbHover": "assets/img/project-characters-tn2.webp",
+      "hero": "assets/img/hero-characters-series.webp",
+      "heroAlt": "\"Moses\" and \"Joseph\" posters pasted over a graffiti-covered shopfront behind a scooter",
+      "heroPhone": "assets/img/hero-characters-series-phone.webp",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "The Ask",
+          "body": [
+            "Forest Hill was kicking off a long series about ancient figures, and they wanted to find a way to make those figures feel like their lessons could apply today."
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "The Result",
+          "body": [
+            "We decided to treat these characters like posters up in an urban environment. Rather than compositing in Photoshop, time was spent recreating basic scenes in Cinema 4D — giving each poster physical rips, tactile texture, and more accurate lighting. If you look closely at some images, you can see the remains of the previous week's poster, much like posters glued up in a city.",
+            "Multiple scenes were created for each poster, giving us a week's worth of social content in preparation for each weekend. While each image and poster has its own style, the in-space application brought cohesion. The series became a favorite of those who witnessed it for years to come. Below are some of the many images used in the series, as well as a couple of shots of the Cinema 4D rig for two of the scenes."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-characters-gallery1.webp",
+          "alt": "A wall of \"Jacob vs the Man\" boxing posters with one pasted on top at an angle"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-characters-gallery4.webp",
+          "alt": "A busy street with a mural above a row of \"Jacob vs the Man\" posters"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-characters-gallery5.webp",
+          "alt": "\"Isaac, Coming Soon\" posters on a brick wall behind parked bikes, with old \"Abraham\" posters showing through"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-characters-gallery6.webp",
+          "alt": "The same Isaac scene as a Cinema 4D setup, with the photo projected onto simple shapes"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-characters-gallery7.webp",
+          "alt": "A man on the phone walking past a wall of Isaac posters"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-characters-gallery8.webp",
+          "alt": "The Jacob poster wall as a bare Cinema 4D setup"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-characters-gallery9.webp",
+          "alt": "Purple \"Joseph\" food festival posters with a masked pharaoh, on a city corner"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-characters-gallery10.webp",
+          "alt": "A \"King David\" movie poster lit up at a bus stop at night"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-characters-gallery11.webp",
+          "alt": "Close view of the \"King David, From Shepherd to King\" poster on a wet street"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-characters-gallery12.webp",
+          "alt": "Creased \"Moses\" posters with a painted doorway, pasted in a grid on brick"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/project-characters-gallery13.webp",
+          "alt": "One \"Moses\" poster in a brass frame on a pale brick wall"
+        }
+      ],
+      "credits": [
+        "Art Direction / Graphic Design: Jared Hanline",
+        "Additional Poster Design: Leah Haines, Erin Swanson, Carl Etzel"
+      ],
+      "id": "case-characters-series",
+      "heroFull": "assets/img/project-characters-gallery14.webp"
     }
   ],
   "archive": [
@@ -590,7 +670,8 @@
         "motion"
       ],
       "thumb": "assets/img/archive-newyear-tn.webp",
-      "video": "13_uPDVKRFY"
+      "video": "13_uPDVKRFY",
+      "id": "piece-insp-new-year-id"
     },
     {
       "title": "A.W. Interiors Logo",
@@ -611,7 +692,8 @@
         "motion"
       ],
       "thumb": "assets/img/archive-inspcurtain-tn.webp",
-      "video": "pLs8DK_q5p0"
+      "video": "pLs8DK_q5p0",
+      "id": "piece-insp-curtain-raiser"
     },
     {
       "title": "Twelve Logo",
@@ -632,7 +714,8 @@
         "motion"
       ],
       "thumb": "assets/img/archive-wbf-tn.webp",
-      "video": "GzrJ9cfyY1c"
+      "video": "GzrJ9cfyY1c",
+      "id": "piece-walk-by-faith-intro"
     },
     {
       "title": "18X Consulting Logo Package",
@@ -658,7 +741,9 @@
         "assets/img/generic-ot-loader.webp",
         "assets/img/hidden-chevron.webp",
         "assets/img/archive-ontrajectory-illustration.webp"
-      ]
+      ],
+      "id": "piece-on-trajectory-illustrations-loaders",
+      "kind": "Motion"
     },
     {
       "title": "Pick It Up Put It Down",
@@ -666,7 +751,8 @@
         "motion"
       ],
       "thumb": "assets/img/archive-pickupputdown-tn.webp",
-      "video": "xYtK2F8qs7I"
+      "video": "xYtK2F8qs7I",
+      "id": "piece-pick-it-up-put-it-down"
     },
     {
       "title": "Shadow Creek Apiary Brand",
@@ -688,7 +774,8 @@
         "motion"
       ],
       "thumb": "assets/img/archive-halloween-tn.webp",
-      "video": "BM6pQnhISJU"
+      "video": "BM6pQnhISJU",
+      "id": "piece-insp-halloween-id"
     },
     {
       "title": "Immanuel Church Logo",
@@ -732,7 +819,8 @@
       ],
       "thumb": "assets/img/endure-tn.webp",
       "video": "cBX2HGaPS3M",
-      "hidden": true
+      "hidden": true,
+      "id": "piece-endure-short-film"
     },
     {
       "title": "Animated Easter Intro",
@@ -740,7 +828,8 @@
         "motion"
       ],
       "thumb": "assets/img/animatedintro-tn.webp",
-      "video": "tyHzKijM4V8"
+      "video": "tyHzKijM4V8",
+      "id": "piece-animated-easter-intro"
     },
     {
       "title": "Blue Session Intros",
@@ -748,7 +837,8 @@
         "motion"
       ],
       "thumb": "assets/img/archive-blue-sessionintro.webp",
-      "video": "fqblVjXcHqU"
+      "video": "fqblVjXcHqU",
+      "id": "piece-blue-session-intros"
     }
   ],
   "about": {
@@ -759,8 +849,8 @@
   "sections": {
     "work": {
       "label": "My Work",
-      "heading": "Projects I |*Stand By*",
-      "blurb": "(Though I'm still tempted to swap the font.)",
+      "heading": "Creative Director |*Brand & Motion*",
+      "blurb": "Projects I stand by. | (Though I'm still tempted to swap the font.)",
       "desc": "Brand Strategy / Motion Design /Visual Identities / Logos / Illustration / Layout / 2D / 3D / Broadcast / Animation",
       "showReel": true,
       "archiveEnabled": true
@@ -793,9 +883,9 @@
     "items": [
       {
         "name": "Matchbook",
-        "blurb": "Easy asset delivery and versioning. A client needs a specific size of their logo, with Matchbook, they can create it quickly—using the brand colors without having to look up hex codes. Access brand fonts and colors, and download master .ai files from one single link",
+        "blurb": "Easy asset delivery and versioning. When a client needs a specific size of their logo, they can create it quickly with Matchbook, using the brand colors without having to look up hex codes. Access brand fonts and colors, and download master .ai files from one single link.",
         "images": [
-          "assets/img/testbench-matchbook.png"
+          "assets/img/testbench-matchbook.webp"
         ],
         "link": {
           "type": "web",
@@ -804,10 +894,10 @@
       },
       {
         "name": "Snipe Hunter",
-        "blurb": "Data merge for After Effects. Version out using spreadsheet data to replace images/videos, text, colors, or anything you can imagine.\n\nSave config files and use in Snipe Buddy, a companion app that let's anyone with an Excel file create the versions they need with a click of a button.",
+        "blurb": "Data merge for After Effects. Version out using spreadsheet data to replace images/videos, text, colors, or anything you can imagine.\n\nSave config files and use in Snipe Buddy, a companion app that lets anyone with an Excel file create the versions they need with the click of a button.",
         "images": [
-          "assets/img/testbench-snipehunter1.png",
-          "assets/img/testbench-snipehunter2.png"
+          "assets/img/testbench-snipehunter1.webp",
+          "assets/img/testbench-snipehunter2.webp"
         ],
         "link": {
           "type": "web",
@@ -816,9 +906,9 @@
       },
       {
         "name": "Phosphor",
-        "blurb": "An expression editing IDE. A much larger interface for writing expressions that includes IDE coloring and an expression library for you to save and re-use your favorites. Create an easy expression that allows you to edit placeholders more quickly then scrolling through your entire script and highlighting and retyping values.",
+        "blurb": "An expression editing IDE. A much larger interface for writing expressions that includes IDE coloring and an expression library for you to save and re-use your favorites. Create an easy expression that allows you to edit placeholders more quickly than scrolling through your entire script and highlighting and retyping values.",
         "images": [
-          "assets/img/testbench-phosphor1.png"
+          "assets/img/testbench-phosphor1.webp"
         ],
         "link": {
           "type": "web",
@@ -827,11 +917,11 @@
       },
       {
         "name": "Striker",
-        "blurb": "Batch Mogrt exports so you don't have to wait. No endless modals to approve, just select the ones you want and export. Grab a cup of coffee and come back to your pile of Mogrts. Re-import mogrts into your current AE project, and preview animated thumbnails of mogrts you've exported. Honestly, all the mogrt features that After Effects should ship natively.",
+        "blurb": "Batch Mogrt exports so you don't have to wait. No endless modals to approve. Just select the ones you want and export. Grab a cup of coffee and come back to your pile of Mogrts. Re-import Mogrts into your current AE project, and preview animated thumbnails of Mogrts you've exported. Honestly, all the Mogrt features that After Effects should ship natively.",
         "images": [
-          "assets/img/testbench-striker1.png",
-          "assets/img/testbench-striker2.png",
-          "assets/img/testbench-striker3.png"
+          "assets/img/testbench-striker1.webp",
+          "assets/img/testbench-striker2.webp",
+          "assets/img/testbench-striker3.webp"
         ],
         "link": {
           "type": "web",
@@ -842,9 +932,9 @@
         "name": "Spark",
         "blurb": "A YouTube Player panel for After Effects. Follow along with tutorials, adding notes and bookmarks that you can reference anytime. Save your favorite methods to reference with ease, or put on your favorite content creator as background noise as you get in the flow state.",
         "images": [
-          "assets/img/testbench-spark1.png",
-          "assets/img/testbench-spark2.png",
-          "assets/img/testbench-spark3.png"
+          "assets/img/testbench-spark1.webp",
+          "assets/img/testbench-spark2.webp",
+          "assets/img/testbench-spark3.webp"
         ],
         "link": {
           "type": "web",
@@ -857,7 +947,7 @@
     "id": "logos",
     "enabled": true,
     "title": "Logo Design",
-    "intro": "Marks and wordmarks, big clients and small. Hover a logo for its colors, click it for the full project.",
+    "intro": "Marks and wordmarks, big clients and small. Click a logo for the full project.",
     "tags": [
       "design"
     ],
@@ -919,5 +1009,24 @@
         "placeholder": true
       }
     ]
-  }
+  },
+  "workOrder": [
+    "case-viral-christmas-video",
+    "piece-insp-new-year-id",
+    "case-clevercx-branding",
+    "piece-insp-curtain-raiser",
+    "case-drive-in-movie-intro",
+    "logos",
+    "case-insp-network-look",
+    "piece-walk-by-faith-intro",
+    "case-conversation-mogrt-template",
+    "piece-on-trajectory-illustrations-loaders",
+    "piece-pick-it-up-put-it-down",
+    "case-dna-culture-handbook",
+    "piece-insp-halloween-id",
+    "piece-animated-easter-intro",
+    "case-bridge-groups-branding",
+    "piece-blue-session-intros",
+    "case-characters-series"
+  ]
 }

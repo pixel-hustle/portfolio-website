@@ -27,7 +27,7 @@ const PORT = 5252;
 const MIME = {
   ".html": "text/html", ".css": "text/css", ".js": "text/javascript",
   ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif",
+  ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif", ".mp4": "video/mp4",
   ".svg": "image/svg+xml", ".ico": "image/x-icon",
 };
 
@@ -710,6 +710,7 @@ function blockHtml(b, bi) {
             <input type="text" value="\${esc(b.src)}" placeholder="assets/img/…" onchange="\${B}.src=this.value.trim();render()">
             <button class="ghost" onclick="openPicker(p => { \${B}.src = p; render(); })">Choose…</button>
           </div>
+          <input type="text" value="\${esc(b.alt || '')}" placeholder="Describe the picture for people who can't see it" onchange="\${B}.alt=this.value.trim()">
           <input type="text" value="\${esc(b.caption || '')}" placeholder="Caption (optional)" onchange="\${B}.caption=this.value">
         </div>
       </div>\`;
@@ -809,9 +810,15 @@ function renderCaseForm() {
       <input type="text" value="\${esc(p.client)}" onchange="data.caseStudies[\${editing}].client=this.value">
       <label>Discipline</label>
       <input type="text" value="\${esc(p.discipline)}" onchange="data.caseStudies[\${editing}].discipline=this.value">
+      <label>Summary</label>
+      <textarea style="min-height:60px" onchange="data.caseStudies[\${editing}].summary=this.value.trim()">\${esc(p.summary || '')}</textarea>
+      <p class="hint">One sentence, shown in search results and when someone shares the link. It isn't printed on the page.</p>
       \${imgField('Thumbnail', p.thumb, v => data.caseStudies[editing].thumb = v)}
       \${imgField('Thumbnail on hover (animated)', p.thumbHover, v => data.caseStudies[editing].thumbHover = v, 'Optional — shown when the cursor is over the card.')}
-      \${imgField('Hero image', p.hero, v => data.caseStudies[editing].hero = v, 'The big image at the top of the page, above the layout below. Leave empty for none.')}
+      \${imgField('Hero image', p.hero, v => data.caseStudies[editing].hero = v, 'The big image at the top of the page, above the layout below. It shows whole, so use a wide one: 2800 × 1400 is ideal. Leave empty for none.')}
+      <label>Hero image, described</label>
+      <input type="text" value="\${esc(p.heroAlt || '')}" placeholder="For people who can't see it" onchange="data.caseStudies[\${editing}].heroAlt=this.value.trim()">
+      \${imgField('Hero image on phones', p.heroPhone, v => { if (v) data.caseStudies[editing].heroPhone = v; else delete data.caseStudies[editing].heroPhone; }, 'Optional: a squarer version for small screens. Leave empty to use the wide one.')}
 
       <h2 class="section">Carousel</h2>
       <label class="check" style="margin-top:0">

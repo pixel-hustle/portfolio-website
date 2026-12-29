@@ -82,10 +82,53 @@ document.querySelectorAll("[data-back-work]").forEach((a) => {
   if (k && k !== "all") a.setAttribute("href", `index.html?filter=${encodeURIComponent(k)}#work`);
 });
 
-// ---- pop-up viewer: quick-look projects, the reel, logo projects, bench screenshots ----
+// ---- loops: short silent animations that play while on screen, with a pause button ----
+const loops = "IntersectionObserver" in window && new IntersectionObserver((entries) =>
+  entries.forEach(({ target: v, isIntersecting }) => {
+    if (isIntersecting && !v.dataset.held) v.play().catch(() => {}); else v.pause();
+  }), { threshold: 0.2 });
+function setupLoop(box) {
+  const v = box.querySelector("video");
+  const btn = document.createElement("button");
+  const face = () => {
+    btn.textContent = v.paused ? "\u25B6" : "\u275A\u275A";
+    btn.setAttribute("aria-label", v.paused ? "Play the animation" : "Pause the animation");
+  };
+  btn.type = "button";
+  btn.addEventListener("click", () => {
+    if (v.paused) { delete v.dataset.held; v.play().catch(() => {}); } else { v.dataset.held = "1"; v.pause(); }
+  });
+  v.addEventListener("play", face);
+  v.addEventListener("pause", face);
+  v.muted = true;
+  v.controls = false;
+  if (CALM || !loops) v.dataset.held = "1";
+  face();
+  box.append(btn);
+  if (loops) loops.observe(v);
+}
+document.querySelectorAll(".loop").forEach(setupLoop);
+
+// an animated tile on the Work grid plays while it is hovered or focused
+if (!CALM) document.querySelectorAll(".card [data-loop]").forEach((im) => {
+  const card = im.closest(".card");
+  const v = document.createElement("video");
+  v.className = "hov"; v.preload = "none"; v.src = im.dataset.loop;
+  v.muted = v.loop = v.playsInline = true;
+  v.setAttribute("aria-hidden", "true");
+  im.append(v);
+  ["pointerenter", "focus"].forEach((e) => card.addEventListener(e, () => v.play().catch(() => {})));
+  ["pointerleave", "blur"].forEach((e) => card.addEventListener(e, () => v.pause()));
+});
+
+// ---- pop-up viewer: quick-look projects, the reel, logo projects, bench screenshots, project page pictures ----
 const dlg = document.querySelector("dialog.look");
 if (dlg) {
   const stack = dlg.querySelector(".stack");
+  const full = document.createElement("a");
+  full.className = "pill"; full.target = "_blank"; full.rel = "noopener"; full.hidden = true;
+  full.textContent = "Full size \u2197";
+  dlg.querySelector("header button").before(full);
   document.querySelectorAll("[data-item]").forEach((c) =>
     c.addEventListener("click", () => {
       const d = JSON.parse(c.dataset.item);
@@ -97,7 +140,18 @@ if (dlg) {
         v.appendChild(ytFrame(d.video, d.title));
         stack.appendChild(v);
       }
-      (d.images || []).forEach((src) => {
+      (d.images || []).forEach((it) => {
+        const src = it.src || it;
+        if (it.loop) {
+          const box = document.createElement("div");
+          const v = document.createElement("video");
+          box.className = "loop";
+          v.src = it.loop; v.poster = src; v.loop = v.playsInline = true;
+          v.setAttribute("aria-label", d.title);
+          box.appendChild(v);
+          stack.appendChild(box);
+          return setupLoop(box);
+        }
         const im = new Image();
         im.src = src;
         im.alt = d.title;
@@ -108,32 +162,48 @@ if (dlg) {
       if (at && stack.children[at]) stack.children[at].scrollIntoView();
     })
   );
+  // pictures on project pages open on their own, fitted to the window; a click
+  // with a modifier key still opens the file in a new tab
+  document.querySelectorAll("a[data-box]").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const from = a.querySelector("img");
+      const im = new Image();
+      dlg.querySelector("strong").textContent = a.dataset.box;
+      im.alt = from ? from.alt : a.dataset.box;
+      im.src = a.href;
+      stack.replaceChildren(im);
+      full.hidden = !a.dataset.full;
+      if (a.dataset.full) full.href = a.dataset.full;
+      dlg.classList.add("single");
+      dlg.showModal();
+    })
+  );
+  stack.addEventListener("click", () => { if (dlg.classList.contains("single")) dlg.close(); });
   dlg.querySelector("button").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   // emptying the viewer stops any video that was playing
-  dlg.addEventListener("close", () => { stack.innerHTML = ""; });
+  dlg.addEventListener("close", () => { stack.innerHTML = ""; dlg.classList.remove("single"); full.hidden = true; });
 }
 
-// ---- entrances: boxes rise in on load, then as they scroll into view ----
-{
-  const boxes = [...document.querySelectorAll(".rise, .box, .work .card, figure.media, .logo, .label, .bench, .bar")]
-    .filter((el) => !el.matches(".bench .box"));
+// ---- entrances: the first screen shows at once; boxes below it rise in as they scroll into view ----
+if (!CALM && "IntersectionObserver" in window) {
+  const boxes = [...document.querySelectorAll(".rise, .box, .work .card, figure.media, .logo, .label, .bench")]
+    .filter((el) => !el.matches(".bench .box"))
+    .filter((el) => el.getBoundingClientRect().top >= innerHeight);
   const show = (el, delay) => {
     el.style.animationDelay = `${delay}ms`;
-    el.classList.add("in");
+    el.classList.replace("wait", "in");
     // once settled, drop the animation so hover and filter transforms work normally
     setTimeout(() => { el.classList.add("done"); el.style.animationDelay = ""; }, delay + 950);
   };
-  if (CALM || !("IntersectionObserver" in window)) {
-    boxes.forEach((el) => el.classList.add("in", "done"));
-  } else {
-    const io = new IntersectionObserver((entries) => {
-      // boxes arriving together cascade top-to-bottom, left-to-right
-      entries
-        .filter((e) => e.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
-        .forEach((e, n) => { io.unobserve(e.target); show(e.target, Math.min(n, 9) * 70); });
-    }, { rootMargin: "0px 0px -4% 0px" });
-    boxes.forEach((el) => io.observe(el));
-  }
+  const io = new IntersectionObserver((entries) => {
+    // boxes arriving together cascade top-to-bottom, left-to-right
+    entries
+      .filter((e) => e.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+      .forEach((e, n) => { io.unobserve(e.target); show(e.target, Math.min(n, 9) * 70); });
+  }, { rootMargin: "0px 0px -4% 0px" });
+  boxes.forEach((el) => { el.classList.add("wait"); io.observe(el); });
 }
